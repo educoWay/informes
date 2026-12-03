@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe personalizado de opciones de grado — Juan de Jove García | educoWay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --teal:#0a9baa; --teal-dark:#077a87; --teal-light:#e0f5f7; --navy:#0d2b3e;
+  --bg:#f4f8fa; --border:#c8e0e5; --muted:#6b7f8a; --text:#1f2f3a;
+  --red:#d62828; --orange:#e07a16; --green:#2a9d55; --gold:#c9a227;
+  --hdr:150px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--text);background:var(--bg)}
+[id]{scroll-margin-top:calc(var(--hdr) + 14px)}
+a{color:var(--teal-dark)}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:var(--navy);line-height:1.25}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:1000;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(13,43,62,.25)}
+.top-in{max-width:1180px;margin:0 auto;padding:14px 22px 8px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.logo-h{height:46px;width:auto;display:block}
+.ttl h1{color:#fff;margin:0;font-size:1.45rem}
+.ttl .for{margin:2px 0 0;font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em;color:#9fdbe2;font-size:1.02rem}
+.tabs{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:#cfe7eb;font:500 .93rem 'DM Sans',sans-serif;padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tab.active{color:#fff;border-bottom-color:var(--teal);background:rgba(10,155,170,.18)}
+
+/* ---------- flags (CSS only) ---------- */
+.flag{display:inline-block;position:relative;width:1.5em;height:1em;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15);vertical-align:middle;flex:0 0 auto}
+.flag-nl{display:inline-flex;flex-direction:column}.flag-nl span{flex:1}
+.flag-nl span:nth-child(1){background:#ae1c28}.flag-nl span:nth-child(2){background:#fff}.flag-nl span:nth-child(3){background:#21468b}
+.flag-be{display:inline-flex}.flag-be span{flex:1}
+.flag-be span:nth-child(1){background:#000}.flag-be span:nth-child(2){background:#fdda24}.flag-be span:nth-child(3){background:#ef3340}
+.flag-dk{background:#c8102e}.flag-se{background:#006aa7}
+.flag-dk .h,.flag-se .h{position:absolute;left:0;right:0;top:42.85%;height:14.3%}
+.flag-dk .v,.flag-se .v{position:absolute;top:0;bottom:0;left:32%;width:10.8%}
+.flag-dk span{background:#fff}.flag-se span{background:#fecc02}
+.flag-se .h{top:40%;height:20%}.flag-se .v{left:31.25%;width:12.5%}
+.flag-uk{background:#012169}
+.flag-uk span{position:absolute}
+.flag-uk .d1,.flag-uk .d2{left:-20%;width:140%;top:40%;height:20%;background:#fff}
+.flag-uk .r1,.flag-uk .r2{left:-20%;width:140%;top:46%;height:8%;background:#c8102e}
+.flag-uk .d1,.flag-uk .r1{transform:rotate(33.7deg)}
+.flag-uk .d2,.flag-uk .r2{transform:rotate(-33.7deg)}
+.flag-uk .wh{left:0;right:0;top:33.3%;height:33.4%;background:#fff}
+.flag-uk .wv{top:0;bottom:0;left:41.6%;width:16.8%;background:#fff}
+.flag-uk .rh{left:0;right:0;top:40%;height:20%;background:#c8102e}
+.flag-uk .rv{top:0;bottom:0;left:45%;width:10%;background:#c8102e}
+
+/* ---------- layout ---------- */
+main{max-width:1180px;margin:0 auto;padding:28px 22px 40px}
+.panel{display:none}.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.prose{background:#fff;border:2px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:24px}
+.prose p{margin:.6em 0}
+.h-sec{font-size:1.6rem;margin:.2em 0 .7em}
+
+/* index */
+.index{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-bottom:24px}
+.ix-group{background:#fff;border:2px solid var(--border);border-radius:12px;padding:16px 18px;transition:border-color .2s,box-shadow .2s}
+.ix-group:hover{border-color:var(--teal);box-shadow:0 8px 22px rgba(10,155,170,.14)}
+.ix-group h4{margin:0 0 10px;display:flex;align-items:center;gap:10px;font:700 1rem 'DM Sans',sans-serif;color:var(--navy);text-transform:uppercase;letter-spacing:.05em}
+.ix-group ul{list-style:none;margin:0;padding:0}
+.ix-group li{border-top:1px solid #e8f1f3}
+.ix-group a{display:block;padding:8px 6px;text-decoration:none;border-radius:6px}
+.ix-group a:hover{background:var(--teal-light)}
+.ix-deg{display:block;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:400;color:var(--navy)}
+.ix-uni{display:block;font-family:'Playfair Display',serif;font-size:11.5px;font-style:italic;color:var(--muted)}
+.todo{background:linear-gradient(135deg,var(--navy),#14455f);color:#fff;border-radius:12px;padding:24px 30px}
+.todo h2{color:#fff;margin-top:0}
+
+/* RvA */
+.rva-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:18px 0}
+.rva{border:2px solid var(--border);border-radius:12px;padding:16px 20px;background:#fbfeff;transition:border-color .2s,box-shadow .2s}
+.rva:hover{border-color:var(--teal);box-shadow:0 8px 22px rgba(10,155,170,.14)}
+.rva h3{margin:.1em 0 .4em;font-size:1.15rem;color:var(--teal-dark)}
+.extlinks{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.extlinks a{display:inline-block;padding:8px 14px;border:2px solid var(--teal);border-radius:999px;text-decoration:none;font-weight:500}
+.extlinks a:hover{background:var(--teal);color:#fff}
+
+/* country intro */
+.cintro{display:flex;gap:26px;align-items:flex-start;background:#fff;border:2px solid var(--border);border-radius:12px;padding:24px 28px;margin-bottom:20px}
+.cflag .flag{font-size:64px;border-radius:6px}
+.cintro h2{margin:0 0 6px;font-size:2rem}
+.cmeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.cmeta span{background:var(--teal-light);border:1px solid var(--border);border-radius:999px;padding:3px 12px;font-size:.88rem}
+.notice{display:flex;gap:12px;background:#fff6e0;border:2px solid #f0b429;border-left-width:6px;border-radius:12px;padding:14px 18px;margin-bottom:20px}
+.notice ul{margin:.3em 0 0;padding-left:1.2em}
+.sep{display:flex;align-items:center;gap:14px;margin:30px 0 16px;color:var(--teal-dark);font-weight:700;letter-spacing:.12em;font-size:.85rem}
+.sep::before,.sep::after{content:"";flex:1;height:2px;background:var(--border)}
+
+/* cards */
+.card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:22px 26px;margin-bottom:20px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--teal);box-shadow:0 10px 28px rgba(10,155,170,.16)}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 5px rgba(10,155,170,.35)}}
+.card-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.card-h h3{margin:0;font-size:1.35rem}
+.ctitle{color:var(--navy);text-decoration:none;transition:color .2s}
+.ctitle:hover{color:var(--teal)}
+.clk{display:inline-block;font-size:.85em;transition:transform .2s}
+.ctitle:hover .clk{transform:scale(1.35)}
+.school{margin:3px 0 0;color:var(--teal);font-weight:500}
+.diff{flex:0 0 auto;font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;border:2px solid;white-space:nowrap;text-transform:uppercase;letter-spacing:.03em}
+.diff-red{color:var(--red);border-color:var(--red);background:#fdecec}
+.diff-orange{color:var(--orange);border-color:var(--orange);background:#fff2e5}
+.diff-green{color:var(--green);border-color:var(--green);background:#e8f6ee}
+.diff-pending{color:var(--muted);border-color:#b8c6cd;background:#f2f5f7;border-style:dashed}
+.rank{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px}
+.rank-label{font-size:.78rem;color:var(--muted);margin-right:4px}
+.rbadge{font-size:.8rem;font-weight:500;padding:3px 10px;border-radius:6px;background:var(--teal-light);border:1px solid var(--border);color:var(--teal-dark)}
+.rbadge a{color:inherit;text-decoration:none}
+.rbadge a:hover{text-decoration:underline}
+.rbadge.gold{background:#fbf3d6;border-color:var(--gold);color:#7a5f00}
+.rbadge.none{background:#f2f5f7;color:var(--muted);border-color:#d6dee2}
+.rank-note{margin:2px 0 0;font-size:.82rem;color:var(--muted)}
+.meta{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:14px 0}
+.m{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 12px}
+.mk{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.mv{display:block;font-weight:500}
+.mv small{font-weight:400;color:var(--muted)}
+.m.deadline{background:#fffbe6;border-color:#f0d264}
+.mapbtn{margin-top:6px;font:700 .72rem 'DM Sans',sans-serif;background:var(--teal-light);border:1px solid var(--teal);color:var(--teal-dark);padding:3px 9px;border-radius:999px;cursor:pointer}
+.mapbtn:hover{background:var(--teal);color:#fff}
+.profile{margin:10px 0;font-size:.95rem}
+.profile h4,.desc h4{margin:0 0 4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--teal-dark)}
+.profile p{margin:0}
+.desc{background:#f0f8fb;border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0}
+.desc p{margin:.4em 0}
+details{border:1px solid var(--border);border-radius:8px;margin-top:12px;overflow:hidden}
+summary{cursor:pointer;padding:10px 16px;font-weight:700;color:var(--teal-dark);background:var(--teal-light);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";display:inline-block;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+.dbody{padding:12px 18px 16px}
+.dbody h5{margin:14px 0 4px;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--navy)}
+.dbody ul{margin:.2em 0;padding-left:1.3em}
+.dbody p{margin:.4em 0}
+.dl-box{background:#fff3b0;border:2px solid #f0c419;border-radius:8px;padding:10px 14px;margin:4px 0 8px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.weblink{font-size:.88rem;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:999px;background:var(--teal);color:#fff}
+.weblink:hover{background:var(--teal-dark)}
+.weblink.alt{background:#fff;color:var(--teal-dark);border:2px solid var(--teal)}
+.txt-red{color:var(--red);font-weight:700}
+.txt-green{color:var(--green);font-weight:700}
+.txt-orange{color:var(--orange);font-weight:700}
+.txt-teal{color:var(--teal)}
+.pending{color:#9a6b00;background:#fff4d6;border:1px dashed #e0b84a;border-radius:4px;padding:0 6px;font-size:.88em;font-weight:500}
+
+/* maps */
+.mapwrap{background:#fff;border:2px solid var(--border);border-radius:12px;padding:18px 20px;margin-top:28px}
+.mapwrap h3{margin:0 0 10px}
+.map{height:440px;border-radius:10px}
+.mk-icon{font-size:26px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.pop b{display:block;font-family:'DM Sans',sans-serif;color:var(--navy);font-size:.95rem}
+.pop i{display:block;font-family:'Playfair Display',serif;color:var(--muted);margin-bottom:8px}
+.pop .pb{display:flex;flex-wrap:wrap;gap:5px}
+.pop .pb a,.pop .pb button{font:700 .75rem 'DM Sans',sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--teal);background:var(--teal-light);color:var(--teal-dark);text-decoration:none;cursor:pointer}
+.pop .pb a:hover,.pop .pb button:hover{background:var(--teal);color:#fff}
+
+/* footer */
+.foot{text-align:center;padding:30px 20px 40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border)}
+.logo-f{height:40px;width:auto;opacity:.6}
+
+@media (max-width:720px){
+  .top-in{gap:10px;padding:10px 14px 4px}.logo-h{height:32px}.ttl h1{font-size:1.1rem}
+  main{padding:18px 12px}.card,.prose,.cintro{padding:16px}
+  .cintro{flex-direction:column;gap:10px}.cflag .flag{font-size:44px}
+  .card-h{flex-direction:column}.map{height:340px}
+}
+.notice.lang-note{background:var(--teal-light);border-color:var(--teal);font-size:1.02rem;align-items:center}
+
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="top-in">
+    <div class="brand"><svg class="logo-h" role="img" aria-label="educoWay" id="h-Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 371.17 89.18">
+  <defs>
+    <style>
+      .h-cls-1 {
+        fill: #36aadc;
+      }
+
+      .h-cls-1, .h-cls-2, .h-cls-3, .h-cls-4 {
+        opacity: .8;
+      }
+
+      .h-cls-2 {
+        fill: #30ac71;
+      }
+
+      .h-cls-5 {
+        fill: #ffffff;
+      }
+
+      .h-cls-3 {
+        fill: #32abbb;
+      }
+
+      .h-cls-4 {
+        fill: #31ac9c;
+      }
+    </style>
+  </defs>
+  <g id="h-Capa_3" data-name="Capa 3">
+    <g>
+      <g>
+        <path class="h-cls-5" d="M6.98,77.96c-.6-.35-1.3-.52-2.06-.52s-1.44,.18-2.04,.52c-.6,.35-1.08,.83-1.43,1.45-.34,.61-.51,1.31-.51,2.07s.17,1.46,.51,2.07c.34,.61,.82,1.1,1.43,1.45,.6,.35,1.29,.52,2.04,.52s1.45-.18,2.06-.52c.6-.35,1.08-.83,1.43-1.45,.34-.61,.51-1.31,.51-2.07s-.17-1.46-.51-2.07c-.34-.62-.82-1.1-1.43-1.45Zm-2.06,6.56c-.56,0-1.07-.13-1.52-.39-.45-.26-.8-.63-1.05-1.09-.25-.46-.38-.99-.38-1.56s.13-1.1,.38-1.56c.25-.46,.6-.83,1.05-1.09,.45-.26,.96-.39,1.52-.39s1.07,.13,1.52,.39c.45,.26,.8,.63,1.06,1.09,.26,.46,.39,.99,.39,1.56s-.13,1.1-.39,1.56c-.26,.46-.61,.83-1.06,1.09-.45,.26-.96,.39-1.52,.39Z"/>
+        <path class="h-cls-5" d="M15.84,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="h-cls-5" d="M20.42,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.31-.3-.82-.29-1.1,0Z"/>
+        <rect class="h-cls-5" x="20.46" y="77.57" width="1.03" height="7.81"/>
+        <path class="h-cls-5" d="M31.02,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="h-cls-5" d="M42.48,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="h-cls-5" d="M51.62,84.21c-.19,.09-.4,.18-.63,.24-.22,.06-.41,.1-.56,.1-.47,0-.79-.12-.94-.36-.17-.27-.25-.68-.25-1.23v-4.4h2.57v-.99h-2.57v-2.27l-1.03,.1v2.17h-1.59v.99h1.59v4.4c0,.83,.17,1.47,.49,1.89,.34,.44,.92,.66,1.73,.66,.5,0,1.04-.14,1.6-.43l.17-.09-.41-.89-.19,.09Z"/>
+        <path class="h-cls-5" d="M61.52,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="h-cls-5" d="M72.28,83.65c-.29,.29-.62,.51-.99,.65-.88,.34-1.9,.27-2.69-.15-.46-.25-.82-.6-1.08-1.06-.27-.46-.4-1-.4-1.61s.13-1.18,.4-1.64c.26-.45,.63-.81,1.08-1.04,.45-.24,.96-.36,1.52-.36,.4,0,.79,.07,1.15,.21,.36,.14,.67,.35,.94,.64l.14,.15,.71-.71-.14-.14c-.77-.77-1.7-1.15-2.78-1.15-.76,0-1.45,.17-2.06,.5-.61,.34-1.1,.82-1.45,1.43-.35,.61-.53,1.32-.53,2.11s.18,1.47,.53,2.09c.35,.61,.84,1.1,1.46,1.44,.61,.34,1.3,.51,2.05,.51,.52,0,1.04-.1,1.53-.29,.49-.19,.94-.48,1.32-.84l.14-.14-.7-.75-.15,.15Z"/>
+        <rect class="h-cls-5" x="76.5" y="77.57" width="1.03" height="7.81"/>
+        <path class="h-cls-5" d="M76.46,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <path class="h-cls-5" d="M87.13,77.96c-.6-.35-1.3-.52-2.06-.52s-1.44,.18-2.04,.52c-.6,.35-1.08,.83-1.43,1.45-.34,.61-.51,1.31-.51,2.07s.17,1.46,.51,2.07c.34,.61,.82,1.1,1.43,1.45,.6,.35,1.29,.52,2.04,.52s1.45-.18,2.06-.52c.6-.35,1.08-.83,1.43-1.45,.34-.61,.51-1.31,.51-2.07s-.17-1.46-.51-2.07c-.34-.62-.82-1.1-1.43-1.45Zm-2.06,6.56c-.56,0-1.07-.13-1.52-.39-.45-.26-.8-.63-1.05-1.09-.25-.46-.38-.99-.38-1.56s.13-1.1,.38-1.56c.25-.46,.6-.83,1.05-1.09,.45-.26,.96-.39,1.52-.39s1.07,.13,1.52,.39c.45,.26,.8,.63,1.06,1.09,.26,.46,.39,.99,.39,1.56s-.13,1.1-.39,1.56c-.26,.46-.61,.83-1.06,1.09-.45,.26-.96,.39-1.52,.39Z"/>
+        <polygon class="h-cls-5" points="86.82 74.48 85.57 74.48 84.18 76.7 85.26 76.7 86.82 74.48"/>
+        <path class="h-cls-5" d="M98.79,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="h-cls-5" d="M115.45,81.9c0,.48-.11,.93-.33,1.32-.22,.39-.52,.7-.91,.93-.39,.23-.85,.34-1.35,.34-.75,0-1.31-.21-1.71-.63-.4-.42-.6-1.04-.6-1.84v-4.45h-1.03v4.48c0,1.07,.3,1.92,.88,2.52,.59,.61,1.4,.92,2.41,.92,.65,0,1.25-.15,1.78-.45,.34-.19,.64-.44,.89-.72v1.07h1v-7.81h-1.03v4.33Z"/>
+        <path class="h-cls-5" d="M126.71,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <rect class="h-cls-5" x="131.56" y="77.57" width="1.03" height="7.81"/>
+        <path class="h-cls-5" d="M131.52,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <polygon class="h-cls-5" points="139.64 83.92 137.01 77.57 135.89 77.57 139.16 85.38 140.11 85.38 143.4 77.57 142.28 77.57 139.64 83.92"/>
+        <path class="h-cls-5" d="M151.82,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="h-cls-5" d="M160.47,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="h-cls-5" d="M169.7,81.37c-.45-.18-1.07-.34-1.84-.48-.61-.12-1.07-.23-1.39-.35-.29-.11-.5-.23-.61-.37-.11-.13-.16-.3-.16-.52,0-.38,.17-.67,.53-.88,.38-.23,.94-.35,1.66-.35,.5,0,.93,.06,1.29,.19,.36,.13,.72,.33,1.06,.6l.16,.13,.61-.76-.15-.13c-.42-.34-.87-.6-1.34-.77-.48-.17-1.02-.25-1.63-.25-.96,0-1.73,.19-2.3,.57-.6,.4-.9,.95-.9,1.64,0,.42,.1,.78,.31,1.06,.2,.27,.53,.5,.97,.68,.42,.17,1.01,.33,1.75,.47,.65,.13,1.16,.26,1.51,.38,.32,.12,.55,.25,.67,.41,.12,.14,.18,.33,.18,.56,0,.39-.19,.7-.57,.93-.41,.25-.96,.38-1.65,.38-.55,0-1.07-.1-1.54-.3-.47-.2-.85-.46-1.14-.79l-.15-.17-.66,.71,.11,.14c.34,.41,.82,.76,1.43,1.02,.6,.26,1.26,.39,1.95,.39,.95,0,1.73-.21,2.31-.61,.61-.42,.92-.99,.92-1.69,0-.44-.11-.82-.33-1.12-.22-.29-.56-.54-1.03-.73Z"/>
+        <path class="h-cls-5" d="M174.51,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <rect class="h-cls-5" x="174.55" y="77.57" width="1.03" height="7.81"/>
+        <path class="h-cls-5" d="M183.93,84.21c-.19,.09-.4,.18-.63,.24-.22,.06-.41,.1-.56,.1-.47,0-.79-.12-.94-.36-.17-.27-.25-.68-.25-1.23v-4.4h2.57v-.99h-2.57v-2.27l-1.03,.1v2.17h-1.59v.99h1.59v4.4c0,.83,.17,1.47,.49,1.89,.34,.44,.92,.66,1.73,.66,.5,0,1.04-.14,1.6-.43l.17-.09-.41-.89-.19,.09Z"/>
+        <path class="h-cls-5" d="M193.83,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="h-cls-5" d="M202.25,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <rect class="h-cls-5" x="206.86" y="77.57" width="1.03" height="7.81"/>
+        <path class="h-cls-5" d="M206.82,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <path class="h-cls-5" d="M218.34,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="h-cls-5" d="M234.87,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="h-cls-5" d="M246.33,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="h-cls-5" d="M262.65,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <rect class="h-cls-5" x="267.96" y="74.48" width="1.03" height="10.9"/>
+        <path class="h-cls-5" d="M284.5,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <polygon class="h-cls-5" points="295.51 77.57 294.23 77.57 293.08 79.12 292.04 80.47 289.89 77.57 288.61 77.57 291.41 81.31 288.38 85.38 289.63 85.38 292.05 82.16 294.45 85.38 295.74 85.38 292.68 81.31 295.51 77.57"/>
+        <path class="h-cls-5" d="M302.91,84.21c-.19,.09-.4,.18-.63,.24-.22,.06-.41,.1-.56,.1-.47,0-.79-.12-.94-.36-.17-.27-.25-.68-.25-1.23v-4.4h2.57v-.99h-2.57v-2.27l-1.03,.1v2.17h-1.59v.99h1.59v4.4c0,.83,.17,1.47,.49,1.89,.34,.44,.92,.66,1.73,.66,.5,0,1.04-.14,1.6-.43l.17-.09-.41-.89-.19,.09Z"/>
+        <path class="h-cls-5" d="M309.9,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="h-cls-5" d="M320.51,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="h-cls-5" d="M331.73,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="h-cls-5" d="M336.58,86.47c0,.64-.09,1.1-.27,1.35-.17,.24-.44,.35-.85,.35-.37,0-.71-.1-1.02-.29l-.2-.12-.39,.91,.16,.09c.51,.27,.99,.41,1.44,.41,.74,0,1.29-.23,1.64-.68,.34-.44,.51-1.1,.51-2.03v-8.9h-1.03v8.9Z"/>
+        <path class="h-cls-5" d="M336.54,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <path class="h-cls-5" d="M347.14,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="h-cls-5" d="M355.8,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="h-cls-5" d="M366.98,79.41c-.34-.62-.82-1.1-1.43-1.45-.6-.35-1.3-.52-2.06-.52s-1.44,.18-2.04,.52c-.6,.35-1.08,.83-1.43,1.45-.34,.61-.51,1.31-.51,2.07s.17,1.46,.51,2.07c.34,.61,.82,1.1,1.43,1.45,.6,.35,1.29,.52,2.04,.52s1.45-.18,2.06-.52c.6-.35,1.08-.83,1.43-1.45,.34-.61,.51-1.31,.51-2.07s-.17-1.46-.51-2.07Zm-3.48,5.11c-.56,0-1.07-.13-1.52-.39-.45-.26-.8-.63-1.05-1.09-.25-.46-.38-.99-.38-1.56s.13-1.1,.38-1.56c.25-.46,.6-.83,1.05-1.09,.45-.26,.96-.39,1.52-.39s1.07,.13,1.52,.39c.45,.26,.8,.63,1.06,1.09,.26,.46,.39,.99,.39,1.56s-.13,1.1-.39,1.56c-.26,.46-.61,.83-1.06,1.09-.45,.26-.96,.39-1.52,.39Z"/>
+      </g>
+      <path class="h-cls-2" d="M240.85,13.34h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.01c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(5.31 92.75) rotate(-22.05)"/>
+      <path class="h-cls-4" d="M251.28,13.4h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.07c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(471.66 157.46) rotate(-157.95)"/>
+      <path class="h-cls-1" d="M272.09,13.34h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.01c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(511.78 165.16) rotate(-157.95)"/>
+      <path class="h-cls-3" d="M261.66,13.4h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.07c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(6.81 100.57) rotate(-22.05)"/>
+      <g>
+        <path class="h-cls-5" d="M17.43,13.35C7.49,13.35,0,20.96,0,31.05s7.17,17.63,17.43,17.63c6,0,11.66-2.53,14.76-6.6l.3-.39-3.14-2.52-.31,.41c-2.54,3.36-7.66,4.86-11.61,4.86-7.01,0-12.17-4.53-13-11.34h29.91l.04-.45c.57-5.82-.75-10.69-3.83-14.09-3.04-3.36-7.7-5.2-13.12-5.2Zm12.98,15.85H4.43c.88-7.09,6.04-11.81,13-11.81,7.89,0,12.71,4.4,12.98,11.81Z"/>
+        <path class="h-cls-5" d="M78.09,19.83c-2.79-4.14-7.55-6.48-13.33-6.48-10.3,0-17.23,7.11-17.23,17.7s6.9,17.7,17.16,17.7c5.46,0,10.44-2.51,13.39-6.65v6.11h4.24V0h-4.24V19.83Zm-.07,11.16c0,7.84-5.52,13.53-13.12,13.53s-13.12-5.28-13.12-13.46c0-9.97,6.78-13.53,13.12-13.53,7.6,0,13.12,5.66,13.12,13.46Z"/>
+        <path class="h-cls-5" d="M124.29,32.87c0,6.68-4.7,11.58-11.17,11.64-.06,0-.11,0-.17,0-3.49,0-6.35-1.01-8.28-2.92-1.94-1.92-2.92-4.65-2.92-8.11V13.83h-4.3v19.72c0,9.24,6.1,15.2,15.55,15.2,4.8-.07,8.85-2,11.36-5.36v4.82h4.24V13.83h-4.3v19.05Z"/>
+        <path class="h-cls-5" d="M159.38,17.66c3.68,0,7.19,1.4,9.63,3.83l.35,.35,2.88-2.79-.37-.36c-3.38-3.31-7.81-5.13-12.49-5.13-10.38,0-17.63,7.19-17.63,17.5s7.41,17.5,17.63,17.5c4.74,0,9.18-1.82,12.49-5.14l.35-.35-2.93-2.93-.35,.35c-2.52,2.52-6.01,3.97-9.56,3.97-6.67,0-13.39-4.14-13.39-13.39s6.73-13.39,13.39-13.39Z"/>
+        <path class="h-cls-5" d="M201.73,13.29c-10.1,0-17.43,7.5-17.43,17.83s7.17,17.56,17.43,17.56,17.43-7.22,17.43-17.56-7.33-17.83-17.43-17.83Zm13.19,17.83c0,7.85-5.42,13.33-13.19,13.33s-13.19-5.48-13.19-13.33,5.55-13.73,13.19-13.73,13.19,5.77,13.19,13.73Z"/>
+        <path class="h-cls-5" d="M323.4,19.91c-2.85-4.05-7.63-6.42-13.12-6.42-9.94,0-17.43,7.55-17.43,17.56s7.49,17.7,17.43,17.7c5.35,0,9.96-2.3,13.12-6.51v5.97h4.3V13.89h-4.3v6.02Zm.29,11.17c0,3.53-1.19,6.81-3.35,9.24-2.43,2.74-5.91,4.18-10.06,4.18-7.6,0-13.12-5.66-13.12-13.46s5.52-13.39,13.12-13.39c9.21,0,13.41,6.96,13.41,13.43Z"/>
+        <polygon class="h-cls-5" points="366.48 14.56 357.94 34.6 354.54 43.2 351.08 34.67 343.16 14.56 338.48 14.56 352.1 48.13 345.72 63.01 350.33 63.01 371.17 14.56 366.48 14.56"/>
+      </g>
+    </g>
+  </g>
+</svg></div>
+    <div class="ttl">
+      <h1>Informe personalizado de opciones de grado</h1>
+      <p class="for">Preparado para Juan de Jove García</p>
+    </div>
+  </div>
+  <nav class="tabs"><button class="tab active" data-tab="intro" onclick="showTab('intro',this)">Introducción</button><button class="tab" data-tab="rva" onclick="showTab('rva',this)">Research vs Applied Sciences</button><button class="tab" data-tab="nl" onclick="showTab('nl',this)"><span class="flag flag-nl"><span></span><span></span><span></span></span> Países Bajos</button><button class="tab" data-tab="dk" onclick="showTab('dk',this)"><span class="flag flag-dk"><span class="h"></span><span class="v"></span></span> Dinamarca</button><button class="tab" data-tab="be" onclick="showTab('be',this)"><span class="flag flag-be"><span></span><span></span><span></span></span> Bélgica</button><button class="tab" data-tab="se" onclick="showTab('se',this)"><span class="flag flag-se"><span class="h"></span><span class="v"></span></span> Suecia</button></nav>
+</header>
+<main>
+
+<section class="panel active" id="tab-intro">
+ <div class="prose">
+  <p>Hola Juan,</p>
+  <p>Enhorabuena de nuevo por tu valentía y gracias por haber confiado en nosotros para acompañarte en este gran paso. Estoy convencido de que estás tomando una decisión súper acertada, de la que te alegrarás y acordarás toda la vida.</p>
+  <p>Estos días he estado trabajando en la búsqueda de grados en Industrial Engineering y programas afines que, según lo que hemos hablado, podrían interesarte.</p>
+  <p>Te dejo primero un índice para que te ayude a localizar las opciones en el listado, y a continuación el listado completo con todos los detalles relevantes, junto con unas indicaciones finales:</p>
+ </div>
+ <div class="notice lang-note">ℹ️ <div><strong>Nota:</strong> todos los grados incluidos en este informe se imparten íntegramente en inglés.</div></div>
+ <h2 class="h-sec">Índice de opciones</h2>
+ <div class="index"><div class="ix-group"><h4><span class="flag flag-nl"><span></span><span></span><span></span></span> Países Bajos</h4><ul><li><a href="#fontys-iem" onclick="goTo('nl','fontys-iem');return false;"><span class="ix-deg">Industrial Engineering and Management</span><span class="ix-uni">Fontys University of Applied Sciences</span></a></li><li><a href="#hz-iem" onclick="goTo('nl','hz-iem');return false;"><span class="ix-deg">Industrial Engineering and Management</span><span class="ix-uni">HZ University of Applied Sciences</span></a></li><li><a href="#twente-iem" onclick="goTo('nl','twente-iem');return false;"><span class="ix-deg">Industrial Engineering &amp; Management</span><span class="ix-uni">University of Twente</span></a></li><li><a href="#twente-me" onclick="goTo('nl','twente-me');return false;"><span class="ix-deg">Mechanical Engineering</span><span class="ix-uni">University of Twente</span></a></li><li><a href="#twente-bit" onclick="goTo('nl','twente-bit');return false;"><span class="ix-deg">Business Information Technology</span><span class="ix-uni">University of Twente</span></a></li><li><a href="#rug-iem" onclick="goTo('nl','rug-iem');return false;"><span class="ix-deg">Industrial Engineering &amp; Management</span><span class="ix-uni">University of Groningen</span></a></li><li><a href="#tue-ie" onclick="goTo('nl','tue-ie');return false;"><span class="ix-deg">BSc Industrial Engineering</span><span class="ix-uni">Eindhoven University of Technology (TU/e)</span></a></li><li><a href="#um-ce" onclick="goTo('nl','um-ce');return false;"><span class="ix-deg">Circular Engineering</span><span class="ix-uni">Maastricht University</span></a></li></ul></div><div class="ix-group"><h4><span class="flag flag-dk"><span class="h"></span><span class="v"></span></span> Dinamarca</h4><ul><li><a href="#sdu-eib" onclick="goTo('dk','sdu-eib');return false;"><span class="ix-deg">BA in Engineering, Innovation and Business</span><span class="ix-uni">University of Southern Denmark (SDU)</span></a></li><li><a href="#sdu-se" onclick="goTo('dk','sdu-se');return false;"><span class="ix-deg">BA in Software Engineering</span><span class="ix-uni">University of Southern Denmark (SDU)</span></a></li><li><a href="#sdu-me" onclick="goTo('dk','sdu-me');return false;"><span class="ix-deg">BEng in Mechanical Engineering</span><span class="ix-uni">University of Southern Denmark (SDU)</span></a></li><li><a href="#dtu-ge" onclick="goTo('dk','dtu-ge');return false;"><span class="ix-deg">BSc in General Engineering</span><span class="ix-uni">Technical University of Denmark (DTU)</span></a></li></ul></div><div class="ix-group"><h4><span class="flag flag-be"><span></span><span></span><span></span></span> Bélgica</h4><ul><li><a href="#kul-et" onclick="goTo('be','kul-et');return false;"><span class="ix-deg">BSc Engineering Technology</span><span class="ix-uni">KU Leuven</span></a></li></ul></div><div class="ix-group"><h4><span class="flag flag-se"><span class="h"></span><span class="v"></span></span> Suecia</h4><ul><li><a href="#ju-iem" onclick="goTo('se','ju-iem');return false;"><span class="ix-deg">Industrial Engineering and Management: Sustainable Supply Chain Management</span><span class="ix-uni">Jönköping University</span></a></li></ul></div></div>
+ <div class="todo">
+  <h2>¿Qué tienes que hacer ahora?</h2>
+  <p>Echa un vistazo a todas las opciones, explora el perfil de las ciudades, mira los videos, lee el contenido de las webs (asignaturas, especializaciones, etc.) y ve apuntando cualquier duda que te surja y pensando en qué opciones te gustan más. Cuando hayas terminado, avísame y buscamos un día y hora para tener una reunión, comentar las opciones y resolver dudas.</p>
+  <p>¡Un saludo!</p>
+ </div>
+</section>
+
+<section class="panel" id="tab-rva">
+ <div class="prose">
+  <h2 class="h-sec">Research vs Applied Sciences Universities</h2>
+  <p>Como creo que ya te hemos explicado, en la mayoría de países europeos tenemos que diferenciar entre <u>2 tipos de universidades</u>: "<em>Research</em>" y "<em>Applied Sciences</em>". Los dos tipos de universidad comparten muchos puntos muy atractivos, pero para entender bien estos dos sistemas, es interesante fijarse en sus principales diferencias:</p>
+  <div class="rva-grid">
+   <div class="rva"><h3>Metodología teórica vs práctica</h3>
+    <p>Las universidades de <em>Applied Sciences</em> destacan por usar una metodología muy práctica llamada PBL (<em>Project</em>/<em>Problem Based Learning</em>). Se trata de imitar desde el primer año un entorno de trabajo real por proyectos, en los que hay que colaborar con compañeros, investigar para encontrar y evaluar soluciones y consensuar una estrategia que después debe ser implementada en conjunto. Es una metodología súper interesante (la misma que se usa en Dinamarca) y que facilita mucho el aprendizaje y la obtención de habilidades reales que podrás aplicar en cuanto te gradúes. Este tipo de universidades casi siempre incluyen un periodo de prácticas profesionales obligatorio de 1 semestre. Las universidades de <em>Research</em> no tienen este enfoque tan práctico, sino que intentan sentar unas bases profundas de teoría y de habilidades de investigación para que los estudiantes luego elijan un máster en el que especializarse y donde sí adquieran habilidades más reales (más aplicables a su posición laboral). Estas universidades no suelen incluir prácticas dentro del grado.</p></div>
+   <div class="rva"><h3>Duración</h3>
+    <p>Las universidades de <em>Applied Sciences</em> duran un año más (4 años, 240 ECTS) porque incluyen prácticas en empresa y porque están pensadas para que accedas directamente al mercado laboral sin pasar por un máster.</p>
+    <p>Las de <em>Research</em> duran solo 3 años (180 ECTS) porque no tienen prácticas y se suelen complementar con un máster de 1 o 2 años.</p></div>
+   <div class="rva"><h3>Ranking / Prestigio</h3>
+    <p>El principal motivo por el cual se podría escoger una universidad de <em>Research</em> es por el mayor ranking y prestigio que estas universidades tienen.</p>
+    <p>Las universidades de <em>Applied Sciences</em> (<em>Hogeschools</em> en holandés) a veces son infravaloradas entre los estudiantes por no aparecer en los rankings internacionales (no tienen facultades de investigación que desarrollen estudios ni publicaciones científicas que es lo que más puntúa en los rankings).</p></div>
+   <div class="rva"><h3>Acceso a Másteres</h3>
+    <p>Aquí es importante diferenciar si tu máster será en Holanda u otro país. Si es fuera de Holanda, ambos títulos te dan las mismas oportunidades. Si se trata de Holanda, con tu título de universidad de <em>Research</em> podrás acceder a másteres tanto en universidades de <em>Research</em> como <em>Applied Sciences</em>. En cambio, con tu título de <em>Applied Sciences</em> podrás acceder a másteres en universidades de <em>Applied Sciences</em>, pero si quieres acceder a universidades de <em>Research,</em> te pedirán cursar un pre-máster (de 1 semestre o un año de duración).</p></div>
+  </div>
+  <p>Para que tengas más información, te dejo dos enlaces interesantes de 2 fuentes distintas (una universidad de <em>Research</em> y otra de <em>Applied Sciences</em>):</p>
+  <ul class="extlinks">
+   <li><a href="https://www.rug.nl/education/bachelor/international-students/study-choice-and-information/choose-a-study/" target="_blank" rel="noopener">Applied Science vs. Research University ↗</a></li>
+   <li><a href="https://www.inholland.nl/inhollandcom/about-inholland/types-of-universities/" target="_blank" rel="noopener">Types of universities in the Netherlands ↗</a></li>
+  </ul>
+  <p>Ahora sí, habiendo comentado estos detalles, te paso las opciones de estudio más interesantes para tu caso particular:</p>
+ </div>
+</section>
+
+<section class="panel" id="tab-nl">
+  <div class="cintro">
+    <div class="cflag"><span class="flag flag-nl"><span></span><span></span><span></span></span></div>
+    <div>
+      <h2>Países Bajos</h2>
+      <div class="cmeta"><span><b>Matrícula:</b> 2.771 €/año</span><span><b>Alojamiento:</b> ≈ 850 €/mes de media (más de 1.000 € en Ámsterdam, Rotterdam, La Haya o Eindhoven)</span></div>
+      <p>Los estudiantes europeos se benefician de una subvención parcial de los <u>estudios</u> universitarios a nivel de grado en Países Bajos, lo cual ubica el coste de matrícula en <strong class="txt-teal">2.771 €/año</strong>.</p>
+<p>Cabe destacar que el alojamiento en Paises Bajos suele ser mas elevado en otros países europeos, siendo la media 850 euros, aunque llegando a marcar una media superior a los 1000 euros en ciudades grandes como Amsterdam, Rotterdam, La Haya o Eindhoven.</p>
+    </div>
+  </div>
+  
+  <div class="sep"><span>UNIVERSITIES OF APPLIED SCIENCES</span></div>
+<article class="card" id="fontys-iem">
+  <header class="card-h">
+    <div class="card-t">
+      <h3><a class="ctitle" href="https://www.fontys.nl/en/Programmes/Industrial-Engineering-and-Management-bachelor-full-time.htm" target="_blank" rel="noopener">Industrial Engineering and Management <span class="clk">🖱️</span></a></h3>
+      <p class="school">Fontys University of Applied Sciences · Eindhoven</p>
+    </div>
+    <span class="diff diff-green">Admisión directa</span>
+  </header>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge none">No aparece en el ranking de Shanghái</span></div><p class="rank-note">Es una universidad de “<em>applied sciences</em>”, por lo que no aparece bien posicionada en los rankings internacionales.</p>
+  <div class="meta"><div class="m"><span class="mk">Ciudad</span><span class="mv">Eindhoven <small>(250.000 habitantes)</small></span>
+<button class="mapbtn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div><div class="m"><span class="mk">Duración</span><span class="mv">4 años (240 ECTS)</span></div><div class="m"><span class="mk">Coste</span><span class="mv">2.771 €/año <small>(tasa general en Países Bajos)</small></span></div><div class="m"><span class="mk">Idioma</span><span class="mv">Inglés</span></div><div class="m deadline"><span class="mk">Fecha límite</span><span class="mv">May 1st</span></div></div>
+  <div class="profile"><h4>Perfil de la ciudad</h4><p>Eindhoven es una ciudad de aproximadamente 250.000 habitantes, moderna, dinámica y con un marcado carácter tecnológico e innovador. Su ambiente universitario gira en torno a instituciones como Eindhoven University of Technology (TU/e) y Fontys, que atraen a estudiantes de numerosos países. Cerca del 20% de los estudiantes universitarios son internacionales, lo que favorece un entorno multicultural y el uso habitual del inglés. La bicicleta es el medio de transporte más característico y práctico para desplazarse, complementado por autobuses urbanos y trenes. No es necesario disponer de coche para vivir y estudiar en la ciudad. Su oferta cultural incluye el Van Abbemuseum, el barrio creativo Strijp-S y eventos internacionales como Dutch Design Week y el festival de luces GLOW. <strong>Dato curioso:</strong> Eindhoven es conocida como la «Ciudad de la Luz» por su vinculación histórica con Philips, fundada allí en 1891. Además, su aeropuerto está conectado con el centro mediante autobús, facilitando los desplazamientos de estudiantes y familiares.</p></div>
+  <div class="desc"><h4>Descripción del grado</h4><p>¿Quieres convertirte en director de una empresa técnica? El Bachelor in Industrial Engineering &amp; Management (IE&amp;M) en Eindhoven es tu mejor preparación. ¿Por qué? Se abordan todos los aspectos de la gestión de una empresa técnica. Obtendrás experiencia por proyectos en empresas reales. Tendrás excelentes oportunidades laborales después de graduarse en la región de Brainport. ¿Qué aprenderás? Trabajar en un equipo de gestión (internacional); liderar tu propio equipo o iniciar tu propio negocio; resolución de problemas en fabricación, logística y compras; conceptos básicos de marketing y ventas, I + D, estrategia, finanzas, recursos humanos; mejorar tu modelo de negocio; hacer frente a las diferencias culturales.</p></div>
+  <details><summary>Ver requisitos de admisión y fechas</summary>
+    <div class="dbody">
+      <div class="dl-box">📅 <strong>Fecha límite para presentar la matrícula:</strong> May 1st</div>
+      <h5>Requisitos de admisión</h5>
+<ul><li><strong>Académicos:</strong><ul><li>Bachiller (incluyendo Matemáticas y Física en 2º)</li></ul></li>
+<li><strong>De nivel de inglés:</strong><ul><li>Cambridge B2<ul><li>Puntaje mínimo de 169<ul><li>Incluyendo <em>listening, Reading, speaking &amp; writing</em></li></ul></li></ul></li></ul></li></ul>
+<h5>Fechas</h5>
+<ul><li><strong>Fecha de inicio:</strong> 1 de Septiembre</li>
+<li><strong>Apertura proceso de aplicación:</strong> 1 de octubre</li>
+<li><strong>Fecha de resolución:</strong> 3 – 6 semanas después de enviar aplicación</li></ul>
+<h5>Proceso de selección</h5>
+<p>No hay proceso de selección, si cumples los requisitos, la admisión está prácticamente garantizada.</p>
+    </div>
+  </details>
+  <div class="links"><a class="weblink" href="https://www.fontys.nl/en/Programmes/Industrial-Engineering-and-Management-bachelor-full-time.htm" target="_blank" rel="noopener">Web de la universidad ↗</a><a class="weblink alt" href="https://fontys.edu/Bachelors-masters/Bachelors/Industrial-Engineering-Management.htm?returnurl=%7B%22fields%22%3A%5B%7B%22key%22%3A%22wilIetsMet%22%2C%22value%22%3A%5B%22Engine%22%5D%7D%2C%7B%22key%22%3A%22lesplaats%22%2C%22value%22%3A%5B%22%22%5D%7D%5D%2C%22keywords%22%3A%22%22%7D" target="_blank" rel="noopener">Ficha del grado en fontys.edu ↗</a></div>
+</article>
+<article class="card" id="hz-iem">
+  <header class="card-h">
+    <div class="card-t">
+      <h3><a class="ctitle" href="https://hz.nl/en/study-programmes/industrial-engineering-and-management" target="_blank" rel="noopener">Industrial Engineering and Management <span class="clk">🖱️</span></a></h3>
+      <p class="school">HZ University of Applied Sciences · Middelburg</p>
+    </div>
+    <span class="diff diff-green">Admisión directa</span>
+  </header>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge none">No aparece en el ranking de Shanghái</span></div><p class="rank-note">Es una universidad de “<em>applied sciences</em>”, por lo que no aparece bien posicionada en los rankings internacionales.</p>
+  <div class="meta"><div class="m"><span class="mk">Ciudad</span><span class="mv">Middelburg <small>(50.000 habitantes)</small></span>
+<button class="mapbtn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div><div class="m"><span class="mk">Duración</span><span class="mv">4 años (240 ECTS)</span></div><div class="m"><span class="mk">Coste</span><span class="mv">2.771 €/año <small>(tasa general en Países Bajos)</small></span></div><div class="m"><span class="mk">Idioma</span><span class="mv">Inglés</span></div><div class="m deadline"><span class="mk">Fecha límite</span><span class="mv">May 1st</span></div></div>
+  <div class="profile"><h4>Perfil de la ciudad</h4><p>Middelburg es una ciudad histórica de tamaño pequeño, ideal para estudiantes que buscan un entorno universitario tranquilo, seguro y manejable, sin renunciar a una experiencia internacional. Su ambiente combina la vida académica con el carácter tradicional de una ciudad neerlandesa. Middelburg destaca por su campus integrado en el centro histórico, donde se encuentra University College Roosevelt. Su comunidad académica es pequeña, cercana e internacional, con estudiantes de numerosos países. La bicicleta y los desplazamientos a pie son los medios habituales; el tren permite viajar a otras ciudades neerlandesas. No suele ser necesario disponer de coche. La ciudad ofrece museos, mercados, cafés, eventos culturales y acceso cercano a playas y rutas ciclistas de Zelanda. <strong>Dato útil:</strong> UCR ofrece alojamiento garantizado a sus estudiantes, una ventaja importante para familias que planifican desde el extranjero.</p></div>
+  <div class="desc"><h4>Descripción del grado</h4><p>Desde el primer año, trabajarás en proyectos con organizaciones de sectores como la industria manufacturera, la sanidad, la logística y la tecnología. Como <strong>Ingeniero Industrial y Gestor</strong>, participarás en el diseño, la gestión, la optimización y la mejora de los procesos empresariales. Aprenderás a utilizar la tecnología, los datos, la gestión empresarial, el marketing, las ventas y las finanzas para ayudar a las organizaciones a ser más eficientes e innovadoras, minimizar riesgos, mejorar los procesos de producción y maximizar su rentabilidad.</p></div>
+  <details><summary>Ver requisitos de admisión y fechas</summary>
+    <div class="dbody">
+      <div class="dl-box">📅 <strong>Fecha límite para presentar la matrícula:</strong> May 1st</div>
+      <h5>Requisitos de admisión</h5>
+<ul><li><strong><em>Académicos:</em></strong><ul><li>Bachiller (incluyendo Matemáticas y Física en 2º)</li></ul></li>
+<li><strong><em>De nivel de inglés:</em></strong> Cambridge English B2</li></ul>
+<h5>Fechas</h5>
+<ul><li><strong>Fecha de inicio:</strong> 1 de Septiembre</li>
+<li><strong>Apertura proceso de aplicación:</strong> 1 de octubre</li>
+<li><strong>Fecha de resolución:</strong> 4 – 6 semanas después de enviar aplicación</li></ul>
+<h5>Proceso de selección</h5>
+<p>No hay proceso de selección, si cumples los requisitos, la admisión está prácticamente garantizada.</p>
+    </div>
+  </details>
+  <div class="links"><a class="weblink" href="https://hz.nl/en/study-programmes/industrial-engineering-and-management" target="_blank" rel="noopener">Web de la universidad ↗</a></div>
+</article><div class="sep"><span>RESEARCH UNIVERSITIES</span></div>
+<article class="card" id="twente-iem">
+  <header class="card-h">
+    <div class="card-t">
+      <h3><a class="ctitle" href="https://www.utwente.nl/en/education/bachelor/programmes/industrial-engineering-and-management/" target="_blank" rel="noopener">Industrial Engineering &amp; Management <span class="clk">🖱️</span></a></h3>
+      <p class="school">University of Twente · Enschede</p>
+    </div>
+    <span class="diff diff-green">Baja</span>
+  </header>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge"><a href="https://www.shanghairanking.com/universities/university-of-twente" target="_blank" rel="noopener">#12 en Países Bajos</a></span><span class="rbadge gold"><a href="https://www.shanghairanking.com/universities/university-of-twente" target="_blank" rel="noopener">#501-600 del mundo</a></span></div>
+  <div class="meta"><div class="m"><span class="mk">Ciudad</span><span class="mv">Enschede <small>(162.000 habitantes)</small></span>
+<button class="mapbtn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div><div class="m"><span class="mk">Duración</span><span class="mv">3 años (180 ECTS)</span></div><div class="m"><span class="mk">Coste</span><span class="mv">2.771€</span></div><div class="m"><span class="mk">Idioma</span><span class="mv">Inglés</span></div><div class="m deadline"><span class="mk">Fecha límite</span><span class="mv">1 de Julio</span></div></div>
+  <div class="profile"><h4>Perfil de la ciudad</h4><p>Enschede es una ciudad de aproximadamente 162.000 habitantes, situada al este de los Países Bajos, cerca de la frontera alemana. Es un importante centro universitario, con cerca de 30.000 estudiantes y tres instituciones destacadas: University of Twente, Saxion University of Applied Sciences y ArtEZ. Su ambiente es juvenil, dinámico e internacional, con más de 150 nacionalidades y una amplia oferta de programas en inglés. La bicicleta es el medio de transporte más habitual entre estudiantes, complementado por autobuses y trenes. No es necesario disponer de automóvil. Su oferta cultural incluye museos, teatros, festivales musicales, asociaciones estudiantiles y una animada vida social en el centro. <strong>Dato curioso:</strong> Enschede organiza la <em>Batavierenrace</em>, considerada la mayor carrera universitaria de relevos del mundo. Además, está a poca distancia de Alemania, ideal para excursiones internacionales</p></div>
+  <div class="desc"><h4>Descripción del grado</h4><p>En este grado conocerás tanto las oportunidades como los desafíos del ámbito técnico y no técnico. Por ejemplo, podrías trabajar en proyectos destinados a mejorar la eficiencia de los procesos de fabricación. Analizarás los flujos de producción, identificarás cuellos de botella y utilizarás datos para proponer mejoras. Para ello, necesitarás conocimientos de matemáticas, análisis de datos, oportunidades de negocio y trabajo en equipo. El programa de Ingeniería Industrial y Gestión de la Universidad de Twente se centra en distintos sectores, especialmente la industria, el transporte, la sanidad y las finanzas. En cada módulo, trabajarás en un proyecto en equipo directamente relacionado con desafíos del mundo real, que a menudo surgen de situaciones planteadas por organizaciones reconocidas de estos sectores. Elaborarás planes, colaborarás en equipos multidisciplinares, buscarás información, analizarás datos, distribuirás tareas, redactarás informes y realizarás presentaciones. <strong>¡La mejor manera de adquirir experiencia práctica y aplicar tus conocimientos a situaciones reales!</strong></p></div>
+  <details><summary>Ver requisitos de admisión y fechas</summary>
+    <div class="dbody">
+      <div class="dl-box">📅 <strong>Fecha límite para presentar la matrícula:</strong> 1 de Julio</div>
+      <h5>Requisitos</h5>
+<ul><li><strong>Académicos:</strong><ul><li>Título de bachiller aprobado con una media de 5 en cada asignatura + EVAU (apto)</li><li>Matemáticas en el EVAU (apto)</li></ul></li>
+<li><strong>De nivel de inglés:</strong><ul><li><strong>IELTS:</strong> Nota mínima 6.0 (mínimo 5.5 en cada subcomponente)</li><li><strong>TOEFL:</strong> Nota mínima 90 (mínimo 21 en cada subcomponente)</li><li><strong>C1 Advanced:</strong> Puntaje mínimo de 169 (mínimo de 162 en cada subcomponente)</li></ul></li></ul>
+<h5>Proceso de aplicación</h5>
+<ul><li><strong>Apertura proceso de aplicación:</strong> 1 de octubre</li>
+<li><strong>Fecha de resolución:</strong> 6- 8 semanas (aproximadamente). Rolling admissions</li>
+<li><strong>Fecha de inicio:</strong> 1 de septiembre</li></ul>
+<h5>Proceso de selección</h5>
+<p><strong>No hay proceso de selección</strong>: si se cumplen los requisitos, tu admisión está prácticamente garantizada.</p>
+<p><strong>Dificultad de acceso:</strong> <span class="txt-green">BAJA</span></p>
+    </div>
+  </details>
+  <div class="links"><a class="weblink" href="https://www.utwente.nl/en/education/bachelor/programmes/industrial-engineering-and-management/" target="_blank" rel="noopener">Web de la universidad ↗</a></div>
+</article>
+<article class="card" id="twente-me">
+  <header class="card-h">
+    <div class="card-t">
+      <h3><a class="ctitle" href="https://www.utwente.nl/en/education/bachelor/programmes/mechanical-engineering/#why-study-mechanical-engineering" target="_blank" rel="noopener">Mechanical Engineering <span class="clk">🖱️</span></a></h3>
+      <p class="school">University of Twente · Enschede</p>
+    </div>
+    <span class="diff diff-green">Media</span>
+  </header>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge"><a href="https://www.shanghairanking.com/universities/university-of-twente" target="_blank" rel="noopener">#12 en Países Bajos</a></span><span class="rbadge"><a href="https://www.shanghairanking.com/universities/university-of-twente" target="_blank" rel="noopener">#501-600 del mundo</a></span><span class="rbadge gold"><a href="https://www.shanghairanking.com/universities/university-of-twente" target="_blank" rel="noopener">#35 en Ingeniería Mecánica</a></span></div>
+  <div class="meta"><div class="m"><span class="mk">Ciudad</span><span class="mv">Enschede <small>(162.000 habitantes)</small></span>
+<button class="mapbtn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div><div class="m"><span class="mk">Duración</span><span class="mv">3 años (180 ECTS)</span></div><div class="m"><span class="mk">Coste</span><span class="mv">2.771</span></div><div class="m"><span class="mk">Idioma</span><span class="mv">Inglés</span></div><div class="m deadline"><span class="mk">Fecha límite</span><span class="mv">1 de mayo</span></div></div>
+  
+  <div class="desc"><h4>Descripción del grado</h4><p>Durante el primer y segundo año, estudiarás módulos sobre Diseño, Energía, Materiales y Mecánica, combinando teoría, proyectos y formación académica. En el tercer año, podrás elegir un minor de 30 ECTS (que incluso puedes hacer en el extranjero) y deberás completar un trabajo de fin de grado de 15 ECTS. Las clases se imparten en inglés y las evaluaciones incluyen exámenes, trabajos orales y prácticos, con opciones para recuperar en cada trimestre.</p></div>
+  <details><summary>Ver requisitos de admisión y fechas</summary>
+    <div class="dbody">
+      <div class="dl-box">📅 <strong>Fecha límite para presentar la matrícula:</strong> 1 de mayo</div>
+      <h5>Requisitos</h5>
+<ul><li><strong>Académicos:</strong> Bachiller (incluyendo Matemáticas y Física en 2º)</li>
+<li><strong>Requisitos de inglés (se ha de entregar antes del 1 de mayo):</strong><ul>
+<li><strong>IELTS:</strong> Nota mínima 6.0 (mínimo 5.5 en cada subcomponente)</li>
+<li><strong>TOEFL:</strong> Nota mínima 90 (mínimo 21 en cada subcomponente)</li>
+<li><strong>C1 Advanced:</strong> Puntaje mínimo de 169 (mínimo de 162 en cada subcomponente)</li></ul></li></ul>
+<h5>Proceso de selección</h5>
+<p>El matching en la Universidad de Twente es una prueba diseñada para confirmar si la carrera elegida encaja con tus aptitudes e intereses. Es obligatorio para quienes se inscriben antes del 1 de mayo; de no participar, podrían denegarte el acceso. El proceso, que puede incluir cuestionarios, entrevistas o jornadas de prueba, concluye con una recomendación orientativa —puede ser positiva, incluir sugerencias de mejora, o incluso aconsejar reconsiderar la elección—, pero no determina directamente tu admisión.</p>
+<p><strong>Dificultad de admisión:</strong> MEDIA</p>
+    </div>
+  </details>
+  <div class="links"><a class="weblink" href="https://www.utwente.nl/en/education/bachelor/programmes/mechanical-engineering/#why-study-mechanical-engineering" target="_blank" rel="noopener">Web de la universidad ↗</a></div>
+</article>
+<article class="card" id="twente-bit">
+  <header class="card-h">
+    <div class="card-t">
+      <h3><a class="ctitle" href="https://www.utwente.nl/en/education/bachelor/programmes/business-information-technology/" target="_blank" rel="noopener">Business Information Technology <span class="clk">🖱️</span></a></h3>
+      <p class="school">University of Twente · Enschede</p>
+    </div>
+    <span class="diff diff-green">Media</span>
+  </header>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge"><a href="https://www.shanghairanking.com/rankings/arwu/2025" target="_blank" rel="noopener">#12 en Países Bajos</a></span><span class="rbadge gold"><a href="https://www.shanghairanking.com/universities/university-of-twente" target="_blank" rel="noopener">#501-600 del mundo</a></span></div>
+  <div class="meta"><div class="m"><span class="mk">Ciudad</span><span class="mv">Enschede <small>(158.000 habitantes)</small></span>
+<button class="mapbtn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div><div class="m"><span class="mk">Duración</span><span class="mv">3 años (180 ECTS)</span></div><div class="m"><span class="mk">Coste</span><span class="mv">2771</span></div><div class="m"><span class="mk">Idioma</span><span class="mv">Inglés</span></div><div class="m deadline"><span class="mk">Fecha límite</span><span class="mv"><span class="txt-red">1 de julio</span></span></div></div>
+  
+  <div class="desc"><h4>Descripción del grado</h4><p>En este grado aprenderás lo necesario para ayudar a las empresas, incluidos sus empleados, máquinas y procesos, a desempeñarse mejor y de manera más sostenible en nuestra sociedad en rápida digitalización. Aprenderás rápidamente sobre gestión de empresas, abarcando disciplinas como modelos de negocios, ingeniería financiera y gestión de proyectos. También te convertirás en un experto en IT con conocimientos de programación, diseño de software, interacción entre humanos y tecnología, o sistemas de gestión de flujo de trabajo que te permitirán automatizar los procesos comerciales logísticos, administrativos y financieros dentro de una organización. Este grado te ayudará a comprender los problemas y desafíos que las empresas pueden enfrentar, y te dará las habilidades necesarias para resolverlos mediante el diseño e implementación de sistemas socio-técnicos y digitales complejos, eficaces y orientados al futuro.</p></div>
+  <details><summary>Ver requisitos de admisión y fechas</summary>
+    <div class="dbody">
+      <div class="dl-box">📅 <strong>Plazo límite para enviar matrícula<span class="txt-red">: 1 de julio.</span></strong></div>
+      <h5>Requisitos</h5>
+<ul><li><strong>Académicos:</strong><ul><li>Bachiller (incluyendo Matemáticas y Física en 2º)</li></ul></li>
+<li><strong>De nivel de inglés</strong><ul><li>IELTS: Nota mínima 6.0 (mínimo 5.5 en cada subcomponente)</li><li>TOEFL: Nota mínima 90 (mínimo 21 en cada subcomponente)</li><li>C1 Advanced: Puntaje mínimo de 169 (mínimo de 162 en cada subcomponente)</li></ul></li></ul>
+<h5>Proceso de selección</h5>
+<p>Si presentaste tu solicitud antes de las fechas límite establecidas, tienes derecho a una revisión de elección de estudios (<em>study choice check</em>): un proceso de coincidencia (obligatorio) en el que tanto tú como el programa descubrís si realmente sois una buena combinación. Este proceso varía según el programa. A menudo implica explicar tu motivación y/o asistir a una jornada de prueba. Puedes considerar la revisión de elección de estudios como una verificación final tanto para ti como para el programa, con el fin de asegurarte de que has elegido el programa adecuado.</p>
+<p><strong>Dificultad de admisión:</strong> Media</p>
+    </div>
+  </details>
+  <div class="links"><a class="weblink" href="https://www.utwente.nl/en/education/bachelor/programmes/business-information-technology/" target="_blank" rel="noopener">Web de la universidad ↗</a></div>
+</article>
+<article class="card" id="rug-iem">
+  <header class="card-h">
+    <div class="card-t">
+      <h3><a class="ctitle" href="https://www.rug.nl/bachelors/industrial-engineering-and-management/" target="_blank" rel="noopener">Industrial Engineering &amp; Management <span class="clk">🖱️</span></a></h3>
+      <p class="school">University of Groningen · Groningen</p>
+    </div>
+    <span class="diff diff-green">Baja</span>
+  </header>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge"><a href="https://www.shanghairanking.com/universities/university-of-groningen" target="_blank" rel="noopener">#2 en Países Bajos</a></span><span class="rbadge gold"><a href="https://www.shanghairanking.com/universities/university-of-groningen" target="_blank" rel="noopener">#84 del mundo</a></span></div>
+  <div class="meta"><div class="m"><span class="mk">Ciudad</span><span class="mv">Groningen <small>(250.000 habitantes)</small></span>
+<button class="mapbtn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div><div class="m"><span class="mk">Duración</span><span class="mv">3 años (180 ECTS)</span></div><div class="m"><span class="mk">Coste</span><span class="mv">2.771 €</span></div><div class="m"><span class="mk">Idioma</span><span class="mv">Inglés</span></div><div class="m deadline"><span class="mk">Fecha límite</span><span class="mv">15 de enero</span></div></div>
+  <div class="profile"><h4>Perfil de la ciudad</h4><p>Groningen es una ciudad universitaria joven, dinámica y relativamente compacta, con aproximadamente 250.000 habitantes, de los cuales cerca de 60.000 son estudiantes. Su ambiente es marcadamente universitario, con una comunidad estudiantil activa y numerosas asociaciones académicas, deportivas y sociales. La bicicleta es el medio de transporte por excelencia: gran parte de los desplazamientos cotidianos se realizan en dos ruedas. También cuenta con autobuses y conexiones ferroviarias; no es necesario depender de un automóvil. Es una ciudad internacional y multicultural, con estudiantes de más de 120 nacionalidades y amplia presencia del inglés. Su oferta cultural incluye museos, teatros, conciertos y festivales como Eurosonic y Noorderzon. <strong>Dato curioso:</strong> ¡aproximadamente uno de cada cuatro habitantes es estudiante! Además, la Universidad de Groningen, fundada en 1614, es una de las más antiguas de los Países Bajos. Es un entorno atractivo para combinar formación académica, independencia y experiencias internacionales</p></div>
+  <div class="desc"><h4>Descripción del grado</h4><p>Qué puedes esperar del grado en Ingeniería Industrial y Gestión (IEM)</p>
+<p>Combinar asignaturas técnicas como matemáticas, física, química y programación con materias de empresa, gestión y logística.</p>
+<p>Trabajar en desafíos del mundo real, como la producción sostenible, la optimización de la cadena de suministro y los sistemas de energías renovables.</p>
+<p>Prepararte para desarrollar una carrera profesional internacional en la intersección entre tecnología y empresa.</p>
+<p>En este grado universitario recibirás una formación como ingeniero, desarrollando sólidas competencias analíticas, técnicas y de gestión. Aprenderás a analizar problemas, diseñar soluciones y evaluar su viabilidad tanto desde el punto de vista técnico como económico.</p>
+<p>Desde el desarrollo de nuevos productos hasta la mejora de la eficiencia energética, descubrirás cómo la ingeniería contribuye tanto al éxito empresarial como al desarrollo sostenible.</p>
+<p>Gracias a su enfoque internacional, sus asignaturas impartidas en inglés y su diversa comunidad estudiantil, este programa te prepara para desarrollar tu carrera profesional en empresas e industrias de todo el mundo<strong>.</strong></p></div>
+  <details><summary>Ver requisitos de admisión y fechas</summary>
+    <div class="dbody">
+      <div class="dl-box">📅 <strong>Fecha límite para presentar la matrícula:</strong> 15 de enero</div>
+      <h5>Requisitos de acceso</h5>
+<ul><li><strong>Académicos:</strong> Bachillerato español<ul><li>Modalidad Ciencias con Matemáticas de 2º curso</li></ul></li>
+<li><strong>Requisitos de inglés:</strong><ul>
+<li><strong>IELTS Academic:</strong> Nota mínima 6 (Speaking &amp; Writing:6, Listening &amp; Reading: 5.5);</li>
+<li><strong>TOEFL internet-based:</strong> overall score 80 (Speaking 20, Writing 20)</li>
+<li>Cambridge C1 Advanced or C2 Proficiency (overall score 169, Speaking &amp; Writing 165, Listening 160, Reading 160).</li></ul></li></ul>
+<h5>Proceso de aplicación</h5>
+<ul><li><strong>Apertura proceso de aplicación:</strong> 1 de octubre</li>
+<li><strong>Fecha de resolución:</strong> 15 de abril</li>
+<li><strong>Fecha de inicio:</strong> 1ra semana de septiembre</li></ul>
+<h5>Proceso de selección</h5>
+<p>No hay proceso de selección. Cumplir con los requisitos de admisión basta para conseguir la admisión.</p>
+<p><strong>Dificultad de acceso:</strong> baja</p>
+    </div>
+  </details>
+  <div class="links"><a class="weblink" href="https://www.rug.nl/bachelors/industrial-engineering-and-management/" target="_blank" rel="noopener">Web de la universidad ↗</a></div>
+</article>
+<article class="card" id="tue-ie">
+  <header class="card-h">
+    <div class="card-t">
+      <h3><a class="ctitle" href="https://www.tue.nl/en/education/bachelor-college/bachelor-industrial-engineering" target="_blank" rel="noopener">BSc Industrial Engineering <span class="clk">🖱️</span></a></h3>
+      <p class="school">Eindhoven University of Technology (TU/e) · Eindhoven</p>
+    </div>
+    <span class="diff diff-green">Baja</span>
+  </header>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge"><a href="https://www.shanghairanking.com/universities/eindhoven-university-of-technology" target="_blank" rel="noopener">#10 en Países Bajos</a></span><span class="rbadge gold"><a href="https://www.shanghairanking.com/universities/eindhoven-university-of-technology" target="_blank" rel="noopener">#301-400 del mundo</a></span></div>
+  <div class="meta"><div class="m"><span class="mk">Ciudad</span><span class="mv">Eindhoven <small>(246.000 habitantes)</small></span>
+<button class="mapbtn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div><div class="m"><span class="mk">Duración</span><span class="mv">3 años (180 ECTS)</span></div><div class="m"><span class="mk">Coste</span><span class="mv">2.771 €/año</span></div><div class="m"><span class="mk">Idioma</span><span class="mv">Inglés</span></div><div class="m deadline"><span class="mk">Fecha límite</span><span class="mv">1 de mayo</span></div></div>
+  <div class="profile"><h4>Perfil de la ciudad</h4><p>Eindhoven es una ciudad de tamaño medio (unos 246.000 habitantes), moderna y dinámica, conocida por su fuerte vinculación con la tecnología, el diseño y la innovación. Su ambiente universitario es joven y activo, impulsado por instituciones como TU/e y Fontys. La internacionalidad es elevada: TU/e reúne estudiantes de más de 103 nacionalidades, con un 37% de alumnado internacional. La bicicleta es el medio de transporte más habitual para desplazamientos cotidianos, aunque cuenta con autobuses y conexiones ferroviarias. No es necesario depender del coche. Su oferta cultural incluye museos, conciertos, Dutch Design Week y el festival luminoso GLOW. Como dato práctico, el aeropuerto de Eindhoven conecta la ciudad con numerosos destinos europeos y está comunicado mediante autobús, facilitando las visitas familiares</p></div>
+  <div class="desc"><h4>Descripción del grado</h4><p>En toda organización exitosa, no solo importan los productos, sino también cómo se diseñan los procesos que hay detrás de ellos. Desde la logística y la planificación hasta el comportamiento humano y la toma de decisiones basada en datos, el rendimiento de una empresa depende de cómo se integren y funcionen conjuntamente todos estos elementos. En el <strong>Grado en Ingeniería Industrial</strong> de la <strong>Universidad Tecnológica de Eindhoven (TU/e)</strong>, aprenderás a entender los procesos empresariales como sistemas que pueden analizarse, modelizarse y mejorarse. Con un enfoque especial en la <strong>tecnología, las personas y los datos</strong>, este programa te proporcionará las herramientas necesarias para diseñar soluciones que permitan a las empresas ser más eficientes, innovadoras y resilientes.</p></div>
+  <details><summary>Ver requisitos de admisión y fechas</summary>
+    <div class="dbody">
+      <div class="dl-box">📅 <strong>Fecha límite para presentar la matrícula:</strong> 1 de mayo</div>
+      <h5>Requisitos de acceso</h5>
+<ul><li><strong>Académicos:</strong> Bachillerato + EVAU superada con nota mínima de 6/10 en todas las materias de la fase obligatoria<ul><li><strong><em><span class="txt-red">PAU/EVAU Matematicas II</span></em></strong></li></ul></li>
+<li><strong>Requisitos de inglés</strong><ul>
+<li>IELTS Academic mínimo overall 6.0 y ninguna subseccion por debajo del 5.5</li>
+<li>TOEFL internet-based overall score 80 y un mínimo de 17 en Speaking y 19 en Writing).</li>
+<li>Cambridge C1 (CAE) mínimo 169 overall y un mínimo de 162 en Writing y Speaking</li></ul></li></ul>
+<h5>Proceso de aplicación</h5>
+<ul><li><strong>Apertura proceso de aplicación:</strong> 1 de octubre</li>
+<li><strong>Fecha de resolución:</strong> 4-6 semanas después de haber aplicado. Rolling admissions.</li>
+<li><strong>Fecha de inicio:</strong> 1 de septiembre</li></ul>
+<h5>Proceso de selección</h5>
+<p>No hay proceso de selección. Todos los candidatos que cumplan los requisitos de admisión deberían recibir su oferta condicional tras presentar la matrícula, que será oficial al presentar las notas finales.</p>
+<p><strong>Dificultad de acceso:</strong> Baja</p>
+    </div>
+  </details>
+  <div class="links"><a class="weblink" href="https://www.tue.nl/en/education/bachelor-college/bachelor-industrial-engineering" target="_blank" rel="noopener">Web de la universidad ↗</a></div>
+</article>
+<article class="card" id="um-ce">
+  <header class="card-h">
+    <div class="card-t">
+      <h3><a class="ctitle" href="https://www.maastrichtuniversity.nl/education/bachelor/programmes/circular-engineering" target="_blank" rel="noopener">Circular Engineering <span class="clk">🖱️</span></a></h3>
+      <p class="school">Maastricht University · Maastricht</p>
+    </div>
+    <span class="diff diff-green">Baja</span>
+  </header>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge"><a href="https://www.shanghairanking.com/universities/maastricht-university" target="_blank" rel="noopener">#10-11 en Países Bajos</a></span><span class="rbadge gold"><a href="https://www.shanghairanking.com/universities/maastricht-university" target="_blank" rel="noopener">#301-400 del mundo</a></span></div>
+  <div class="meta"><div class="m"><span class="mk">Ciudad</span><span class="mv">Maastricht <small>(123.000 habitantes)</small></span>
+<button class="mapbtn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div><div class="m"><span class="mk">Duración</span><span class="mv">3 años (180 ECTS)</span></div><div class="m"><span class="mk">Coste</span><span class="mv">2.771€</span></div><div class="m"><span class="mk">Idioma</span><span class="mv">Inglés</span></div><div class="m deadline"><span class="mk">Fecha límite</span><span class="mv">31 de agosto</span></div></div>
+  <div class="profile"><h4>Perfil de la ciudad</h4><p>Maastricht es una ciudad de aproximadamente 123.000 habitantes, histórica, acogedora y con un ambiente universitario muy internacional. Maastricht University cuenta con cerca de 23.000 estudiantes y destaca por su metodología de aprendizaje basado en problemas y trabajo en pequeños grupos. Más del 60% de sus estudiantes son internacionales, procedentes de 128 nacionalidades. La bicicleta y los desplazamientos a pie son habituales; también dispone de autobuses y buenas conexiones ferroviarias, por lo que no es necesario tener automóvil. Su oferta cultural incluye museos, teatros, cines, conciertos, festivales y una animada vida gastronómica. <strong>Dato curioso:</strong> Maastricht está situada junto a las fronteras de Bélgica y Alemania, lo que permite viajar fácilmente a otros países europeos. Además, fue la ciudad donde se firmó el Tratado de Maastricht (1992), que dio origen a la Unión Europea.</p></div>
+  <div class="desc"><h4>Descripción del grado</h4><p>Eliges <strong>Ingeniería Circular (Circular Engineering)</strong> porque, como ingeniero, quieres trabajar en el desarrollo de soluciones técnicas para afrontar los grandes desafíos de la sociedad. Comprendes que la escasez de materias primas, la complejidad de las cadenas de producción y la contaminación requieren innovaciones técnicas inteligentes. En este programa, desarrollarás habilidades analíticas, de diseño y modelización que te permitirán mejorar de forma fundamental los materiales, los procesos y los sistemas, con el objetivo de que los productos tengan una vida útil más larga, se diseñen de manera más eficiente y puedan funcionar siguiendo los principios de la economía circular</p></div>
+  <details><summary>Ver requisitos de admisión y fechas</summary>
+    <div class="dbody">
+      <div class="dl-box">📅 <strong>Fecha límite para presentar la matrícula:</strong> 31 de agosto</div>
+      <h5>Requisitos</h5>
+<ul><li><strong>Académicos</strong>: Título de Bachiller con una nota media superior a 7,0 en el último año + Prueba de Acceso a la Universidad PAU, EBAU o EvAU, con calificación de APTO.<ul><li><em>Matemáticas I y II</em></li></ul></li>
+<li><strong>Requisitos de inglés:</strong><ul><li>Como has estudiado y vas a seguir estudiando inglés hasta el último año de tu formación secundaria en España, cumples automáticamente con los requisitos de inglés, y no necesitas entregar un certificado oficial de inglés</li></ul></li></ul>
+<h5>Proceso de aplicación</h5>
+<ul><li><strong>Apertura proceso de aplicación:</strong> 1 de octubre</li>
+<li><strong>Fecha de resolución:</strong> 15 de Abril</li>
+<li><strong>Fecha de inicio:</strong> 1 de septiembre</li></ul>
+<h5>Proceso de selección</h5>
+<p>No hay proceso de selección. Todos los candidatos que cumplan los requisitos de admisión deberían recibir su oferta condicional tras presentar la matrícula, que será oficial al presentar las notas finales.</p>
+<p><strong>Dificultad de admisión:</strong> Baja</p>
+    </div>
+  </details>
+  <div class="links"><a class="weblink" href="https://www.maastrichtuniversity.nl/education/bachelor/programmes/circular-engineering" target="_blank" rel="noopener">Web de la universidad ↗</a><a class="weblink alt" href="https://www.maastrichtuniversity.nl/education/bachelor/programmes/circular-engineering/why-this-programme" target="_blank" rel="noopener">Por qué este programa (web de la universidad) ↗</a></div>
+</article>
+  <div class="mapwrap" id="map-nl"><h3>Mapa de las universidades — Países Bajos</h3><div class="map" id="leaflet-nl"></div></div>
+</section>
+<section class="panel" id="tab-dk">
+  <div class="cintro">
+    <div class="cflag"><span class="flag flag-dk"><span class="h"></span><span class="v"></span></span></div>
+    <div>
+      <h2>Dinamarca</h2>
+      <div class="cmeta"><span><b>Matrícula:</b> 0 €/año</span><span><b>Alojamiento:</b> ≈ 600 €/mes</span></div>
+      <p>Los estudiantes europeos tenemos los <u>estudios</u> subvencionados en Dinamarca, siendo el coste anual que tenemos que pagar de <strong class="txt-teal">0€ / año</strong>. Adicionalmente, el coste medio del <u>alojamiento</u> en Dinamarca es de aproximadamente 600 € / mes.</p>
+    </div>
+  </div>
+  
+  <div class="sep"><span>RESEARCH UNIVERSITIES</span></div>
+<article class="card" id="sdu-eib">
+  <header class="card-h">
+    <div class="card-t">
+      <h3><a class="ctitle" href="https://www.sdu.dk/en/uddannelse/bachelor/innovation_and_business/adgangskrav" target="_blank" rel="noopener">BA in Engineering, Innovation and Business <span class="clk">🖱️</span></a></h3>
+      <p class="school">University of Southern Denmark (SDU) · Sønderborg</p>
+    </div>
+    <span class="diff diff-green">Media</span>
+  </header>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge"><a href="https://www.shanghairanking.com/rankings/arwu/2025" target="_blank" rel="noopener">#4 en Dinamarca</a></span><span class="rbadge gold"><a href="https://www.shanghairanking.com/rankings/arwu/2025" target="_blank" rel="noopener">#301-400 del mundo</a></span></div>
+  <div class="meta"><div class="m"><span class="mk">Ciudad</span><span class="mv">Sønderborg <small>(28.333 habitantes (aprox.))</small></span>
+<button class="mapbtn" onclick="scrollToMap('dk','map-dk')">🗺️ Ver mapa</button></div><div class="m"><span class="mk">Duración</span><span class="mv">3 años (180 ECTS)</span></div><div class="m"><span class="mk">Coste</span><span class="mv">0 €/año <small>(tasa general en Dinamarca)</small></span></div><div class="m"><span class="mk">Idioma</span><span class="mv">Inglés</span></div><div class="m deadline"><span class="mk">Fecha límite</span><span class="mv"><span class="txt-red">15 de marzo</span></span></div><div class="m"><span class="mk">Plazas</span><span class="mv">65</span></div></div>
+  <div class="profile"><h4>Perfil de la ciudad</h4><p>Sønderborg es una ciudad costera del sur de Dinamarca, de tamaño mediano-pequeño y ambiente tranquilo, seguro y familiar. Su universidad (University of Southern Denmark, SDU) reúne aproximadamente 1.300 estudiantes en un entorno académico cercano, innovador e internacional. Destaca la diversidad: hay estudiantes de más de 50 países y numerosos programas impartidos en inglés. La bicicleta es uno de los medios de transporte más habituales: la ciudad es compacta y permite desplazarse fácilmente entre universidad, alojamiento y zonas de ocio. También dispone de autobuses; el automóvil resulta más útil para explorar los alrededores. Su oferta cultural incluye conciertos, cine, festivales, cafés, actividades deportivas y espacios juveniles. <strong>Dato curioso:</strong> el campus universitario está en Alsion, un edificio que combina universidad, investigación, empresas y sala de conciertos. Además, su proximidad a Alemania permite viajar fácilmente a ciudades como Flensburg o Hamburgo.</p></div>
+  <div class="desc"><h4>Descripción del grado</h4><p>Si estás interesado en convertir tus ideas en realidad y desarrollar tanto tu espíritu emprendedor como tus habilidades técnicas, este programa de Ingeniería, Innovación y Negocios de la Universidad de SDU puede ser ideal para ti. Aprenderás a dominar todo el proceso de innovación: desde generar ideas hasta diseñar prototipos, optimizar la producción y llevar tus soluciones al mercado, combinando conocimientos en mecánica, electrónica, programación y desarrollo de negocio.</p>
+<p>Además, trabajarás con herramientas avanzadas —como simulación y realidad virtual— y formarás parte de proyectos interdisciplinarios reales que te preparan para enfrentar los desafíos del futuro. La formación es internacional, impartida en inglés, práctica y orientada a proyectos, lo que te prepara para diseñar productos inteligentes, modelos de negocio innovadores y trabajar en entornos colaborativos reales.</p></div>
+  <details><summary>Ver requisitos de admisión y fechas</summary>
+    <div class="dbody">
+      <div class="dl-box">📅 <strong>Fecha límite para presentar la matrícula:</strong> <strong><span class="txt-red">15 de marzo.</span></strong></div>
+      <h5>Requisitos de admisión</h5>
+<ul><li><strong>Académicos:</strong> Bachillerato español. Además, es necesario demostrar que has cursado, durante los últimos 3 cursos, las siguientes horas en las siguientes asignaturas:<ul>
+<li>English level B – 210 horas</li>
+<li>Mathematics level A – 375 horas</li>
+<li>Physics B – 190 horas</li></ul></li>
+<li><strong>Requisitos de inglés:</strong> 210 horas de inglés con una nota de 6/10 o más</li></ul>
+<h5>Proceso de selección</h5>
+<ul><li>Obligatorio realizar el examen uniTEST<ul>
+<li><a href="https://www.sdu.dk/en/uddannelse/bachelor/innovation_and_business/adgangskrav/optagelsesproeve-kvote-2" target="_blank" rel="noopener">Más información</a> sobre uniTEST</li>
+<li>El resultado del test determina la admisión.</li>
+<li>Nº de plazas disponibles: 65</li></ul></li></ul>
+<p><strong>Dificultad de admisión:</strong> Media</p>
+    </div>
+  </details>
+  <div class="links"><a class="weblink" href="https://www.sdu.dk/en/uddannelse/bachelor/innovation_and_business/adgangskrav" target="_blank" rel="noopener">Web de la universidad ↗</a></div>
+</article>
+<article class="card" id="sdu-se">
+  <header class="card-h">
+    <div class="card-t">
+      <h3><a class="ctitle" href="https://www.sdu.dk/en/uddannelse/bachelor/softwareengineering-sb" target="_blank" rel="noopener">BA in Software Engineering <span class="clk">🖱️</span></a></h3>
+      <p class="school">University of Southern Denmark (SDU) · Sønderborg</p>
+    </div>
+    <span class="diff diff-green">Media</span>
+  </header>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge"><a href="https://www.shanghairanking.com/rankings/arwu/2025" target="_blank" rel="noopener">#4 en Dinamarca</a></span><span class="rbadge gold"><a href="https://www.shanghairanking.com/rankings/arwu/2025" target="_blank" rel="noopener">#301-400 del mundo</a></span></div>
+  <div class="meta"><div class="m"><span class="mk">Ciudad</span><span class="mv">Sønderborg <small>(28.333 habitantes (aprox.))</small></span>
+<button class="mapbtn" onclick="scrollToMap('dk','map-dk')">🗺️ Ver mapa</button></div><div class="m"><span class="mk">Duración</span><span class="mv">3 años (180 ECT)</span></div><div class="m"><span class="mk">Coste</span><span class="mv">0 €/año <small>(tasa general en Dinamarca)</small></span></div><div class="m"><span class="mk">Idioma</span><span class="mv">Inglés</span></div><div class="m deadline"><span class="mk">Fecha límite</span><span class="mv"><span class="txt-red">15 de marzo</span></span></div><div class="m"><span class="mk">Plazas</span><span class="mv">150</span></div></div>
+  
+  <div class="desc"><h4>Descripción del grado</h4><p>Con un título en Ingeniería de Software, adquirirás las habilidades necesarias para desarrollar las soluciones de software del futuro. Podrás liderar el desarrollo e implementación de software, colaborar con diferentes grupos profesionales y culturas, resolver problemas en un contexto internacional, asesorar sobre la inversión en nuevas soluciones de software y mucho más.</p>
+<ul><li>Aprenderás cómo aprovechar al máximo la tecnología para desarrollar soluciones eficientes y revolucionarias.</li>
+<li>Aprenderás a crear software desde cero y a desarrollar software existente.</li>
+<li>Aprenderás a investigar la necesidad del software, a describir y analizar sus requisitos, y a diseñarlo, programarlo y probarlo.</li>
+<li>Tendrás la oportunidad de poner a prueba tus competencias en casos prácticos de empresas y en colaboración directa con la industria.</li></ul></div>
+  <details><summary>Ver requisitos de admisión y fechas</summary>
+    <div class="dbody">
+      <div class="dl-box">📅 <strong>Fecha límite para presentar la matrícula</strong>: <strong><span class="txt-red">15 de marzo</span></strong></div>
+      <h5>Requisitos</h5>
+<ul><li><strong>Académicos:</strong> Bachillerato español<ul>
+<li>English level B – 210 horas (English Lang and Lit SL)</li>
+<li>Mathematics level A – 375 horas (Math AA HL)</li>
+<li>Physics B – 190 horas (Physics SL)</li></ul></li>
+<li><strong>Requisitos de inglés:</strong> 210 horas de inglés con una nota de 6/10 o más</li></ul>
+<h5>Proceso de admisión</h5>
+<ul><li>Obligatorio realizar el examen uniTEST <a href="https://www.sdu.dk/en/uddannelse/bachelor/innovation_and_business/adgangskrav/optagelsesproeve-kvote-2" target="_blank" rel="noopener">Más información</a> sobre uniTEST</li>
+<li>El resultado del test determina la admisión.</li>
+<li>Nº de plazas disponibles: 150</li></ul>
+<p><strong>Dificultad de admisión:</strong> Media</p>
+    </div>
+  </details>
+  <div class="links"><a class="weblink" href="https://www.sdu.dk/en/uddannelse/bachelor/softwareengineering-sb" target="_blank" rel="noopener">Web de la universidad ↗</a></div>
+</article>
+<article class="card" id="sdu-me">
+  <header class="card-h">
+    <div class="card-t">
+      <h3><a class="ctitle" href="https://www.sdu.dk/en/uddannelse/ingenioer/mechanical-engineering" target="_blank" rel="noopener">BEng in Mechanical Engineering <span class="clk">🖱️</span></a></h3>
+      <p class="school">University of Southern Denmark (SDU) · Sønderborg</p>
+    </div>
+    <span class="diff diff-green">Media</span>
+  </header>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge"><a href="https://www.shanghairanking.com/rankings/arwu/2025" target="_blank" rel="noopener">#4 en Dinamarca</a></span><span class="rbadge gold"><a href="https://www.shanghairanking.com/universities/university-of-southern-denmark" target="_blank" rel="noopener">#301-400 del mundo</a></span><span class="rbadge">#301-400 en Mechanical Engineering</span></div>
+  <div class="meta"><div class="m"><span class="mk">Ciudad</span><span class="mv">Sønderborg <small>(28.333 habitantes (aprox.))</small></span>
+<button class="mapbtn" onclick="scrollToMap('dk','map-dk')">🗺️ Ver mapa</button></div><div class="m"><span class="mk">Duración</span><span class="mv">3,5 años (210 ECTS)</span></div><div class="m"><span class="mk">Coste</span><span class="mv">0 €/año <small>(tasa general en Dinamarca)</small></span></div><div class="m"><span class="mk">Idioma</span><span class="mv">Inglés</span></div><div class="m deadline"><span class="mk">Fecha límite</span><span class="mv">15 de marzo</span></div></div>
+  
+  <div class="desc"><h4>Descripción del grado</h4><p>El programa ofrece una formación práctica y teórica sólida, centrada en sistemas mecatrónicos, mecánica y sistemas hidráulicos inteligentes, con cada semestre dedicado a temas clave como el desarrollo de productos y la conversión de energía. Trabajarás en proyectos reales en grupo, realizarás unas prácticas obligatorias y un proyecto final junto a empresas, adquiriendo experiencia directa en diseño y prototipado. Además, cuenta con una garantía de empleo de seis meses tras la finalización de los estudios y un entorno internacional con estudiantes de más de 50 países, preparándote para trabajar en equipos globales y adaptarte a diferentes contextos profesionales y culturales.</p></div>
+  <details><summary>Ver requisitos de admisión y fechas</summary>
+    <div class="dbody">
+      <div class="dl-box">📅 <strong>Fecha límite para presentar la matrícula:</strong> 15 de marzo.</div>
+      <h5>Requisitos de admisión</h5>
+<ul><li><strong>Académicos:</strong> Bachillerato español<ul><li>English 210 horas</li><li>Mathematics 375 horas</li><li>Fisica 190 horas</li><li><span class="txt-red">Quimica 75 horas</span></li></ul></li>
+<li><strong>Requisitos de inglés:</strong> 210 horas de inglés con una nota de 6/10 o más</li></ul>
+<h5>Proceso de selección</h5>
+<p>Sí hay proceso de selección:</p>
+<ul><li><a href="https://www.sdu.dk/en/uddannelse/bachelor/bachelor-admission/admission-requirements/admission-test" target="_blank" rel="noopener">uniTest</a> (razonamiento crítico, cuantitativo y lingüístico) que se suele hacer en los meses de marzo o abril y una entrevista personal.</li>
+<li>Si tienes buen resultado en el unitest la universidad te garantiza plaza (15 de abril)</li>
+<li>Si apruebas el examen, la resolución de admision es el 28 de julio.</li></ul>
+<p>Dificultad de admisión: Media</p>
+    </div>
+  </details>
+  <div class="links"><a class="weblink" href="https://www.sdu.dk/en/uddannelse/ingenioer/mechanical-engineering" target="_blank" rel="noopener">Web de la universidad ↗</a><a class="weblink alt" href="https://www.sdu.dk/en/uddannelse/bachelor/mechanical-engineering#/diplomingenioer/uddannelsen" target="_blank" rel="noopener">Enlace de la universidad ↗</a></div>
+</article>
+<article class="card" id="dtu-ge">
+  <header class="card-h">
+    <div class="card-t">
+      <h3><a class="ctitle" href="https://www.dtu.dk/english/education/undergraduate/general-engineering" target="_blank" rel="noopener">BSc in General Engineering <span class="clk">🖱️</span></a></h3>
+      <p class="school">Technical University of Denmark (DTU) · Kongens Lyngby</p>
+    </div>
+    <span class="diff diff-green">Media</span>
+  </header>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge"><a href="https://www.shanghairanking.com/rankings/arwu/2025" target="_blank" rel="noopener">#3 en Dinamarca</a></span><span class="rbadge gold"><a href="https://www.shanghairanking.com/rankings/arwu/2025" target="_blank" rel="noopener">#151-200 del mundo</a></span></div>
+  <div class="meta"><div class="m"><span class="mk">Ciudad</span><span class="mv">Kongens Lyngby <small>(59.000 habitantes)</small></span>
+<button class="mapbtn" onclick="scrollToMap('dk','map-dk')">🗺️ Ver mapa</button></div><div class="m"><span class="mk">Duración</span><span class="mv">3 años (180 ECTS)</span></div><div class="m"><span class="mk">Coste</span><span class="mv">0 €/año <small>(tasa general en Dinamarca)</small></span></div><div class="m"><span class="mk">Idioma</span><span class="mv">Inglés</span></div><div class="m deadline"><span class="mk">Fecha límite</span><span class="mv"><span class="txt-red">15 de marzo</span></span></div><div class="m"><span class="mk">Plazas</span><span class="mv">144</span></div></div>
+  <div class="profile"><h4>Perfil de la ciudad</h4><p>Kongens Lyngby es una localidad de aproximadamente 59.000 habitantes, situada a 15 km al norte de Copenhague. Su ambiente combina una vida universitaria muy activa con un entorno residencial tranquilo y rodeado de zonas verdes. Destaca la presencia de <strong>Technical University of Denmark (DTU)</strong>, cuyo campus principal reúne a estudiantes de numerosas nacionalidades y ofrece una intensa vida asociativa. La bicicleta es un medio de transporte habitual, complementado por autobuses y trenes que conectan con Copenhague.</p><p>Su oferta cultural incluye museos, galerías, cine, conciertos y actividades al aire libre, especialmente en sus bosques y lagos. <strong>Dato curioso:</strong> DTU cuenta con más de 13.000 estudiantes y su campus ocupa aproximadamente un kilómetro cuadrado. Además, Copenhague está a unos 20-25 minutos en transporte público, lo que permite disfrutar de una gran oferta cultural y de ocio sin vivir en una gran ciudad</p></div>
+  <div class="desc"><h4>Descripción del grado</h4><p>Este programa de estudios es interdisciplinario, se centra en las competencias amplias y generales de la ingeniería. Proporciona una base sólida en matemáticas, física y química, y al mismo tiempo te enseña a trabajar en todas las disciplinas y aplicarlas para resolver problemas reales. Los ingenieros encuentran respuestas a algunas de las cuestiones que les rodean a diario, desde los grandes retos hasta los pequeños pero significativos detalles. Aprenden a desglosar los problemas y a encontrar soluciones específicas y prácticas. Trabajan con la energía eólica, la IA, la medicina, las infraestructuras y muchas otras áreas que influyen en nuestra vida cotidiana. Aprenderás las habilidades necesarias para ayudar a dar forma al futuro y adquirirás una lista de competencias generales en el campo de la ingeniería y podrás especializarte en los temas que elijas. Esta combinación te permite conocer a fondo las matemáticas, la física, la química y la biotecnología al tiempo que te sumerges en tu materia favorita. De este modo, obtendrás el mejor punto de partida para una carrera como ingeniero.</p>
+<p>Adquirirás profundos conocimientos teóricos y, durante los numerosos proyectos de diseño y construcción, plasmarás esos conocimientos en soluciones concretas. Los proyectos están orientados a la práctica y diseñados para desarrollar tus competencias de trabajo en un entorno interdisciplinar y de colaboración.</p>
+<p>DTU te recomienda elegir una de las siguientes especializaciones durante la licenciatura en ingeniería general:</p>
+<ul><li><strong>Sistemas vivos</strong>: trabajarás con todo lo vivo, desde la ingeniería acuática hasta la alimentación y campos afines como la medicina, la sanidad y la química.</li>
+<li><strong>Materiales avanzados:</strong> es la opción adecuada si quieres desarrollar nuevos materiales sostenibles y funcionales y quieres desarrollar tu carrera profesional en cualquier campo, desde la fabricación a la nanotecnología, la modelización, la acústica o la física.</li>
+<li><strong>Cibersistemas</strong>: trabajarás con ordenadores, IA, analítica, modelización, hardware y software.</li>
+<li><strong>Energía del futuro:</strong> te permitirá crear un mundo más sostenible desarrollando tecnologías energéticas dentro de la energía eólica o solar, la electrólisis, la química aplicada y el espíritu empresarial.</li></ul></div>
+  <details><summary>Ver requisitos de admisión y fechas</summary>
+    <div class="dbody">
+      <div class="dl-box">📅 <strong>Fecha límite para presentar la matrícula: <span class="txt-red">15 de marzo</span></strong></div>
+      <h5>Requisitos</h5>
+<ul><li><strong>Académicos</strong>:<ul><li><strong>Bachillerato español</strong></li><li>English: 210 horas y un 6 de media</li><li>Mathematics: 375 horas</li><li>Physics; 200 horas</li><li><span class="txt-red">Chemistry: 200 horas</span></li></ul></li>
+<li><strong>De nivel de inglés:</strong><ul><li>IELTS 6,5</li><li>TOEFL 88</li><li>Cambridge CAE (mínimo 180)</li></ul></li></ul>
+<h5>Proceso de selección</h5>
+<p><strong>144 plazas</strong>. Carta Motivación, CV (otros estudios, voluntariado; etc)</p>
+<p><strong>Dificultad de acceso:</strong> <span class="txt-orange">MEDIA</span></p>
+    </div>
+  </details>
+  <div class="links"><a class="weblink" href="https://www.dtu.dk/english/education/undergraduate/general-engineering" target="_blank" rel="noopener">Web de la universidad ↗</a></div>
+</article>
+  <div class="mapwrap" id="map-dk"><h3>Mapa de las universidades — Dinamarca</h3><div class="map" id="leaflet-dk"></div></div>
+</section>
+<section class="panel" id="tab-be">
+  <div class="cintro">
+    <div class="cflag"><span class="flag flag-be"><span></span><span></span><span></span></span></div>
+    <div>
+      <h2>Bélgica</h2>
+      <div class="cmeta"><span><b>Matrícula:</b> 1.181 €/año</span><span><b>Alojamiento:</b> ≈ 600 €/mes</span></div>
+      <p>Los estudiantes europeos tenemos los <u>estudios</u> parcialmente subvencionados en Bélgica, siendo el coste anual que tenemos que pagar de <strong class="txt-teal"><u>1.181€/año.</u></strong> El precio medio del <u>alojamiento</u> en Bélgica es de aproximadamente unos 600€ / mes</p>
+    </div>
+  </div>
+  
+  <div class="sep"><span>RESEARCH UNIVERSITIES</span></div>
+<article class="card" id="kul-et">
+  <header class="card-h">
+    <div class="card-t">
+      <h3><a class="ctitle" href="https://onderwijsaanbod.kuleuven.be/opleidingen/e/SC_55554488.htm?faseIds=1%2C2%2C3&ids=5555449055555473" target="_blank" rel="noopener">BSc Engineering Technology <span class="clk">🖱️</span></a></h3>
+      <p class="school">KU Leuven · Leuven</p>
+    </div>
+    <span class="diff diff-green">Media</span>
+  </header>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge gold"><a href="https://www.shanghairanking.com/universities/ku-leuven" target="_blank" rel="noopener">#87 del mundo</a></span><span class="rbadge"><a href="https://www.shanghairanking.com/universities/ku-leuven" target="_blank" rel="noopener">#101-150 en Engineering</a></span></div>
+  <div class="meta"><div class="m"><span class="mk">Ciudad</span><span class="mv">Leuven <small>(100.000)</small></span>
+<button class="mapbtn" onclick="scrollToMap('be','map-be')">🗺️ Ver mapa</button></div><div class="m"><span class="mk">Duración</span><span class="mv">3 años (180 ECTS)</span></div><div class="m"><span class="mk">Coste</span><span class="mv">1.181 €/año <small>(tasa general en Bélgica)</small></span></div><div class="m"><span class="mk">Idioma</span><span class="mv">Inglés</span></div><div class="m deadline"><span class="mk">Fecha límite</span><span class="mv">1 junio</span></div></div>
+  <div class="profile"><h4>Perfil de la ciudad</h4><p>Leuven es una de las ciudades universitarias más importantes de Bélgica, con aproximadamente 100.000 habitantes y una población estudiantil muy numerosa. Su ambiente es joven, dinámico e internacional, marcado por la presencia de <strong>KU Leuven</strong>, que reúne estudiantes de más de 160 nacionalidades. La bicicleta y los desplazamientos a pie son los medios habituales; también dispone de una buena red de autobuses y conexiones ferroviarias con Bruselas y otras ciudades. El coche resulta poco práctico en el centro. Su oferta cultural incluye museos, conciertos, cine, festivales, arquitectura histórica y una animada vida de cafés y restaurantes.</p><p><strong>Dato curioso:</strong> KU Leuven fue fundada en 1425 y es una de las universidades más antiguas de Europa. Además, Leuven está a unos 25 km de Bruselas, lo que facilita acceder a un entorno metropolitano internacional.</p></div>
+  <div class="desc"><h4>Descripción del grado</h4><p>El Bachelor of Engineering Technology de KU Leuven es un grado de 3 años con una base común en matemáticas, física, química y pensamiento computacional, combinada con proyectos prácticos y trabajo de laboratorio. A partir del segundo año puedes especializarte en Electromechanical Engineering Technology o Electronics and ICT Engineering Technology, entre otras opciones. El programa tiene un fuerte enfoque práctico y culmina con el diseño de un producto tecnológico integrado.</p></div>
+  <details><summary>Ver requisitos de admisión y fechas</summary>
+    <div class="dbody">
+      <div class="dl-box">📅 <strong>Fecha límite para presentar la matrícula:</strong> 1 junio</div>
+      <h5>Requisitos de admisión</h5>
+<ul><li><strong>Académicos:</strong> Bachillerato español</li>
+<li><strong>Math Proficiency:</strong><ul><li>the SOWISO <a href="https://www.omptest.org/" target="_blank" rel="noopener">OMPT G</a> test with a minimum score of 60% con la matricula (o) realizar un <a href="https://www.ijkingstoets.be/opleidingen/engineering-technology" target="_blank" rel="noopener">examen</a> en julio (presencial)</li></ul></li>
+<li><strong>Requisitos de inglés:</strong><ul>
+<li>TOEFL: internet based test (iBT) 85 (min. subscores 20, or equivalent scores on the new TOEFL score scale as of 21/01/2026: Reading 4, Listening 4.5, Speaking 4, Writing 4)</li>
+<li>IELTS Academic certificate: 6.5 (min. subscores 6)</li>
+<li>Cambridge English: Advanced (CAE) or Cambridge English: Proficiency (CPE) exam: 176 (min. subscores 169)</li></ul></li></ul>
+<h5>Proceso de selección</h5>
+<p>Cumplir con los requisitos, CV y carta de motivación</p>
+<p><strong>Dificultad de admisión:</strong> MEDIA</p>
+    </div>
+  </details>
+  <div class="links"><a class="weblink" href="https://onderwijsaanbod.kuleuven.be/opleidingen/e/SC_55554488.htm?faseIds=1%2C2%2C3&ids=5555449055555473" target="_blank" rel="noopener">Web de la universidad ↗</a></div>
+</article>
+  <div class="mapwrap" id="map-be"><h3>Mapa de las universidades — Bélgica</h3><div class="map" id="leaflet-be"></div></div>
+</section>
+<section class="panel" id="tab-se">
+  <div class="cintro">
+    <div class="cflag"><span class="flag flag-se"><span class="h"></span><span class="v"></span></span></div>
+    <div>
+      <h2>Suecia</h2>
+      <div class="cmeta"><span><b>Matrícula:</b> 0 €/año</span><span><b>Alojamiento:</b> ≈ 700 €/mes</span></div>
+      <p>Los estudiantes europeos se benefician de una subvención parcial en Suecia, Ubicando así el coste anual en <strong class="txt-teal">0 €/año</strong>. Adicionalmente, el coste del <u>alojamiento</u> en Suecia ronda los 700€ mensuales.</p>
+    </div>
+  </div>
+  <div class="notice">⚠️ <div><strong>Proceso de aplicación — Segunda ronda (Para ciudadanos EU):</strong>
+<ul><li><strong>Apertura:</strong> 15 de Marzo</li>
+<li><strong>Fecha limite de aplicación:</strong> 15 de Abril</li>
+<li><strong>Fecha límite para presentar la matrícula:</strong> 15 de abril</li>
+<li><strong>Fecha de resolución:</strong> Julio (7 semanas antes del inicio del curso)</li></ul></div></div>
+  <div class="sep"><span>RESEARCH UNIVERSITIES</span></div>
+<article class="card" id="ju-iem">
+  <header class="card-h">
+    <div class="card-t">
+      <h3><a class="ctitle" href="https://ju.se/en/education/our-programmes/bachelors-programmes/industrial-engineering-and-management-sustainable-supply-chain-management-tgsc5?id=0b6757fd-bb13-11f0-953d-cdfbd18d49f3" target="_blank" rel="noopener">Industrial Engineering and Management: Sustainable Supply Chain Management <span class="clk">🖱️</span></a></h3>
+      <p class="school">Jönköping University · Jönköping</p>
+    </div>
+    <span class="diff diff-green">Media · nota estimada &gt; 7</span>
+  </header>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge none">No aparece en el ranking de Shanghái</span></div>
+  <div class="meta"><div class="m"><span class="mk">Ciudad</span><span class="mv">Jönköping <small>(146.000 habitantes (aprox.))</small></span>
+<button class="mapbtn" onclick="scrollToMap('se','map-se')">🗺️ Ver mapa</button></div><div class="m"><span class="mk">Duración</span><span class="mv">3 años (180 ECTS)</span></div><div class="m"><span class="mk">Coste</span><span class="mv">0 € (100 % subvencionado).</span></div><div class="m"><span class="mk">Idioma</span><span class="mv">Inglés</span></div><div class="m deadline"><span class="mk">Fecha límite</span><span class="mv">15 de abril</span></div><div class="m"><span class="mk">Nota de corte</span><span class="mv">No hay datos oficiales; estimada superior al 7</span></div></div>
+  <div class="profile"><h4>Perfil de la ciudad</h4><p>Jönköping es una ciudad de aproximadamente 146.000 habitantes, situada junto al lago Vättern. Tiene un ambiente juvenil, seguro y dinámico, marcado por Jönköping University, que reúne unos 16.000 estudiantes. Su comunidad universitaria es muy internacional, con alrededor de 2.400 estudiantes extranjeros de más de 100 nacionalidades, y una activa vida social con asociaciones, eventos y actividades deportivas. El transporte combina autobuses urbanos, bicicleta y tren; el coche no es imprescindible para la vida cotidiana. La oferta cultural incluye teatros, conciertos, museos, restaurantes y actividades junto al lago. <strong>Dato curioso y práctico:</strong> Jönköping fue elegida Ciudad Universitaria del Año 2026 en Suecia.</p></div>
+  <div class="desc"><h4>Descripción del grado</h4><p>El programa te prepara para tu futura carrera profesional proporcionándote una visión amplia de cómo gestionar las cadenas de suministro y los procesos industriales. Cursarás asignaturas relacionadas con las cadenas de suministro sostenibles, la gestión de la calidad, las metodologías Lean, la logística, las compras, las tecnologías de la información aplicadas a las cadenas de suministro, el comercio minorista, el transporte, el almacenamiento, las relaciones empresariales sostenibles y la simulación de procesos de ingeniería industrial. Además, realizarás asignaturas de carácter general relacionadas con el liderazgo, la gestión y organización de proyectos, y la comunicación intercultural e internacional. A lo largo de todo el programa, se prestará especial atención a la sostenibilidad y la internacionalización. Gracias a tus conocimientos en tecnología, economía y organización, contarás con un perfil profesional muy valorado en el mercado laboral. El programa tiene un marcado carácter internacional, sin perder sus estrechos vínculos con el tejido empresarial local. Se imparte íntegramente en inglés, lo que te permitirá colaborar con estudiantes de diferentes culturas y procedentes de todo el mundo. Asimismo, tendrás la posibilidad de realizar una estancia académica en el extranjero durante un semestre de intercambio.</p></div>
+  <details><summary>Ver requisitos de admisión y fechas</summary>
+    <div class="dbody">
+      <div class="dl-box">📅 <strong>Fecha límite para presentar la matrícula:</strong> 15 de abril</div>
+      <h5>Requisitos</h5>
+<ul><li><strong>Académicos</strong>: Título de bachillerato español + Certificado de Calificaciones de 1º y 2º de Bachillerato.<ul><li>Matemáticas I y II</li></ul></li>
+<li><strong>Requisitos de inglés:</strong> C1.<ul>
+<li>TOEFL iBT nota mínima: 90 (con al menos 20 en writing).</li>
+<li>Cambridge: se aceptan certificados CAE (C1) mínimo 180 puntos o CPE (C2).</li>
+<li>IELTS Academic nota mínima: 6.5 (ninguna sección por debajo de 5.5)</li></ul></li></ul>
+<h5>Fechas</h5>
+<ul><li><strong>Fecha de inicio: 1 de Septiembre</strong></li>
+<li>El calendario de la <strong>segunda ronda (para ciudadanos EU)</strong> está en el recuadro destacado al principio de esta pestaña.</li></ul>
+<h5>Proceso de selección</h5>
+<p>Sí, la universidad usa como principal criterio de admisión la nota media de los candidatos.</p>
+<p><strong>Dificultad de acceso:</strong> Media. No contamos con datos oficiales, pero estimamos que haría falta una nota final superior al 7 para tener opciones reales</p>
+    </div>
+  </details>
+  <div class="links"><a class="weblink" href="https://ju.se/en/education/our-programmes/bachelors-programmes/industrial-engineering-and-management-sustainable-supply-chain-management-tgsc5?id=0b6757fd-bb13-11f0-953d-cdfbd18d49f3" target="_blank" rel="noopener">Web de la universidad ↗</a></div>
+</article>
+  <div class="mapwrap" id="map-se"><h3>Mapa de las universidades — Suecia</h3><div class="map" id="leaflet-se"></div></div>
+</section>
+</main>
+<footer class="foot">
+  <div class="flogo"><svg class="logo-f" role="img" aria-label="educoWay" id="f-Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 371.17 89.18">
+  <defs>
+    <style>
+      .f-cls-1 {
+        fill: #36aadc;
+      }
+
+      .f-cls-1, .f-cls-2, .f-cls-3, .f-cls-4 {
+        opacity: .8;
+      }
+
+      .f-cls-2 {
+        fill: #30ac71;
+      }
+
+      .f-cls-5 {
+        fill: #737373;
+      }
+
+      .f-cls-3 {
+        fill: #32abbb;
+      }
+
+      .f-cls-4 {
+        fill: #31ac9c;
+      }
+    </style>
+  </defs>
+  <g id="f-Capa_3" data-name="Capa 3">
+    <g>
+      <g>
+        <path class="f-cls-5" d="M6.98,77.96c-.6-.35-1.3-.52-2.06-.52s-1.44,.18-2.04,.52c-.6,.35-1.08,.83-1.43,1.45-.34,.61-.51,1.31-.51,2.07s.17,1.46,.51,2.07c.34,.61,.82,1.1,1.43,1.45,.6,.35,1.29,.52,2.04,.52s1.45-.18,2.06-.52c.6-.35,1.08-.83,1.43-1.45,.34-.61,.51-1.31,.51-2.07s-.17-1.46-.51-2.07c-.34-.62-.82-1.1-1.43-1.45Zm-2.06,6.56c-.56,0-1.07-.13-1.52-.39-.45-.26-.8-.63-1.05-1.09-.25-.46-.38-.99-.38-1.56s.13-1.1,.38-1.56c.25-.46,.6-.83,1.05-1.09,.45-.26,.96-.39,1.52-.39s1.07,.13,1.52,.39c.45,.26,.8,.63,1.06,1.09,.26,.46,.39,.99,.39,1.56s-.13,1.1-.39,1.56c-.26,.46-.61,.83-1.06,1.09-.45,.26-.96,.39-1.52,.39Z"/>
+        <path class="f-cls-5" d="M15.84,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="f-cls-5" d="M20.42,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.31-.3-.82-.29-1.1,0Z"/>
+        <rect class="f-cls-5" x="20.46" y="77.57" width="1.03" height="7.81"/>
+        <path class="f-cls-5" d="M31.02,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="f-cls-5" d="M42.48,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="f-cls-5" d="M51.62,84.21c-.19,.09-.4,.18-.63,.24-.22,.06-.41,.1-.56,.1-.47,0-.79-.12-.94-.36-.17-.27-.25-.68-.25-1.23v-4.4h2.57v-.99h-2.57v-2.27l-1.03,.1v2.17h-1.59v.99h1.59v4.4c0,.83,.17,1.47,.49,1.89,.34,.44,.92,.66,1.73,.66,.5,0,1.04-.14,1.6-.43l.17-.09-.41-.89-.19,.09Z"/>
+        <path class="f-cls-5" d="M61.52,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="f-cls-5" d="M72.28,83.65c-.29,.29-.62,.51-.99,.65-.88,.34-1.9,.27-2.69-.15-.46-.25-.82-.6-1.08-1.06-.27-.46-.4-1-.4-1.61s.13-1.18,.4-1.64c.26-.45,.63-.81,1.08-1.04,.45-.24,.96-.36,1.52-.36,.4,0,.79,.07,1.15,.21,.36,.14,.67,.35,.94,.64l.14,.15,.71-.71-.14-.14c-.77-.77-1.7-1.15-2.78-1.15-.76,0-1.45,.17-2.06,.5-.61,.34-1.1,.82-1.45,1.43-.35,.61-.53,1.32-.53,2.11s.18,1.47,.53,2.09c.35,.61,.84,1.1,1.46,1.44,.61,.34,1.3,.51,2.05,.51,.52,0,1.04-.1,1.53-.29,.49-.19,.94-.48,1.32-.84l.14-.14-.7-.75-.15,.15Z"/>
+        <rect class="f-cls-5" x="76.5" y="77.57" width="1.03" height="7.81"/>
+        <path class="f-cls-5" d="M76.46,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <path class="f-cls-5" d="M87.13,77.96c-.6-.35-1.3-.52-2.06-.52s-1.44,.18-2.04,.52c-.6,.35-1.08,.83-1.43,1.45-.34,.61-.51,1.31-.51,2.07s.17,1.46,.51,2.07c.34,.61,.82,1.1,1.43,1.45,.6,.35,1.29,.52,2.04,.52s1.45-.18,2.06-.52c.6-.35,1.08-.83,1.43-1.45,.34-.61,.51-1.31,.51-2.07s-.17-1.46-.51-2.07c-.34-.62-.82-1.1-1.43-1.45Zm-2.06,6.56c-.56,0-1.07-.13-1.52-.39-.45-.26-.8-.63-1.05-1.09-.25-.46-.38-.99-.38-1.56s.13-1.1,.38-1.56c.25-.46,.6-.83,1.05-1.09,.45-.26,.96-.39,1.52-.39s1.07,.13,1.52,.39c.45,.26,.8,.63,1.06,1.09,.26,.46,.39,.99,.39,1.56s-.13,1.1-.39,1.56c-.26,.46-.61,.83-1.06,1.09-.45,.26-.96,.39-1.52,.39Z"/>
+        <polygon class="f-cls-5" points="86.82 74.48 85.57 74.48 84.18 76.7 85.26 76.7 86.82 74.48"/>
+        <path class="f-cls-5" d="M98.79,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="f-cls-5" d="M115.45,81.9c0,.48-.11,.93-.33,1.32-.22,.39-.52,.7-.91,.93-.39,.23-.85,.34-1.35,.34-.75,0-1.31-.21-1.71-.63-.4-.42-.6-1.04-.6-1.84v-4.45h-1.03v4.48c0,1.07,.3,1.92,.88,2.52,.59,.61,1.4,.92,2.41,.92,.65,0,1.25-.15,1.78-.45,.34-.19,.64-.44,.89-.72v1.07h1v-7.81h-1.03v4.33Z"/>
+        <path class="f-cls-5" d="M126.71,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <rect class="f-cls-5" x="131.56" y="77.57" width="1.03" height="7.81"/>
+        <path class="f-cls-5" d="M131.52,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <polygon class="f-cls-5" points="139.64 83.92 137.01 77.57 135.89 77.57 139.16 85.38 140.11 85.38 143.4 77.57 142.28 77.57 139.64 83.92"/>
+        <path class="f-cls-5" d="M151.82,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="f-cls-5" d="M160.47,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="f-cls-5" d="M169.7,81.37c-.45-.18-1.07-.34-1.84-.48-.61-.12-1.07-.23-1.39-.35-.29-.11-.5-.23-.61-.37-.11-.13-.16-.3-.16-.52,0-.38,.17-.67,.53-.88,.38-.23,.94-.35,1.66-.35,.5,0,.93,.06,1.29,.19,.36,.13,.72,.33,1.06,.6l.16,.13,.61-.76-.15-.13c-.42-.34-.87-.6-1.34-.77-.48-.17-1.02-.25-1.63-.25-.96,0-1.73,.19-2.3,.57-.6,.4-.9,.95-.9,1.64,0,.42,.1,.78,.31,1.06,.2,.27,.53,.5,.97,.68,.42,.17,1.01,.33,1.75,.47,.65,.13,1.16,.26,1.51,.38,.32,.12,.55,.25,.67,.41,.12,.14,.18,.33,.18,.56,0,.39-.19,.7-.57,.93-.41,.25-.96,.38-1.65,.38-.55,0-1.07-.1-1.54-.3-.47-.2-.85-.46-1.14-.79l-.15-.17-.66,.71,.11,.14c.34,.41,.82,.76,1.43,1.02,.6,.26,1.26,.39,1.95,.39,.95,0,1.73-.21,2.31-.61,.61-.42,.92-.99,.92-1.69,0-.44-.11-.82-.33-1.12-.22-.29-.56-.54-1.03-.73Z"/>
+        <path class="f-cls-5" d="M174.51,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <rect class="f-cls-5" x="174.55" y="77.57" width="1.03" height="7.81"/>
+        <path class="f-cls-5" d="M183.93,84.21c-.19,.09-.4,.18-.63,.24-.22,.06-.41,.1-.56,.1-.47,0-.79-.12-.94-.36-.17-.27-.25-.68-.25-1.23v-4.4h2.57v-.99h-2.57v-2.27l-1.03,.1v2.17h-1.59v.99h1.59v4.4c0,.83,.17,1.47,.49,1.89,.34,.44,.92,.66,1.73,.66,.5,0,1.04-.14,1.6-.43l.17-.09-.41-.89-.19,.09Z"/>
+        <path class="f-cls-5" d="M193.83,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="f-cls-5" d="M202.25,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <rect class="f-cls-5" x="206.86" y="77.57" width="1.03" height="7.81"/>
+        <path class="f-cls-5" d="M206.82,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <path class="f-cls-5" d="M218.34,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="f-cls-5" d="M234.87,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="f-cls-5" d="M246.33,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="f-cls-5" d="M262.65,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <rect class="f-cls-5" x="267.96" y="74.48" width="1.03" height="10.9"/>
+        <path class="f-cls-5" d="M284.5,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <polygon class="f-cls-5" points="295.51 77.57 294.23 77.57 293.08 79.12 292.04 80.47 289.89 77.57 288.61 77.57 291.41 81.31 288.38 85.38 289.63 85.38 292.05 82.16 294.45 85.38 295.74 85.38 292.68 81.31 295.51 77.57"/>
+        <path class="f-cls-5" d="M302.91,84.21c-.19,.09-.4,.18-.63,.24-.22,.06-.41,.1-.56,.1-.47,0-.79-.12-.94-.36-.17-.27-.25-.68-.25-1.23v-4.4h2.57v-.99h-2.57v-2.27l-1.03,.1v2.17h-1.59v.99h1.59v4.4c0,.83,.17,1.47,.49,1.89,.34,.44,.92,.66,1.73,.66,.5,0,1.04-.14,1.6-.43l.17-.09-.41-.89-.19,.09Z"/>
+        <path class="f-cls-5" d="M309.9,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="f-cls-5" d="M320.51,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="f-cls-5" d="M331.73,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="f-cls-5" d="M336.58,86.47c0,.64-.09,1.1-.27,1.35-.17,.24-.44,.35-.85,.35-.37,0-.71-.1-1.02-.29l-.2-.12-.39,.91,.16,.09c.51,.27,.99,.41,1.44,.41,.74,0,1.29-.23,1.64-.68,.34-.44,.51-1.1,.51-2.03v-8.9h-1.03v8.9Z"/>
+        <path class="f-cls-5" d="M336.54,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <path class="f-cls-5" d="M347.14,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="f-cls-5" d="M355.8,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="f-cls-5" d="M366.98,79.41c-.34-.62-.82-1.1-1.43-1.45-.6-.35-1.3-.52-2.06-.52s-1.44,.18-2.04,.52c-.6,.35-1.08,.83-1.43,1.45-.34,.61-.51,1.31-.51,2.07s.17,1.46,.51,2.07c.34,.61,.82,1.1,1.43,1.45,.6,.35,1.29,.52,2.04,.52s1.45-.18,2.06-.52c.6-.35,1.08-.83,1.43-1.45,.34-.61,.51-1.31,.51-2.07s-.17-1.46-.51-2.07Zm-3.48,5.11c-.56,0-1.07-.13-1.52-.39-.45-.26-.8-.63-1.05-1.09-.25-.46-.38-.99-.38-1.56s.13-1.1,.38-1.56c.25-.46,.6-.83,1.05-1.09,.45-.26,.96-.39,1.52-.39s1.07,.13,1.52,.39c.45,.26,.8,.63,1.06,1.09,.26,.46,.39,.99,.39,1.56s-.13,1.1-.39,1.56c-.26,.46-.61,.83-1.06,1.09-.45,.26-.96,.39-1.52,.39Z"/>
+      </g>
+      <path class="f-cls-2" d="M240.85,13.34h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.01c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(5.31 92.75) rotate(-22.05)"/>
+      <path class="f-cls-4" d="M251.28,13.4h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.07c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(471.66 157.46) rotate(-157.95)"/>
+      <path class="f-cls-1" d="M272.09,13.34h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.01c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(511.78 165.16) rotate(-157.95)"/>
+      <path class="f-cls-3" d="M261.66,13.4h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.07c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(6.81 100.57) rotate(-22.05)"/>
+      <g>
+        <path class="f-cls-5" d="M17.43,13.35C7.49,13.35,0,20.96,0,31.05s7.17,17.63,17.43,17.63c6,0,11.66-2.53,14.76-6.6l.3-.39-3.14-2.52-.31,.41c-2.54,3.36-7.66,4.86-11.61,4.86-7.01,0-12.17-4.53-13-11.34h29.91l.04-.45c.57-5.82-.75-10.69-3.83-14.09-3.04-3.36-7.7-5.2-13.12-5.2Zm12.98,15.85H4.43c.88-7.09,6.04-11.81,13-11.81,7.89,0,12.71,4.4,12.98,11.81Z"/>
+        <path class="f-cls-5" d="M78.09,19.83c-2.79-4.14-7.55-6.48-13.33-6.48-10.3,0-17.23,7.11-17.23,17.7s6.9,17.7,17.16,17.7c5.46,0,10.44-2.51,13.39-6.65v6.11h4.24V0h-4.24V19.83Zm-.07,11.16c0,7.84-5.52,13.53-13.12,13.53s-13.12-5.28-13.12-13.46c0-9.97,6.78-13.53,13.12-13.53,7.6,0,13.12,5.66,13.12,13.46Z"/>
+        <path class="f-cls-5" d="M124.29,32.87c0,6.68-4.7,11.58-11.17,11.64-.06,0-.11,0-.17,0-3.49,0-6.35-1.01-8.28-2.92-1.94-1.92-2.92-4.65-2.92-8.11V13.83h-4.3v19.72c0,9.24,6.1,15.2,15.55,15.2,4.8-.07,8.85-2,11.36-5.36v4.82h4.24V13.83h-4.3v19.05Z"/>
+        <path class="f-cls-5" d="M159.38,17.66c3.68,0,7.19,1.4,9.63,3.83l.35,.35,2.88-2.79-.37-.36c-3.38-3.31-7.81-5.13-12.49-5.13-10.38,0-17.63,7.19-17.63,17.5s7.41,17.5,17.63,17.5c4.74,0,9.18-1.82,12.49-5.14l.35-.35-2.93-2.93-.35,.35c-2.52,2.52-6.01,3.97-9.56,3.97-6.67,0-13.39-4.14-13.39-13.39s6.73-13.39,13.39-13.39Z"/>
+        <path class="f-cls-5" d="M201.73,13.29c-10.1,0-17.43,7.5-17.43,17.83s7.17,17.56,17.43,17.56,17.43-7.22,17.43-17.56-7.33-17.83-17.43-17.83Zm13.19,17.83c0,7.85-5.42,13.33-13.19,13.33s-13.19-5.48-13.19-13.33,5.55-13.73,13.19-13.73,13.19,5.77,13.19,13.73Z"/>
+        <path class="f-cls-5" d="M323.4,19.91c-2.85-4.05-7.63-6.42-13.12-6.42-9.94,0-17.43,7.55-17.43,17.56s7.49,17.7,17.43,17.7c5.35,0,9.96-2.3,13.12-6.51v5.97h4.3V13.89h-4.3v6.02Zm.29,11.17c0,3.53-1.19,6.81-3.35,9.24-2.43,2.74-5.91,4.18-10.06,4.18-7.6,0-13.12-5.66-13.12-13.46s5.52-13.39,13.12-13.39c9.21,0,13.41,6.96,13.41,13.43Z"/>
+        <polygon class="f-cls-5" points="366.48 14.56 357.94 34.6 354.54 43.2 351.08 34.67 343.16 14.56 338.48 14.56 352.1 48.13 345.72 63.01 350.33 63.01 371.17 14.56 366.48 14.56"/>
+      </g>
+    </g>
+  </g>
+</svg></div>
+  <p>Informe elaborado por educoWay para Juan de Jove García.</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const mapData = {
+ "nl": {
+  "center": [
+   52.1,
+   5.4
+  ],
+  "zoom": 7,
+  "unis": [
+   {
+    "id": "fontys-iem",
+    "name": "Industrial Engineering and Management",
+    "school": "Fontys University of Applied Sciences",
+    "lat": 51.452,
+    "lng": 5.481,
+    "webUrl": "https://www.fontys.nl/en/Programmes/Industrial-Engineering-and-Management-bachelor-full-time.htm",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Fontys+University+of+Applied+Sciences%2C+Eindhoven"
+   },
+   {
+    "id": "hz-iem",
+    "name": "Industrial Engineering and Management",
+    "school": "HZ University of Applied Sciences",
+    "lat": 51.4988,
+    "lng": 3.6136,
+    "webUrl": "https://hz.nl/en/study-programmes/industrial-engineering-and-management",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=HZ+University+of+Applied+Sciences%2C+Middelburg"
+   },
+   {
+    "id": "twente-iem",
+    "name": "Industrial Engineering & Management",
+    "school": "University of Twente",
+    "lat": 52.24,
+    "lng": 6.85,
+    "webUrl": "https://www.utwente.nl/en/education/bachelor/programmes/industrial-engineering-and-management/",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=University+of+Twente%2C+Enschede"
+   },
+   {
+    "id": "twente-me",
+    "name": "Mechanical Engineering",
+    "school": "University of Twente",
+    "lat": 52.2385,
+    "lng": 6.853,
+    "webUrl": "https://www.utwente.nl/en/education/bachelor/programmes/mechanical-engineering/#why-study-mechanical-engineering",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=University+of+Twente%2C+Enschede"
+   },
+   {
+    "id": "twente-bit",
+    "name": "Business Information Technology",
+    "school": "University of Twente",
+    "lat": 52.241,
+    "lng": 6.8475,
+    "webUrl": "https://www.utwente.nl/en/education/bachelor/programmes/business-information-technology/",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=University+of+Twente%2C+Enschede"
+   },
+   {
+    "id": "rug-iem",
+    "name": "Industrial Engineering & Management",
+    "school": "University of Groningen",
+    "lat": 53.2405,
+    "lng": 6.5365,
+    "webUrl": "https://www.rug.nl/bachelors/industrial-engineering-and-management/",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=University+of+Groningen%2C+Groningen"
+   },
+   {
+    "id": "tue-ie",
+    "name": "BSc Industrial Engineering",
+    "school": "Eindhoven University of Technology (TU/e)",
+    "lat": 51.448,
+    "lng": 5.49,
+    "webUrl": "https://www.tue.nl/en/education/bachelor-college/bachelor-industrial-engineering",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Eindhoven+University+of+Technology+%28TU%2Fe%29%2C+Eindhoven"
+   },
+   {
+    "id": "um-ce",
+    "name": "Circular Engineering",
+    "school": "Maastricht University",
+    "lat": 50.8474,
+    "lng": 5.688,
+    "webUrl": "https://www.maastrichtuniversity.nl/education/bachelor/programmes/circular-engineering",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Maastricht+University%2C+Maastricht"
+   }
+  ]
+ },
+ "dk": {
+  "center": [
+   55.4,
+   11.0
+  ],
+  "zoom": 7,
+  "unis": [
+   {
+    "id": "sdu-eib",
+    "name": "BA in Engineering, Innovation and Business",
+    "school": "University of Southern Denmark (SDU)",
+    "lat": 54.914,
+    "lng": 9.779,
+    "webUrl": "https://www.sdu.dk/en/uddannelse/bachelor/innovation_and_business/adgangskrav",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=University+of+Southern+Denmark+%28SDU%29%2C+S%C3%B8nderborg"
+   },
+   {
+    "id": "sdu-se",
+    "name": "BA in Software Engineering",
+    "school": "University of Southern Denmark (SDU)",
+    "lat": 54.9128,
+    "lng": 9.7815,
+    "webUrl": "https://www.sdu.dk/en/uddannelse/bachelor/softwareengineering-sb",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=University+of+Southern+Denmark+%28SDU%29%2C+S%C3%B8nderborg"
+   },
+   {
+    "id": "sdu-me",
+    "name": "BEng in Mechanical Engineering",
+    "school": "University of Southern Denmark (SDU)",
+    "lat": 54.915,
+    "lng": 9.777,
+    "webUrl": "https://www.sdu.dk/en/uddannelse/ingenioer/mechanical-engineering",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=University+of+Southern+Denmark+%28SDU%29%2C+S%C3%B8nderborg"
+   },
+   {
+    "id": "dtu-ge",
+    "name": "BSc in General Engineering",
+    "school": "Technical University of Denmark (DTU)",
+    "lat": 55.7858,
+    "lng": 12.5214,
+    "webUrl": "https://www.dtu.dk/english/education/undergraduate/general-engineering",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Technical+University+of+Denmark+%28DTU%29%2C+Kongens+Lyngby"
+   }
+  ]
+ },
+ "be": {
+  "center": [
+   50.8776,
+   4.7003
+  ],
+  "zoom": 11,
+  "unis": [
+   {
+    "id": "kul-et",
+    "name": "BSc Engineering Technology",
+    "school": "KU Leuven",
+    "lat": 50.8776,
+    "lng": 4.7003,
+    "webUrl": "https://onderwijsaanbod.kuleuven.be/opleidingen/e/SC_55554488.htm?faseIds=1%2C2%2C3&ids=5555449055555473",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=KU+Leuven%2C+Leuven"
+   }
+  ]
+ },
+ "se": {
+  "center": [
+   57.7783,
+   14.1626
+  ],
+  "zoom": 11,
+  "unis": [
+   {
+    "id": "ju-iem",
+    "name": "Industrial Engineering and Management: Sustainable Supply Chain Management",
+    "school": "Jönköping University",
+    "lat": 57.7783,
+    "lng": 14.1626,
+    "webUrl": "https://ju.se/en/education/our-programmes/bachelors-programmes/industrial-engineering-and-management-sustainable-supply-chain-management-tgsc5?id=0b6757fd-bb13-11f0-953d-cdfbd18d49f3",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=J%C3%B6nk%C3%B6ping+University%2C+J%C3%B6nk%C3%B6ping"
+   }
+  ]
+ }
+};
+const maps = {};
+const mapsInitialized = {};
+
+function setHeaderOffset(){
+  const h = document.getElementById('top');
+  if (h) document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px');
+}
+window.addEventListener('resize', setHeaderOffset);
+window.addEventListener('load', setHeaderOffset);
+setHeaderOffset();
+
+function currentTab(){
+  const p = document.querySelector('.panel.active');
+  return p ? p.id.replace('tab-','') : null;
+}
+
+function activate(id, btn){
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  const b = btn || document.querySelector('.tab[data-tab="' + id + '"]');
+  if (b){ b.classList.add('active'); b.scrollIntoView({block:'nearest', inline:'center'}); }
+  if (mapData[id]) initMap(id);
+}
+
+function showTab(id, btn){
+  activate(id, btn);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function scrollToEl(anchor, flash){
+  const el = document.getElementById(anchor);
+  if (!el) return;
+  setHeaderOffset();
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+  if (flash && el.classList.contains('card')){
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  }
+}
+
+function goTo(tab, anchor){
+  activate(tab);
+  setTimeout(() => scrollToEl(anchor, true), 60);
+}
+
+function scrollToCard(id){
+  const card = document.getElementById(id);
+  if (!card) return;
+  const panel = card.closest('.panel');
+  const tab = panel ? panel.id.replace('tab-','') : null;
+  if (tab && tab !== currentTab()) activate(tab);
+  setTimeout(() => scrollToEl(id, true), 60);
+}
+
+function scrollToMap(tab, anchor){
+  if (currentTab() === tab){ scrollToEl(anchor); }
+  else { activate(tab); setTimeout(() => scrollToEl(anchor), 80); }
+  setTimeout(() => { if (maps[tab]) maps[tab].invalidateSize(); }, 450);
+}
+
+function initMap(countryId){
+  if (mapsInitialized[countryId]){
+    setTimeout(() => maps[countryId].invalidateSize(), 60);
+    return;
+  }
+  const d = mapData[countryId];
+  if (!d || typeof L === 'undefined') return;
+  const el = document.getElementById('leaflet-' + countryId);
+  if (!el) return;
+  const map = L.map(el, {scrollWheelZoom:false}).setView(d.center, d.zoom);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+  const icon = L.divIcon({className:'', html:'<div class="mk-icon">🎓</div>', iconSize:[30,30], iconAnchor:[15,28], popupAnchor:[0,-26]});
+  const pts = [];
+  d.unis.forEach(u => {
+    const html = '<div class="pop"><b>' + u.name + '</b><i>' + u.school + '</i><div class="pb">' +
+      '<a href="' + u.webUrl + '" target="_blank" rel="noopener">Ver grado</a>' +
+      '<button onclick="scrollToCard(\'' + u.id + '\')">Ver ficha</button>' +
+      '<a href="' + u.mapsUrl + '" target="_blank" rel="noopener">Google Maps</a></div></div>';
+    L.marker([u.lat, u.lng], {icon}).addTo(map).bindPopup(html);
+    pts.push([u.lat, u.lng]);
+  });
+  if (pts.length > 1) map.fitBounds(pts, {padding:[50,50], maxZoom:13});
+  maps[countryId] = map;
+  mapsInitialized[countryId] = true;
+  setTimeout(() => map.invalidateSize(), 80);
+}
+
+</script>
+</body>
+</html>
