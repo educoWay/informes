@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe personalizado de opciones de grado — Marta Lidia Marin Avila · educoWay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+.lh-1,.lf-1{fill:#36aadc}.lh-2,.lf-2{fill:#30ac71}.lh-3,.lf-3{fill:#32abbb}.lh-4,.lf-4{fill:#31ac9c}
+.lh-1,.lh-2,.lh-3,.lh-4,.lf-1,.lf-2,.lf-3,.lf-4{opacity:.8}
+.lh-5{fill:#ffffff}.lf-5{fill:#737373}
+
+:root{--teal:#0a9baa;--teal-dark:#077a87;--teal-light:#e0f5f7;--navy:#0d2b3e;--bg:#f4f8fa;--border:#c8e0e5;--muted:#6b7f8a;--hh:170px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;color:#1f2d36;background:var(--bg)}
+a{color:var(--teal-dark)}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;color:var(--navy);line-height:1.25}
+.txt-red,.txt-red *{color:#d62828!important}
+.txt-green{color:#2e8b3a}
+.hl{color:var(--teal-dark)}
+.pending{display:inline-block;background:#f1f1f1;color:#7a7a7a;border:1px dashed #b5b5b5;border-radius:6px;padding:0 8px;font-size:.85em;font-style:italic}
+
+/* Header */
+.top{position:sticky;top:0;z-index:1000;background:linear-gradient(135deg,var(--navy),#123d55);color:#fff;box-shadow:0 3px 14px rgba(0,0,0,.18)}
+.top-inner{max-width:1180px;margin:0 auto;padding:14px 22px 8px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo-head{height:42px;width:auto;flex:none}
+.top-titles h1{margin:0;color:#fff;font-size:1.45rem;font-weight:700}
+.top-titles .for{font-variant:small-caps;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;color:#bfe9ee;margin-top:2px}
+.tabs{max-width:1180px;margin:0 auto;padding:6px 18px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;background:transparent;color:#d7eef2;border:0;border-bottom:3px solid transparent;padding:9px 14px 10px;font:500 .92rem 'DM Sans',sans-serif;cursor:pointer;border-radius:8px 8px 0 0;transition:.2s}
+.tab:hover{background:rgba(255,255,255,.08);color:#fff}
+.tab.active{background:var(--bg);color:var(--navy);border-bottom-color:var(--teal);font-weight:700}
+
+/* Flags (CSS puro) */
+.flag{position:relative;display:inline-block;width:22px;height:15px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none;vertical-align:middle}
+.flag.big{width:84px;height:58px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.f-dk{background:#c8102e}.f-se{background:#006aa7}
+.f-dk .v,.f-se .v{position:absolute;top:0;bottom:0;left:28.5%;width:14.3%}
+.f-dk .h,.f-se .h{position:absolute;left:0;right:0;top:42.8%;height:14.3%}
+.f-dk span{background:#fff}.f-se span{background:#fecc00}
+.f-se .v{left:31.25%;width:12.5%}.f-se .h{top:40%;height:20%}
+.f-nl,.f-de{display:inline-flex;flex-direction:column}
+.f-nl span,.f-de span{flex:1}
+.f-nl span:nth-child(1){background:#ae1c28}.f-nl span:nth-child(2){background:#fff}.f-nl span:nth-child(3){background:#21468b}
+.f-de span:nth-child(1){background:#000}.f-de span:nth-child(2){background:#dd0000}.f-de span:nth-child(3){background:#ffce00}
+.f-be{display:inline-flex}
+.f-be span{flex:1}
+.f-be span:nth-child(1){background:#000}.f-be span:nth-child(2){background:#fdda24}.f-be span:nth-child(3){background:#ef3340}
+
+/* Layout */
+main{max-width:1180px;margin:0 auto;padding:28px 22px 40px}
+.panel{display:none;animation:fade .3s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.box{background:#fff;border:2px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:26px}
+.h2{font-size:1.5rem;margin:6px 0 14px}
+.prose p{margin:0 0 12px}
+
+/* Índice */
+.index{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-bottom:26px}
+.ix-country{background:#fff;border:2px solid var(--border);border-radius:12px;padding:16px 18px;transition:.2s}
+.ix-country:hover{border-color:var(--teal);box-shadow:0 6px 20px rgba(10,155,170,.15)}
+.ix-country h4{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:1.1rem}
+.ix-country ul{list-style:none;margin:0;padding:0}
+.ix-country li a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;border-left:3px solid transparent;transition:.15s}
+.ix-country li a:hover{background:var(--teal-light);border-left-color:var(--teal)}
+.ix-prog{display:block;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:400;color:var(--navy);line-height:1.35}
+.ix-uni{display:block;font-family:'Playfair Display',serif;font-size:11.5px;font-style:italic;color:var(--muted);margin-top:2px}
+.next{border-left:6px solid var(--teal)}
+
+/* RvA */
+.rva-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:16px 0 18px}
+.rva-item{background:var(--teal-light);border-radius:10px;padding:16px 18px;border-left:4px solid var(--teal)}
+.rva-item h3{margin:0 0 8px;font-size:1.1rem}
+.rva-item p{font-size:.95rem}
+.rva-links li{margin:4px 0}
+
+/* País */
+.country-intro{display:flex;gap:24px;align-items:flex-start;background:#fff;border:2px solid var(--border);border-radius:12px;padding:24px 28px;margin-bottom:22px}
+.ci-main{flex:1;min-width:0}
+.country-intro h2{margin:0 0 10px;font-size:2rem}
+.ci-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.ci-meta>div{background:var(--teal-light);border:1px solid var(--border);border-radius:10px;padding:8px 14px;display:flex;flex-direction:column}
+.ci-meta .mk{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ci-meta .mv{font-weight:700;color:var(--navy);font-size:.95rem}
+.ci-text p{margin:0 0 8px}
+.sec-sep{display:flex;align-items:center;gap:14px;margin:30px 0 16px;color:var(--teal-dark);font-weight:700;letter-spacing:.12em;font-size:.82rem}
+.sec-sep::before,.sec-sep::after{content:"";flex:1;height:2px;background:var(--border)}
+
+/* Tarjetas */
+.card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:22px 26px;margin-bottom:22px;transition:border-color .2s,box-shadow .2s;scroll-margin-top:calc(var(--hh) + 14px)}
+.card:hover{border-color:var(--teal);box-shadow:0 8px 26px rgba(13,43,62,.12)}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px rgba(10,155,170,.45)}100%{box-shadow:none}}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.card-titles{flex:1;min-width:240px}
+.card h3{margin:0;font-size:1.4rem}
+.prog{color:var(--navy);text-decoration:none;transition:color .2s}
+.prog:hover{color:var(--teal)}
+.click{display:inline-block;font-size:.9em;transition:transform .2s}
+.prog:hover .click{transform:scale(1.35)}
+.uni{color:var(--teal);font-weight:700;margin-top:4px}
+.dbadge{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.82rem;border:2px solid;white-space:nowrap}
+.dbadge.red{background:#fdecec;color:#c0392b;border-color:#c0392b}
+.dbadge.orange{background:#fff3e3;color:#d9730d;border-color:#d9730d}
+.dbadge.green{background:#e9f7ec;color:#2e8b3a;border-color:#2e8b3a}
+.dbadge.grey{background:#f2f2f2;color:#777;border-color:#aaa}
+.rank{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px}
+.rank-label{color:var(--muted);font-size:.8rem}
+.rbadge{background:var(--teal-light);color:var(--teal-dark);border-radius:6px;padding:3px 10px;font-size:.82rem;font-weight:700}
+.rbadge.gold{background:#fff4d1;color:#8a6500;border:1px solid #e3c25a}
+.rbadge.none{background:#f2f2f2;color:#666;font-weight:500}
+.rank-src{font-size:.76rem;color:var(--muted);margin-bottom:6px}
+.rank-src a{color:var(--muted)}
+.metas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:14px 0 16px}
+.meta{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+.mk{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.mv{font-weight:500;color:var(--navy);font-size:.93rem}
+.pop{color:var(--muted);font-weight:400;font-size:.85em}
+.mapbtn{display:block;width:fit-content;margin-top:6px;background:var(--teal-light);border:1px solid var(--teal);color:var(--teal-dark);font:700 .74rem 'DM Sans',sans-serif;border-radius:6px;padding:3px 9px;cursor:pointer;transition:.15s}
+.mapbtn:hover{background:var(--teal);color:#fff}
+.perfil{font-size:.93rem;color:#33454f;margin-bottom:14px}
+.perfil p{margin:0 0 8px}
+.desc{background:#f0f8fb;border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:14px 18px;margin-bottom:14px}
+.desc p{margin:0 0 8px}.desc ul{margin:4px 0 10px}
+details{border:1px solid var(--border);border-radius:10px;background:#fff;overflow:hidden}
+summary{cursor:pointer;padding:11px 16px;font-weight:700;color:var(--teal-dark);background:var(--teal-light);list-style:none;position:relative;padding-left:38px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";position:absolute;left:16px;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+.det-body{padding:12px 18px 14px;font-size:.94rem}
+.det-body ul{padding-left:20px;margin:6px 0}
+.det-body li{margin:3px 0}
+.deadline{background:#fff8d6;border:1px solid #f1d55a;border-left:5px solid #e8b900;border-radius:8px;padding:10px 14px;margin:10px 0}
+.deadline ul{margin:4px 0 8px}
+.card-foot{margin-top:14px;font-size:.92rem}
+
+/* Mapa */
+.map-wrap{background:#fff;border:2px solid var(--border);border-radius:12px;padding:18px 20px;margin-top:10px;scroll-margin-top:calc(var(--hh) + 14px)}
+.map-title{margin:0 0 12px;font-size:1.2rem}
+.map{height:460px;border-radius:10px;border:1px solid var(--border);scroll-margin-top:calc(var(--hh) + 60px)}
+.uni-marker{font-size:26px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.pop-wrap{font-family:'DM Sans',sans-serif;min-width:220px}
+.pop-wrap .pp{font-weight:700;color:var(--navy);font-size:.95rem;line-height:1.3}
+.pop-wrap .ps{font-family:'Playfair Display',serif;font-style:italic;color:var(--teal-dark);font-size:.85rem;margin:3px 0 10px}
+.pop-btns{display:flex;flex-wrap:wrap;gap:6px}
+.pop-btns a,.pop-btns button{font:700 .75rem 'DM Sans',sans-serif;border-radius:6px;padding:5px 9px;text-decoration:none;cursor:pointer;border:1px solid var(--teal)}
+.pop-btns .b1{background:var(--teal);color:#fff!important}
+.pop-btns .b2{background:var(--teal-light);color:var(--teal-dark)}
+.pop-btns .b3{background:#fff;color:var(--navy)!important;border-color:var(--border)}
+
+.foot{text-align:center;padding:30px 20px 40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border)}
+.logo-foot{height:46px;width:auto;opacity:.55}
+@media (max-width:700px){
+  .top-titles h1{font-size:1.1rem}.logo-head{height:32px}
+  .country-intro{flex-direction:column}
+  .box,.card{padding:18px}
+}
+
+.lang-note{display:inline-block;margin-top:12px;background:var(--teal-light);color:var(--teal-dark);border:1px solid var(--teal);border-radius:8px;padding:4px 12px;font-size:.84rem;font-weight:700}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="top-inner">
+    <svg class="logo-head" role="img" aria-label="educoWay"   xmlns="http://www.w3.org/2000/svg" viewBox="0 0 371.17 89.18">
+  
+  <g  >
+    <g>
+      <g>
+        <path class="lh-5" d="M6.98,77.96c-.6-.35-1.3-.52-2.06-.52s-1.44,.18-2.04,.52c-.6,.35-1.08,.83-1.43,1.45-.34,.61-.51,1.31-.51,2.07s.17,1.46,.51,2.07c.34,.61,.82,1.1,1.43,1.45,.6,.35,1.29,.52,2.04,.52s1.45-.18,2.06-.52c.6-.35,1.08-.83,1.43-1.45,.34-.61,.51-1.31,.51-2.07s-.17-1.46-.51-2.07c-.34-.62-.82-1.1-1.43-1.45Zm-2.06,6.56c-.56,0-1.07-.13-1.52-.39-.45-.26-.8-.63-1.05-1.09-.25-.46-.38-.99-.38-1.56s.13-1.1,.38-1.56c.25-.46,.6-.83,1.05-1.09,.45-.26,.96-.39,1.52-.39s1.07,.13,1.52,.39c.45,.26,.8,.63,1.06,1.09,.26,.46,.39,.99,.39,1.56s-.13,1.1-.39,1.56c-.26,.46-.61,.83-1.06,1.09-.45,.26-.96,.39-1.52,.39Z"/>
+        <path class="lh-5" d="M15.84,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="lh-5" d="M20.42,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.31-.3-.82-.29-1.1,0Z"/>
+        <rect class="lh-5" x="20.46" y="77.57" width="1.03" height="7.81"/>
+        <path class="lh-5" d="M31.02,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="lh-5" d="M42.48,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="lh-5" d="M51.62,84.21c-.19,.09-.4,.18-.63,.24-.22,.06-.41,.1-.56,.1-.47,0-.79-.12-.94-.36-.17-.27-.25-.68-.25-1.23v-4.4h2.57v-.99h-2.57v-2.27l-1.03,.1v2.17h-1.59v.99h1.59v4.4c0,.83,.17,1.47,.49,1.89,.34,.44,.92,.66,1.73,.66,.5,0,1.04-.14,1.6-.43l.17-.09-.41-.89-.19,.09Z"/>
+        <path class="lh-5" d="M61.52,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="lh-5" d="M72.28,83.65c-.29,.29-.62,.51-.99,.65-.88,.34-1.9,.27-2.69-.15-.46-.25-.82-.6-1.08-1.06-.27-.46-.4-1-.4-1.61s.13-1.18,.4-1.64c.26-.45,.63-.81,1.08-1.04,.45-.24,.96-.36,1.52-.36,.4,0,.79,.07,1.15,.21,.36,.14,.67,.35,.94,.64l.14,.15,.71-.71-.14-.14c-.77-.77-1.7-1.15-2.78-1.15-.76,0-1.45,.17-2.06,.5-.61,.34-1.1,.82-1.45,1.43-.35,.61-.53,1.32-.53,2.11s.18,1.47,.53,2.09c.35,.61,.84,1.1,1.46,1.44,.61,.34,1.3,.51,2.05,.51,.52,0,1.04-.1,1.53-.29,.49-.19,.94-.48,1.32-.84l.14-.14-.7-.75-.15,.15Z"/>
+        <rect class="lh-5" x="76.5" y="77.57" width="1.03" height="7.81"/>
+        <path class="lh-5" d="M76.46,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <path class="lh-5" d="M87.13,77.96c-.6-.35-1.3-.52-2.06-.52s-1.44,.18-2.04,.52c-.6,.35-1.08,.83-1.43,1.45-.34,.61-.51,1.31-.51,2.07s.17,1.46,.51,2.07c.34,.61,.82,1.1,1.43,1.45,.6,.35,1.29,.52,2.04,.52s1.45-.18,2.06-.52c.6-.35,1.08-.83,1.43-1.45,.34-.61,.51-1.31,.51-2.07s-.17-1.46-.51-2.07c-.34-.62-.82-1.1-1.43-1.45Zm-2.06,6.56c-.56,0-1.07-.13-1.52-.39-.45-.26-.8-.63-1.05-1.09-.25-.46-.38-.99-.38-1.56s.13-1.1,.38-1.56c.25-.46,.6-.83,1.05-1.09,.45-.26,.96-.39,1.52-.39s1.07,.13,1.52,.39c.45,.26,.8,.63,1.06,1.09,.26,.46,.39,.99,.39,1.56s-.13,1.1-.39,1.56c-.26,.46-.61,.83-1.06,1.09-.45,.26-.96,.39-1.52,.39Z"/>
+        <polygon class="lh-5" points="86.82 74.48 85.57 74.48 84.18 76.7 85.26 76.7 86.82 74.48"/>
+        <path class="lh-5" d="M98.79,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="lh-5" d="M115.45,81.9c0,.48-.11,.93-.33,1.32-.22,.39-.52,.7-.91,.93-.39,.23-.85,.34-1.35,.34-.75,0-1.31-.21-1.71-.63-.4-.42-.6-1.04-.6-1.84v-4.45h-1.03v4.48c0,1.07,.3,1.92,.88,2.52,.59,.61,1.4,.92,2.41,.92,.65,0,1.25-.15,1.78-.45,.34-.19,.64-.44,.89-.72v1.07h1v-7.81h-1.03v4.33Z"/>
+        <path class="lh-5" d="M126.71,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <rect class="lh-5" x="131.56" y="77.57" width="1.03" height="7.81"/>
+        <path class="lh-5" d="M131.52,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <polygon class="lh-5" points="139.64 83.92 137.01 77.57 135.89 77.57 139.16 85.38 140.11 85.38 143.4 77.57 142.28 77.57 139.64 83.92"/>
+        <path class="lh-5" d="M151.82,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="lh-5" d="M160.47,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="lh-5" d="M169.7,81.37c-.45-.18-1.07-.34-1.84-.48-.61-.12-1.07-.23-1.39-.35-.29-.11-.5-.23-.61-.37-.11-.13-.16-.3-.16-.52,0-.38,.17-.67,.53-.88,.38-.23,.94-.35,1.66-.35,.5,0,.93,.06,1.29,.19,.36,.13,.72,.33,1.06,.6l.16,.13,.61-.76-.15-.13c-.42-.34-.87-.6-1.34-.77-.48-.17-1.02-.25-1.63-.25-.96,0-1.73,.19-2.3,.57-.6,.4-.9,.95-.9,1.64,0,.42,.1,.78,.31,1.06,.2,.27,.53,.5,.97,.68,.42,.17,1.01,.33,1.75,.47,.65,.13,1.16,.26,1.51,.38,.32,.12,.55,.25,.67,.41,.12,.14,.18,.33,.18,.56,0,.39-.19,.7-.57,.93-.41,.25-.96,.38-1.65,.38-.55,0-1.07-.1-1.54-.3-.47-.2-.85-.46-1.14-.79l-.15-.17-.66,.71,.11,.14c.34,.41,.82,.76,1.43,1.02,.6,.26,1.26,.39,1.95,.39,.95,0,1.73-.21,2.31-.61,.61-.42,.92-.99,.92-1.69,0-.44-.11-.82-.33-1.12-.22-.29-.56-.54-1.03-.73Z"/>
+        <path class="lh-5" d="M174.51,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <rect class="lh-5" x="174.55" y="77.57" width="1.03" height="7.81"/>
+        <path class="lh-5" d="M183.93,84.21c-.19,.09-.4,.18-.63,.24-.22,.06-.41,.1-.56,.1-.47,0-.79-.12-.94-.36-.17-.27-.25-.68-.25-1.23v-4.4h2.57v-.99h-2.57v-2.27l-1.03,.1v2.17h-1.59v.99h1.59v4.4c0,.83,.17,1.47,.49,1.89,.34,.44,.92,.66,1.73,.66,.5,0,1.04-.14,1.6-.43l.17-.09-.41-.89-.19,.09Z"/>
+        <path class="lh-5" d="M193.83,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="lh-5" d="M202.25,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <rect class="lh-5" x="206.86" y="77.57" width="1.03" height="7.81"/>
+        <path class="lh-5" d="M206.82,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <path class="lh-5" d="M218.34,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="lh-5" d="M234.87,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="lh-5" d="M246.33,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="lh-5" d="M262.65,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <rect class="lh-5" x="267.96" y="74.48" width="1.03" height="10.9"/>
+        <path class="lh-5" d="M284.5,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <polygon class="lh-5" points="295.51 77.57 294.23 77.57 293.08 79.12 292.04 80.47 289.89 77.57 288.61 77.57 291.41 81.31 288.38 85.38 289.63 85.38 292.05 82.16 294.45 85.38 295.74 85.38 292.68 81.31 295.51 77.57"/>
+        <path class="lh-5" d="M302.91,84.21c-.19,.09-.4,.18-.63,.24-.22,.06-.41,.1-.56,.1-.47,0-.79-.12-.94-.36-.17-.27-.25-.68-.25-1.23v-4.4h2.57v-.99h-2.57v-2.27l-1.03,.1v2.17h-1.59v.99h1.59v4.4c0,.83,.17,1.47,.49,1.89,.34,.44,.92,.66,1.73,.66,.5,0,1.04-.14,1.6-.43l.17-.09-.41-.89-.19,.09Z"/>
+        <path class="lh-5" d="M309.9,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="lh-5" d="M320.51,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="lh-5" d="M331.73,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="lh-5" d="M336.58,86.47c0,.64-.09,1.1-.27,1.35-.17,.24-.44,.35-.85,.35-.37,0-.71-.1-1.02-.29l-.2-.12-.39,.91,.16,.09c.51,.27,.99,.41,1.44,.41,.74,0,1.29-.23,1.64-.68,.34-.44,.51-1.1,.51-2.03v-8.9h-1.03v8.9Z"/>
+        <path class="lh-5" d="M336.54,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <path class="lh-5" d="M347.14,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="lh-5" d="M355.8,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="lh-5" d="M366.98,79.41c-.34-.62-.82-1.1-1.43-1.45-.6-.35-1.3-.52-2.06-.52s-1.44,.18-2.04,.52c-.6,.35-1.08,.83-1.43,1.45-.34,.61-.51,1.31-.51,2.07s.17,1.46,.51,2.07c.34,.61,.82,1.1,1.43,1.45,.6,.35,1.29,.52,2.04,.52s1.45-.18,2.06-.52c.6-.35,1.08-.83,1.43-1.45,.34-.61,.51-1.31,.51-2.07s-.17-1.46-.51-2.07Zm-3.48,5.11c-.56,0-1.07-.13-1.52-.39-.45-.26-.8-.63-1.05-1.09-.25-.46-.38-.99-.38-1.56s.13-1.1,.38-1.56c.25-.46,.6-.83,1.05-1.09,.45-.26,.96-.39,1.52-.39s1.07,.13,1.52,.39c.45,.26,.8,.63,1.06,1.09,.26,.46,.39,.99,.39,1.56s-.13,1.1-.39,1.56c-.26,.46-.61,.83-1.06,1.09-.45,.26-.96,.39-1.52,.39Z"/>
+      </g>
+      <path class="lh-2" d="M240.85,13.34h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.01c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(5.31 92.75) rotate(-22.05)"/>
+      <path class="lh-4" d="M251.28,13.4h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.07c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(471.66 157.46) rotate(-157.95)"/>
+      <path class="lh-1" d="M272.09,13.34h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.01c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(511.78 165.16) rotate(-157.95)"/>
+      <path class="lh-3" d="M261.66,13.4h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.07c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(6.81 100.57) rotate(-22.05)"/>
+      <g>
+        <path class="lh-5" d="M17.43,13.35C7.49,13.35,0,20.96,0,31.05s7.17,17.63,17.43,17.63c6,0,11.66-2.53,14.76-6.6l.3-.39-3.14-2.52-.31,.41c-2.54,3.36-7.66,4.86-11.61,4.86-7.01,0-12.17-4.53-13-11.34h29.91l.04-.45c.57-5.82-.75-10.69-3.83-14.09-3.04-3.36-7.7-5.2-13.12-5.2Zm12.98,15.85H4.43c.88-7.09,6.04-11.81,13-11.81,7.89,0,12.71,4.4,12.98,11.81Z"/>
+        <path class="lh-5" d="M78.09,19.83c-2.79-4.14-7.55-6.48-13.33-6.48-10.3,0-17.23,7.11-17.23,17.7s6.9,17.7,17.16,17.7c5.46,0,10.44-2.51,13.39-6.65v6.11h4.24V0h-4.24V19.83Zm-.07,11.16c0,7.84-5.52,13.53-13.12,13.53s-13.12-5.28-13.12-13.46c0-9.97,6.78-13.53,13.12-13.53,7.6,0,13.12,5.66,13.12,13.46Z"/>
+        <path class="lh-5" d="M124.29,32.87c0,6.68-4.7,11.58-11.17,11.64-.06,0-.11,0-.17,0-3.49,0-6.35-1.01-8.28-2.92-1.94-1.92-2.92-4.65-2.92-8.11V13.83h-4.3v19.72c0,9.24,6.1,15.2,15.55,15.2,4.8-.07,8.85-2,11.36-5.36v4.82h4.24V13.83h-4.3v19.05Z"/>
+        <path class="lh-5" d="M159.38,17.66c3.68,0,7.19,1.4,9.63,3.83l.35,.35,2.88-2.79-.37-.36c-3.38-3.31-7.81-5.13-12.49-5.13-10.38,0-17.63,7.19-17.63,17.5s7.41,17.5,17.63,17.5c4.74,0,9.18-1.82,12.49-5.14l.35-.35-2.93-2.93-.35,.35c-2.52,2.52-6.01,3.97-9.56,3.97-6.67,0-13.39-4.14-13.39-13.39s6.73-13.39,13.39-13.39Z"/>
+        <path class="lh-5" d="M201.73,13.29c-10.1,0-17.43,7.5-17.43,17.83s7.17,17.56,17.43,17.56,17.43-7.22,17.43-17.56-7.33-17.83-17.43-17.83Zm13.19,17.83c0,7.85-5.42,13.33-13.19,13.33s-13.19-5.48-13.19-13.33,5.55-13.73,13.19-13.73,13.19,5.77,13.19,13.73Z"/>
+        <path class="lh-5" d="M323.4,19.91c-2.85-4.05-7.63-6.42-13.12-6.42-9.94,0-17.43,7.55-17.43,17.56s7.49,17.7,17.43,17.7c5.35,0,9.96-2.3,13.12-6.51v5.97h4.3V13.89h-4.3v6.02Zm.29,11.17c0,3.53-1.19,6.81-3.35,9.24-2.43,2.74-5.91,4.18-10.06,4.18-7.6,0-13.12-5.66-13.12-13.46s5.52-13.39,13.12-13.39c9.21,0,13.41,6.96,13.41,13.43Z"/>
+        <polygon class="lh-5" points="366.48 14.56 357.94 34.6 354.54 43.2 351.08 34.67 343.16 14.56 338.48 14.56 352.1 48.13 345.72 63.01 350.33 63.01 371.17 14.56 366.48 14.56"/>
+      </g>
+    </g>
+  </g>
+</svg>
+    <div class="top-titles">
+      <h1>Informe personalizado de opciones de grado</h1>
+      <div class="for">Preparado para Marta Lidia Marin Avila</div>
+    </div>
+  </div>
+  <nav class="tabs"><button class="tab active" data-tab="intro" onclick="showTab('intro',this)">Introducción</button><button class="tab" data-tab="rva" onclick="showTab('rva',this)">Research vs Applied Sciences</button><button class="tab" data-tab="dinamarca" onclick="showTab('dinamarca',this)"><span class="flag f-dk"><span class="v"></span><span class="h"></span></span> Dinamarca</button><button class="tab" data-tab="paises-bajos" onclick="showTab('paises-bajos',this)"><span class="flag f-nl"><span></span><span></span><span></span></span> Países Bajos</button><button class="tab" data-tab="suecia" onclick="showTab('suecia',this)"><span class="flag f-se"><span class="v"></span><span class="h"></span></span> Suecia</button><button class="tab" data-tab="alemania" onclick="showTab('alemania',this)"><span class="flag f-de"><span></span><span></span><span></span></span> Alemania</button><button class="tab" data-tab="belgica" onclick="showTab('belgica',this)"><span class="flag f-be"><span></span><span></span><span></span></span> Bélgica</button></nav>
+</header>
+<main>
+
+<section class="panel active" id="panel-intro">
+  <div class="prose box">
+    <p>Hola Marta,</p>
+    <p>Enhorabuena de nuevo por tu valentía y gracias por haber confiado en nosotros para acompañarte en este gran paso. Estoy convencido de que estás tomando una decisión súper acertada, de la que te alegrarás y acordarás toda la vida.</p>
+    <p>Estos días he estado trabajando en la búsqueda de grados en Ciencias Naturales, Sostenibilidad, Ingenieria Circular, Innovación Sostenible y disciplinas afines, que según lo que hemos hablado, podrían interesarte.</p>
+    <p>Te dejo primero un índice para que te ayude a localizar las opciones en el listado, y a continuación el listado completo con todos los detalles relevantes, junto con unas indicaciones finales:</p>
+  </div>
+  <h2 class="h2">Índice de opciones</h2>
+  <div class="index"><div class="ix-country"><h4><span class="flag f-dk"><span class="v"></span><span class="h"></span></span> Dinamarca</h4><ul><li><a href="#aalborg" onclick="goTo('dinamarca','aalborg');return false;"><span class="ix-prog">Energy Engineering</span><span class="ix-uni">Aalborg University</span></a></li><li><a href="#via" onclick="goTo('dinamarca','via');return false;"><span class="ix-prog">Climate and Supply Engineering</span><span class="ix-uni">VIA University College</span></a></li></ul></div><div class="ix-country"><h4><span class="flag f-nl"><span></span><span></span><span></span></span> Países Bajos</h4><ul><li><a href="#maastricht" onclick="goTo('paises-bajos','maastricht');return false;"><span class="ix-prog">Circular Engineering</span><span class="ix-uni">Maastricht University</span></a></li><li><a href="#leiden" onclick="goTo('paises-bajos','leiden');return false;"><span class="ix-prog">Science for Sustainable Societies</span><span class="ix-uni">Leiden University</span></a></li><li><a href="#utrecht" onclick="goTo('paises-bajos','utrecht');return false;"><span class="ix-prog">Global Sustainability Science</span><span class="ix-uni">Utrecht University</span></a></li><li><a href="#wageningen" onclick="goTo('paises-bajos','wageningen');return false;"><span class="ix-prog">Environmental Sciences</span><span class="ix-uni">Wageningen University</span></a></li><li><a href="#zuyd" onclick="goTo('paises-bajos','zuyd');return false;"><span class="ix-prog">Built Environment – Circular Cities &amp; Communities</span><span class="ix-uni">ZUYD University of Applied Sciences</span></a></li><li><a href="#avans" onclick="goTo('paises-bajos','avans');return false;"><span class="ix-prog">Environmental Science for Sustainability</span><span class="ix-uni">Avans University of Applied Sciences</span></a></li></ul></div><div class="ix-country"><h4><span class="flag f-se"><span class="v"></span><span class="h"></span></span> Suecia</h4><ul><li><a href="#lund" onclick="goTo('suecia','lund');return false;"><span class="ix-prog">Physical Geography and Ecosystem Science</span><span class="ix-uni">Lund University</span></a></li><li><a href="#jonkoping" onclick="goTo('suecia','jonkoping');return false;"><span class="ix-prog">Industrial Engineering and Management: Sustainable Chain Management</span><span class="ix-uni">Jönköping University</span></a></li></ul></div><div class="ix-country"><h4><span class="flag f-de"><span></span><span></span><span></span></span> Alemania</h4><ul><li><a href="#rhinewaal-efs" onclick="goTo('alemania','rhinewaal-efs');return false;"><span class="ix-prog">Engineering for Sustainability</span><span class="ix-uni">Rhine-Waal University of Applied Sciences</span></a></li><li><a href="#rhinewaal-ee" onclick="goTo('alemania','rhinewaal-ee');return false;"><span class="ix-prog">Environment and Energy</span><span class="ix-uni">Rhine-Waal University of Applied Sciences</span></a></li></ul></div><div class="ix-country"><h4><span class="flag f-be"><span></span><span></span><span></span></span> Bélgica</h4><ul><li><a href="#antwerp" onclick="goTo('belgica','antwerp');return false;"><span class="ix-prog">Urban Sustainability Studies</span><span class="ix-uni">University of Antwerp</span></a></li></ul></div></div>
+  <div class="prose box next">
+    <h2 class="h2">¿QUÉ TIENES QUE HACER AHORA?</h2>
+    <p>Echa un vistazo a todas las opciones, explora el perfil de las ciudades, mira los videos, lee el contenido de las webs (asignaturas, especializaciones, etc.) y ve apuntando cualquier duda que te surja y pensando en qué opciones te gustan más. Cuando hayas terminado, avísame y buscamos un día y hora para tener una reunión, comentar las opciones y resolver dudas.</p>
+    <p>¡Un saludo!</p>
+  </div>
+</section>
+
+<section class="panel" id="panel-rva">
+  <div class="prose box">
+    <h2 class="h2">Research vs Applied Sciences Universities</h2>
+    <p>Como creo que ya te hemos explicado, en la mayoría de países europeos tenemos que diferenciar entre <u>2 tipos de universidades</u>: "<em>Research</em>" y "<em>Applied Sciences</em>". Los dos tipos de universidad comparten muchos puntos muy atractivos, pero para entender bien estos dos sistemas, es interesante fijarse en sus principales diferencias:</p>
+    <div class="rva-grid">
+      <div class="rva-item"><h3>Metodología teórica vs práctica</h3>
+        <p>Las universidades de <em>Applied Sciences</em> destacan por usar una metodología muy práctica llamada PBL (<em>Project</em>/<em>Problem Based Learning</em>). Se trata de imitar desde el primer año un entorno de trabajo real por proyectos, en los que hay que colaborar con compañeros, investigar para encontrar y evaluar soluciones y consensuar una estrategia que después debe ser implementada en conjunto. Es una metodología súper interesante (la misma que se usa en Dinamarca) y que facilita mucho el aprendizaje y la obtención de habilidades reales que podrás aplicar en cuanto te gradúes. Este tipo de universidades casi siempre incluyen un periodo de prácticas profesionales obligatorio de 1 semestre. Las universidades de <em>Research</em> no tienen este enfoque tan práctico, sino que intentan sentar unas bases profundas de teoría y de habilidades de investigación para que los estudiantes luego elijan un máster en el que especializarse y donde sí adquieran habilidades más reales (más aplicables a su posición laboral). Estas universidades no suelen incluir prácticas dentro del grado.</p></div>
+      <div class="rva-item"><h3>Duración</h3>
+        <p>Las universidades de <em>Applied Sciences</em> duran un año más (4 años, 240 ECTS) porque incluyen prácticas en empresa y porque están pensadas para que accedas directamente al mercado laboral sin pasar por un máster.</p>
+        <p>Las de <em>Research</em> duran solo 3 años (180 ECTS) porque no tienen prácticas y se suelen complementar con un máster de 1 o 2 años.</p></div>
+      <div class="rva-item"><h3>Ranking / Prestigio</h3>
+        <p>El principal motivo por el cual se podría escoger una universidad de <em>Research</em> es por el mayor ranking y prestigio que estas universidades tienen.</p>
+        <p>Las universidades de <em>Applied Sciences</em> (<em>Hogeschools</em> en holandés) a veces son infravaloradas entre los estudiantes por no aparecer en los rankings internacionales (no tienen facultades de investigación que desarrollen estudios ni publicaciones científicas que es lo que más puntúa en los rankings).</p></div>
+      <div class="rva-item"><h3>Acceso a Másteres</h3>
+        <p>Aquí es importante diferenciar si tu máster será en Holanda u otro país. Si es fuera de Holanda, ambos títulos te dan las mismas oportunidades. Si se trata de Holanda, con tu título de universidad de <em>Research</em> podrás acceder a másteres tanto en universidades de <em>Research</em> como <em>Applied Sciences</em>. En cambio, con tu título de <em>Applied Sciences</em> podrás acceder a másteres en universidades de <em>Applied Sciences</em>, pero si quieres acceder a universidades de <em>Research,</em> te pedirán cursar un pre-máster (de 1 semestre o un año de duración).</p></div>
+    </div>
+    <p>Para que tengas más información, te dejo dos enlaces interesantes de 2 fuentes distintas (una universidad de <em>Research</em> y otra de <em>Applied Sciences</em>):</p>
+    <ul class="rva-links">
+      <li><a href="https://www.rug.nl/education/bachelor/international-students/study-choice-and-information/choose-a-study/" target="_blank" rel="noopener">Applied Science vs. Research University ↗</a></li>
+      <li><a href="https://www.inholland.nl/inhollandcom/about-inholland/types-of-universities/" target="_blank" rel="noopener">Types of universities in the Netherlands ↗</a></li>
+    </ul>
+    <p>Ahora sí, habiendo comentado estos detalles, te paso las opciones de estudio más interesantes para tu caso particular:</p>
+  </div>
+</section>
+
+<section class="panel" id="panel-dinamarca">
+  <div class="country-intro">
+    <span class="flag big f-dk"><span class="v"></span><span class="h"></span></span>
+    <div class="ci-main">
+      <h2>Dinamarca</h2>
+      <div class="ci-meta">
+        <div><span class="mk">Matrícula</span><span class="mv">0 € / año</span></div>
+        <div><span class="mk">Alojamiento</span><span class="mv">≈ 600 € / mes</span></div>
+        <div><span class="mk">Opciones</span><span class="mv">2</span></div>
+      </div>
+      <div class="ci-text"><p>Los estudiantes europeos tenemos los <u>estudios</u> subvencionados en Dinamarca, siendo el coste anual que tenemos que pagar de <strong class="hl">0€ / año</strong>. Adicionalmente, el coste medio del <u>alojamiento</u> en Dinamarca es de aproximadamente 600 € / mes.</p></div>
+    </div>
+  </div>
+  <div class="sec-sep"><span>RESEARCH UNIVERSITIES</span></div>
+<article class="card" id="aalborg">
+  <header class="card-head">
+    <div class="card-titles">
+      <h3><a class="prog" href="https://www.en.aau.dk/education/bachelor/energy-engineering" target="_blank" rel="noopener">Energy Engineering <span class="click">🖱️</span></a></h3>
+      <div class="uni">Aalborg University · Aalborg</div>
+    </div>
+    <div class="card-diff"><span class="dbadge green">Dificultad media · Nota de corte 7.7</span></div>
+  </header>
+  <div class="lang-note">🗣️ Este grado se imparte íntegramente en inglés</div>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge">#301-400 del mundo · Shanghái</span><span class="rbadge gold">🏆 #24 del mundo en Ingeniería energética · Shanghái</span></div><div class="rank-src">Fuente: <a href="https://www.shanghairanking.com/universities/aalborg-university" target="_blank" rel="noopener">según el ranking de Shanghai</a></div>
+  <div class="metas"><div class="meta"><div class="mk">📍 Ciudad</div><div class="mv">Aalborg <span class="pop">(alrededor de 125.000 habitantes)</span><button class="mapbtn" onclick="scrollToMap('dinamarca','map-dinamarca')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="mk">⏱️ Duración</div><div class="mv">3 años (180 ECTS)</div></div><div class="meta"><div class="mk">💶 Coste</div><div class="mv">100 % subvencionado</div></div><div class="meta"><div class="mk">🗣️ Idioma de impartición</div><div class="mv">Inglés</div></div><div class="meta"><div class="mk">📅 Fecha límite</div><div class="mv">15 de marzo (matrícula)</div></div><div class="meta"><div class="mk">🎯 Nota de corte</div><div class="mv">7.5 (escala danesa) ≈ 7.7 en Bachiller — Quota 1, 2026</div></div></div>
+  <div class="perfil"><p><strong>Perfil de la ciudad:</strong> Aalborg es una ciudad universitaria danesa que combina un ambiente juvenil, seguro y moderno con un tamaño manejable para quienes comienzan su vida independiente. Para un estudiante universitarios, ofrece un entorno internacional, oportunidades para conocer gente de distintos países y una vida estudiantil activa. La bicicleta es uno de los medios de transporte habituales, junto con los autobuses; muchas zonas universitarias y residenciales están bien conectadas, por lo que no suele ser imprescindible tener coche. La ciudad cuenta con museos, conciertos, festivales, espacios culturales y zonas de ocio junto al fiordo de Limfjord. El inglés está bastante extendido, especialmente en el entorno universitario, aunque aprender danés facilita la integración a largo plazo. <strong>Dato curioso:</strong> Aalborg cuenta con más de 20.000 estudiantes y alrededor de 125.000 habitantes, por lo que la comunidad universitaria tiene un peso importante en la vida local. Además, el aeropuerto está a unos 15 minutos del centro, algo práctico para las visitas familiares.</p></div>
+  <div class="desc"><p><strong>Descripción del programa:</strong> Aprenderás sobre ingeniería de energía térmica y eléctrica, sistemas energéticos marinos (<em>offshore</em>), drones submarinos, mecatrónica e ingeniería de control. También estudiarás cómo se transforma la energía y cómo desarrollar soluciones energéticas más sostenibles y eficientes. Combinarás los conocimientos teóricos con proyectos prácticos y actividades de laboratorio, trabajando en retos reales del sector energético.</p><p><strong>Salidas profesionales</strong></p><ul><li>Con un Grado en Ingeniería Energética, podrás trabajar en el desarrollo y la optimización de tecnologías como los aerogeneradores marinos (<em>offshore</em>), los sistemas Power-to-X, los sistemas HVAC (calefacción, ventilación y aire acondicionado) o los drones submarinos.</li><li>Podrás desarrollar tu carrera profesional en empresas como <strong>Vestas, Siemens Gamesa, TotalEnergies, European Energy y Ørsted</strong>.</li></ul><p><strong>Career Services (Orientacion Laboral):</strong> <a href="https://www.students.aau.dk/guidance/career-guidance" target="_blank" rel="noopener">Disponible para todos los estudiantes</a></p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det-body"><ul><li><strong>Académicos</strong>: Titulo de educación secundaria, incluyendo las siguientes horas cursadas durante en las siguientes asignaturas:<ul><li>Matemáticas (250 horas) / A-Level</li><li>Inglés (210 horas) / C1 satisface este requisito</li><li>Física y Química AS – Level mínimo</li></ul></li><li><strong>Requisitos de inglés: <span class="txt-green">se puede entregar hasta el 5 de julio</span></strong><ul><li>C1 satisface este requisito</li></ul></li><li><strong>Fecha de inicio:</strong> 1 de septiembre</li><li><strong>Apertura proceso de aplicación:</strong> 1 de febrero</li></ul><div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 15 de marzo.<br><strong>Fecha de resolución:</strong> 28 de Julio</div><ul><li><strong>Proceso de selección:</strong> Sí, la universidad usa como principal criterio de admisión la nota media de los candidatos.<ul><li><strong>Quota 1:</strong> únicamente se tiene en cuenta la nota media del título de educación secundaria superior. La admisión se realiza mediante un proceso competitivo basado en dicha nota media: los candidatos se ordenan de mayor a menor calificación y se admiten por ese orden hasta cubrir todas las plazas disponibles.</li><li>Quota 2: Los solicitantes que cumplan los requisitos de acceso de la <strong>Cuota 2 (20 % del total de plazas disponibles)</strong> serán seleccionados mediante una evaluación global que tendrá en cuenta los siguientes aspectos:<ul><li><strong>Calificaciones académicas</strong> en las asignaturas específicas exigidas para el acceso.</li><li><strong>Actividades realizadas durante un período máximo de 12 meses</strong>, como experiencia laboral profesional relevante y/o formación académica complementaria y cursos adicionales relacionados con el ámbito de estudio</li><li><a href="https://www.en.aau.dk/education/bachelor/energy-engineering#restricted-admission" target="_blank" rel="noopener">Mas informacion</a></li></ul></li></ul></li><li><strong>Dificultad de acceso: Media</strong>. En 2026 la nota de corte de la Quota 1 (Basado únicamente en notamedia) fue de un 7.5 en la escala danesa, que equivale a un 7.7 de media en Bachiller (nota media de los 2 años sin contar religión). Quota 2 tiene en consideración detalles adicionales del perfil académico / personal.</li></ul></div>
+  </details>
+  <div class="card-foot"><a href="https://www.en.aau.dk/education/bachelor/energy-engineering" target="_blank" rel="noopener"><strong>Enlace a la web de la universidad</strong> ↗</a></div>
+</article><div class="sec-sep"><span>UNIVERSITIES OF APPLIED SCIENCES</span></div>
+<article class="card" id="via">
+  <header class="card-head">
+    <div class="card-titles">
+      <h3><a class="prog" href="https://en.via.dk/programmes/bachelor/climate-supply-engineering" target="_blank" rel="noopener">Climate and Supply Engineering <span class="click">🖱️</span></a></h3>
+      <div class="uni">VIA University College · Horsens</div>
+    </div>
+    <div class="card-diff"><span class="dbadge green">Dificultad baja</span></div>
+  </header>
+  <div class="lang-note">🗣️ Este grado se imparte íntegramente en inglés</div>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge none">No aparece en el ranking de Shanghái</span></div><div class="rank-src">Las universidades de Applied Sciences no aparecen en el ranking Shanghái debido a su naturaleza y metodología</div>
+  <div class="metas"><div class="meta"><div class="mk">📍 Ciudad</div><div class="mv">Horsens <span class="pop">(aprox. 96.000 habitantes)</span><button class="mapbtn" onclick="scrollToMap('dinamarca','map-dinamarca')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="mk">⏱️ Duración</div><div class="mv">3.5 años (210 ECTS)</div></div><div class="meta"><div class="mk">💶 Coste</div><div class="mv">100 % subvencionado</div></div><div class="meta"><div class="mk">🗣️ Idioma de impartición</div><div class="mv">Inglés</div></div><div class="meta"><div class="mk">📅 Fecha límite</div><div class="mv">15 de marzo (matrícula)</div></div></div>
+  <div class="perfil"><p><strong>Perfil de la ciudad:</strong> Horsens es una ciudad danesa de tamaño medio, con aproximadamente 96.000 habitantes en su municipio, que combina un ambiente residencial tranquilo con una comunidad universitaria creciente. Destaca <strong>VIA University College</strong>, cuyo campus reúne alrededor de 2.300 estudiantes, de los cuales más de la mitad son internacionales, creando un entorno académico multicultural. La bicicleta y los desplazamientos a pie son habituales, mientras que los autobuses y trenes conectan la ciudad con Aarhus y otras localidades. No es necesario disponer de coche para la vida cotidiana. Su oferta cultural incluye conciertos, festivales, museos, instalaciones deportivas y actividades en el puerto. <strong>Dato curioso:</strong> la antigua prisión estatal de Horsens se ha transformado en <strong>FÆNGSLET</strong>, un espacio cultural que acoge conciertos y eventos. Además, el municipio ofrece una garantía de alojamiento para estudiantes internacionales, una ventaja importante para las familias que planifican su traslado.</p></div>
+  <div class="desc"><p><strong>Breve descripción:</strong> En un mundo marcado por el cambio climático y los desafíos medioambientales, la necesidad de avanzar hacia una <strong>transición ecológica</strong> es mayor que nunca. Los ingenieros especializados en Clima y Sistemas de Abastecimiento desempeñan un papel fundamental en la construcción de un futuro sostenible, en el que la gestión de las aguas pluviales, la adaptación al cambio climático, el suministro de agua potable, la gestión de aguas residuales y el desarrollo de fuentes de energía verde constituyen elementos esenciales.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det-body"><ul><li><strong>Académicos:</strong> Título de educación secundaria, incluyendo las siguientes horas cursadas durante en las siguientes asignaturas:<ul><li>Matemáticas (250 horas) / A-Level</li><li>Inglés (210 horas) / C1 satisface este requisito</li><li>Física y Química AS – Level mínimo</li></ul></li><li><strong>Requisitos de inglés:</strong><ul><li>C1 satisface este requisito</li></ul></li><li><strong>Fecha de inicio:</strong> Ultima semana de Agosto</li><li><strong>Apertura proceso de aplicación:</strong> 1 de febrero</li></ul><div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 15 de marzo.<br><strong>Fecha de resolución:</strong> 28 de Julio</div><ul><li><strong>Proceso de selección:</strong> No hay.</li><li><strong>Dificultad de acceso:</strong> Baja</li></ul></div>
+  </details>
+  <div class="card-foot"><a href="https://en.via.dk/programmes/bachelor/climate-supply-engineering" target="_blank" rel="noopener"><strong>Enlace a la web de la universidad</strong> ↗</a></div>
+</article>
+  <div class="map-wrap">
+    <h3 class="map-title">🗺️ Mapa de las universidades — Dinamarca</h3>
+    <div class="map" id="map-dinamarca"></div>
+  </div>
+</section>
+<section class="panel" id="panel-paises-bajos">
+  <div class="country-intro">
+    <span class="flag big f-nl"><span></span><span></span><span></span></span>
+    <div class="ci-main">
+      <h2>Países Bajos</h2>
+      <div class="ci-meta">
+        <div><span class="mk">Matrícula</span><span class="mv">2.771 € / año</span></div>
+        <div><span class="mk">Alojamiento</span><span class="mv">≈ 850 € / mes (más de 1.000 € en ciudades grandes)</span></div>
+        <div><span class="mk">Opciones</span><span class="mv">6</span></div>
+      </div>
+      <div class="ci-text"><p>Los estudiantes europeos se benefician de una subvención parcial de los <u>estudios</u> universitarios a nivel de grado en Países Bajos, lo cual ubica el coste de matrícula en <strong class="hl">2.771 €/año</strong>.</p><p>Cae destacar que el alojamiento en Países Bajos suele ser más elevado en otros países europeos, siendo la media 850 euros, aunque llegando a marcar una media superior a los 1000 euros en ciudades grandes como Ámsterdam, Rotterdam, La Haya o Eindhoven.</p></div>
+    </div>
+  </div>
+  <div class="sec-sep"><span>RESEARCH UNIVERSITIES</span></div>
+<article class="card" id="maastricht">
+  <header class="card-head">
+    <div class="card-titles">
+      <h3><a class="prog" href="https://www.maastrichtuniversity.nl/education/bachelor/programmes/circular-engineering/why-this-programme" target="_blank" rel="noopener">Circular Engineering <span class="click">🖱️</span></a></h3>
+      <div class="uni">Maastricht University · Maastricht</div>
+    </div>
+    <div class="card-diff"><span class="dbadge green">Dificultad baja</span></div>
+  </header>
+  <div class="lang-note">🗣️ Este grado se imparte íntegramente en inglés</div>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge">#301-400 del mundo · Shanghái</span></div><div class="rank-src">Fuente: <a href="https://www.shanghairanking.com/universities/maastricht-university" target="_blank" rel="noopener">según el ranking de Shanghai</a></div>
+  <div class="metas"><div class="meta"><div class="mk">📍 Ciudad</div><div class="mv">Maastricht <span class="pop">(123.000 habitantes)</span><button class="mapbtn" onclick="scrollToMap('paises-bajos','map-paises-bajos')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="mk">⏱️ Duración</div><div class="mv">3 años (180 ECTS)</div></div><div class="meta"><div class="mk">💶 Coste</div><div class="mv">2.771€</div></div><div class="meta"><div class="mk">🗣️ Idioma de impartición</div><div class="mv">Inglés</div></div><div class="meta"><div class="mk">📅 Fecha límite</div><div class="mv">1 de mayo (aplicación) · 31 de agosto (matrícula)</div></div></div>
+  <div class="perfil"><p><strong>Perfil de la ciudad</strong>: Maastricht es una ciudad de aproximadamente 123.000 habitantes, histórica, acogedora y con un ambiente universitario muy internacional. Maastricht University cuenta con cerca de 23.000 estudiantes y destaca por su metodología de aprendizaje basado en problemas y trabajo en pequeños grupos. Más del 60% de sus estudiantes son internacionales, procedentes de 128 nacionalidades. La bicicleta y los desplazamientos a pie son habituales; también dispone de autobuses y buenas conexiones ferroviarias, por lo que no es necesario tener automóvil. Su oferta cultural incluye museos, teatros, cines, conciertos, festivales y una animada vida gastronómica.</p><p><strong>Dato curioso:</strong> Maastricht está situada junto a las fronteras de Bélgica y Alemania, lo que permite viajar fácilmente a otros países europeos. Además, fue la ciudad donde se firmó el Tratado de Maastricht (1992), que dio origen a la Unión Europea.</p></div>
+  <div class="desc"><p><strong>Breve descripción del programa</strong>: Eliges Ingeniería Circular porque, como ingeniero, quieres trabajar en el desarrollo de soluciones técnicas que permitan afrontar los grandes retos de la sociedad. Comprendes que la escasez de materias primas, la complejidad de las cadenas de producción y la contaminación requieren innovaciones tecnológicas inteligentes. En este programa desarrollarás competencias analíticas, de diseño y modelización que te permitirán mejorar de forma fundamental los materiales, los procesos y los sistemas productivos. El objetivo es conseguir que los productos tengan una vida útil más larga, se diseñen de manera más eficiente y puedan funcionar siguiendo los principios de la economía circular desde una perspectiva técnica</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det-body"><ul><li><strong>Académicos</strong>:<ul><li>Titulo de educación secundaria</li><li>Physics GCE A-Level<br>Mathematics GCE A-Level</li></ul></li><li><strong>Requisitos de inglés:</strong><ul><li>GCE A-levels satisface este requisito</li></ul></li><li><strong>Apertura proceso de aplicación:</strong> 1 de octubre</li></ul><div class="deadline"><strong>Fecha límite para aplicar:</strong> 1 de mayo<br><strong>Fecha límite para presentar la matrícula:</strong> 31 de agosto<br><strong>Fecha de resolución:</strong> 4 – 8 semanas después de aplicar</div><ul><li><strong>Fecha de inicio:</strong> 1 de septiembre</li><li><strong>Proceso de selección:</strong> No hay proceso de selección. Cumplir los requisitos de admisión garantiza una plaza en el programa</li><li><strong>Dificultad de admisión:</strong> Baja</li></ul></div>
+  </details>
+  <div class="card-foot"><a href="https://www.maastrichtuniversity.nl/education/bachelor/programmes/circular-engineering/why-this-programme" target="_blank" rel="noopener"><strong>Enlace a la web de la universidad</strong> ↗</a></div>
+</article>
+<article class="card" id="leiden">
+  <header class="card-head">
+    <div class="card-titles">
+      <h3><a class="prog" href="https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/science-for-sustainable-societies" target="_blank" rel="noopener">Science for Sustainable Societies <span class="click">🖱️</span></a></h3>
+      <div class="uni">Leiden University · La Haya (The Hague)</div>
+    </div>
+    <div class="card-diff"><span class="dbadge green">Dificultad media</span></div>
+  </header>
+  <div class="lang-note">🗣️ Este grado se imparte íntegramente en inglés</div>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge">#101-150 del mundo · Shanghái</span><span class="rbadge gold">🏆 #201-300 del mundo en Ciencias ambientales · Shanghái</span></div><div class="rank-src">Fuente: <a href="https://www.shanghairanking.com/universities/leiden-university" target="_blank" rel="noopener">según el ranking de Shanghai</a></div>
+  <div class="metas"><div class="meta"><div class="mk">📍 Ciudad</div><div class="mv">La Haya (The Hague) <span class="pop">(560.000 habitantes)</span><button class="mapbtn" onclick="scrollToMap('paises-bajos','map-paises-bajos')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="mk">⏱️ Duración</div><div class="mv">3 años (180 ECTS)</div></div><div class="meta"><div class="mk">💶 Coste</div><div class="mv">2.771€</div></div><div class="meta"><div class="mk">🗣️ Idioma de impartición</div><div class="mv">Inglés</div></div><div class="meta"><div class="mk">📅 Fecha límite</div><div class="mv">1 de mayo (matrícula)</div></div></div>
+  <div class="perfil"><p><strong>Perfil de la ciudad</strong>: La Haya es una ciudad de aproximadamente 560.000 habitantes, con un ambiente cosmopolita y una importante comunidad universitaria. Cuenta con más de 30.000 estudiantes y diversas instituciones internacionales, entre ellas <strong>The Hague University of Applied Sciences</strong> y <strong>Leiden University</strong>. Su población es especialmente diversa, con residentes de más de 180 nacionalidades. La bicicleta es uno de los medios de transporte más utilizados, complementada por una excelente red de tranvías, autobuses y trenes. No es necesario disponer de coche. Su oferta cultural incluye museos, teatros, conciertos, festivales, restaurantes y una animada vida nocturna. <strong>Dato curioso:</strong> La Haya es conocida como la <em>Ciudad Internacional de la Paz y la Justicia</em>, ya que alberga instituciones como la Corte Internacional de Justicia y la Corte Penal Internacional. Además, cuenta con 11 km de costa y playas como Scheveningen, accesibles fácilmente desde el centro. <strong>A tener en cuenta:</strong> es recomendable comenzar la búsqueda de alojamiento con bastante antelación, ya que existe una importante escasez de vivienda estudiantil.</p></div>
+  <div class="desc"><p><strong>Breve descripción del programa</strong>: Encontrar soluciones a desafíos globales como el cambio climático y la pérdida de biodiversidad es como intentar resolver un enorme rompecabezas. Las crisis actuales no pueden estudiarse de forma aislada, ya que la contaminación, las inundaciones y los animales no entienden de fronteras nacionales.</p><p>El grado en <strong>Science for Sustainable Societies (Ciencias para Sociedades Sostenibles)</strong> te enseñará a analizar los desafíos medioambientales desde diferentes perspectivas, implicando a comunidades, empresas y otros agentes sociales. Este programa combina conocimientos académicos con habilidades prácticas para prepararte para contribuir activamente al desarrollo de sociedades más sostenibles.</p><p>Profundizarás en cuestiones como:</p><ul><li>¿Cómo involucrar a una comunidad local para hacer frente a la pérdida de biodiversidad?</li><li>¿Cómo generar conciencia social e impulsar iniciativas políticas frente al cambio climático?</li><li>¿Cómo encontrar un equilibrio entre el impacto medioambiental y el desarrollo económico?</li><li>¿Cómo podemos avanzar hacia un sistema alimentario sostenible?</li></ul></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det-body"><ul><li><strong>Académicos</strong>:<ul><li>Dos de las siguientes asignaturas de A-level: Matemáticas, Física, Biología, Química, Geografía o Economía.</li></ul></li><li><strong>Requisitos de inglés:</strong><ul><li>GCE A-levels satisface este requisito</li></ul></li><li><strong>Apertura proceso de aplicación:</strong> 1 de octubre</li></ul><div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 1 de mayo<br><strong>Fecha de resolución:</strong> 4 – 8 semanas después de aplicar</div><ul><li><strong>Fecha de inicio:</strong> 1 de septiembre</li><li><strong>Proceso de selección:</strong> El grado <strong>BSc Science for Sustainable Societies (Ciencias para Sociedades Sostenibles)</strong> incluye un módulo de orientación y adecuación al programa de carácter obligatorio (<em>matching module</em>). Como parte del proceso de solicitud, recibirás una invitación para participar en una actividad denominada <em>matching activity</em>. Su objetivo es ayudarte a comprobar si el grado BSc Science for Sustainable Societies es el programa adecuado para ti. Esta actividad es un requisito obligatorio dentro del procedimiento de admisión y solicitud.<ul><li><strong>Módulo obligatorio de orientación (<em>Compulsory Matching</em>)</strong> El grado BSc Science for Sustainable Societies incluye un módulo de orientación obligatorio. Este módulo se realiza online y te permitirá familiarizarte con la metodología docente, los materiales académicos y la forma de razonamiento y trabajo características del programa. Una vez completado, recibirás una recomendación basada en tus resultados. Esta recomendación <strong>no es vinculante</strong>, por lo que tu rendimiento en el módulo no influirá en tus posibilidades de ser admitido en el grado. El objetivo de esta actividad es ayudarte a determinar si Science for Sustainable Societies es la opción académica adecuada para ti. Una vez que hayas presentado tu solicitud para el grado BSc Science for Sustainable Societies y la Universidad de Leiden haya confirmado su recepción correctamente (antes de que finalicen los plazos de solicitud), recibirás una invitación para participar en el módulo de orientación cuando este se encuentre disponible.</li></ul></li><li><a href="https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/science-for-sustainable-societies/admission-and-application/admission-requirements#a-academic-requirements,b-language-requirements,c-programme-specific-requirements" target="_blank" rel="noopener">Mas informacion</a></li><li><strong>Dificultad de admisión:</strong> Media</li></ul></div>
+  </details>
+  <div class="card-foot"><a href="https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/science-for-sustainable-societies" target="_blank" rel="noopener"><strong>Enlace a la web de la universidad</strong> ↗</a></div>
+</article>
+<article class="card" id="utrecht">
+  <header class="card-head">
+    <div class="card-titles">
+      <h3><a class="prog" href="https://www.uu.nl/en/bachelors/global-sustainability-science" target="_blank" rel="noopener">Global Sustainability Science <span class="click">🖱️</span></a></h3>
+      <div class="uni">Utrecht University · Utrecht</div>
+    </div>
+    <div class="card-diff"><span class="dbadge green">Dificultad media</span></div>
+  </header>
+  <div class="lang-note">🗣️ Este grado se imparte íntegramente en inglés</div>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge">#60 del mundo · Shanghái</span><span class="rbadge gold">🏆 #35 del mundo en Ciencias ambientales · Shanghái</span></div><div class="rank-src">Fuente: <a href="https://www.shanghairanking.com/rankings/arwu/2026" target="_blank" rel="noopener">según el ranking de Shanghai</a> · <a href="https://www.shanghairanking.com/universities/utrecht-university" target="_blank" rel="noopener">según el ranking de Shanghai</a></div>
+  <div class="metas"><div class="meta"><div class="mk">📍 Ciudad</div><div class="mv">Utrecht <span class="pop">(370.000 habitantes)</span><button class="mapbtn" onclick="scrollToMap('paises-bajos','map-paises-bajos')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="mk">⏱️ Duración</div><div class="mv">3 años (180 ECTS)</div></div><div class="meta"><div class="mk">💶 Coste</div><div class="mv">2.771€</div></div><div class="meta"><div class="mk">🗣️ Idioma de impartición</div><div class="mv">Inglés</div></div><div class="meta"><div class="mk">📅 Fecha límite</div><div class="mv">1 de mayo (matrícula)</div></div></div>
+  <div class="perfil"><p><strong>Perfil de la ciudad</strong>: Utrecht es una de las ciudades universitarias más importantes de los Países Bajos, con aproximadamente 370.000 habitantes y más de 70.000 estudiantes. Destaca <strong>Utrecht University</strong>, una universidad de prestigio internacional, junto con otras instituciones de educación superior. Su ambiente es joven, dinámico y multicultural, con estudiantes de más de 100 nacionalidades. La bicicleta es el medio de transporte predominante, complementado por tranvías, autobuses y trenes. No es necesario disponer de coche. Utrecht cuenta con una de las mayores infraestructuras ciclistas del mundo. Su oferta cultural incluye museos, teatros, conciertos, festivales, cafeterías y una animada vida nocturna. <strong>Dato curioso:</strong> Utrecht alberga la torre Dom, de 112 metros, y la estación ferroviaria más importante de los Países Bajos. Ámsterdam está a unos 20 minutos en tren. <strong>A tener en cuenta:</strong> existe una importante escasez de alojamiento estudiantil, por lo que conviene comenzar la búsqueda con muchos meses de antelación</p></div>
+  <div class="desc"><p><strong>Breve descripción del programa</strong>:</p><ul><li>¿Te interesa descubrir cómo podemos hacer que nuestro mundo sea más sostenible?</li><li>¿Por qué está cambiando el clima tan rápidamente?</li><li>¿Cómo podemos utilizar la energía y los recursos de una manera más sostenible?</li><li>¿Y cómo podemos garantizar que tanto las personas como la naturaleza puedan prosperar?</li></ul><p>Si este tipo de preguntas despiertan tu curiosidad, el grado <strong>Global Sustainability Science (Ciencias de la Sostenibilidad Global)</strong> podría ser el programa adecuado para ti. Durante este grado universitario, explorarás los desafíos relacionados con la sostenibilidad desde diferentes perspectivas: desde el ámbito local hasta el global, y desde la ecología hasta la economía y la sociedad. Aprenderás no solo a comprender lo que está ocurriendo en nuestro mundo, sino también a contribuir al desarrollo de soluciones que permitan construir un futuro más sostenible y equitativo.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det-body"><ul><li><strong>Académicos</strong>:<ul><li>GCE A-Levels:<ul><li>3 asignaturas GCE A-Level, entre las que deben incluirse Matemáticas (A-Level o AS-Level)* y, al menos, 2 de las siguientes asignaturas:<ul><li>Biología (A-Level).</li><li>Química (A-Level).</li><li>Física (A-Level o AS-Level).</li><li>Economía (A-Level o AS-Level) o Geografía (A-Level o AS-Level), pero no ambas.</li></ul></li></ul></li></ul></li><li><strong>Requisitos de inglés:</strong><ul><li>C1 (Puntaje mínimo de 169)</li></ul></li><li><strong>Apertura proceso de aplicación:</strong> 1 de octubre</li></ul><div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 1 de mayo<br><strong>Fecha de resolución:</strong> 4 – 8 semanas después de aplicar</div><ul><li><strong>Fecha de inicio:</strong> 1 de septiembre</li><li><strong>Proceso de selección:</strong> El programa no es numerus fixus. Sin embargo, es obligatorio cumplir con el <em>Matching Activitty</em>. En la Universidad de Utrecht consideramos importante que elijas un programa de estudios que se adapte a ti. Para ello, contamos con un procedimiento de orientación y adecuación (<em>matching procedure</em>). Este procedimiento forma parte del proceso de solicitud de admisión al grado en <strong>Global Sustainability Science</strong>. Una vez realizada la solicitud a través de Studielink, es obligatorio participar en dicho procedimiento.<ul><li>El proceso consta de dos partes: completar un formulario de orientación (<em>matching form</em>) y participar en una actividad de orientación (<em>matching activity</em>).</li></ul></li><li><a href="https://www.uu.nl/en/bachelors/global-sustainability-science/application-and-admission" target="_blank" rel="noopener">Mas informacion</a></li><li><strong>Dificultad de admisión:</strong> Media</li></ul></div>
+  </details>
+  <div class="card-foot"><a href="https://www.uu.nl/en/bachelors/global-sustainability-science" target="_blank" rel="noopener"><strong>Enlace a la web de la universidad</strong> ↗</a></div>
+</article>
+<article class="card" id="wageningen">
+  <header class="card-head">
+    <div class="card-titles">
+      <h3><a class="prog" href="https://www.wur.nl/en/education/bachelor/bachelors-environmental-sciences?utm_source=chatgpt.com" target="_blank" rel="noopener">Environmental Sciences <span class="click">🖱️</span></a></h3>
+      <div class="uni">Wageningen University · Wageningen</div>
+    </div>
+    <div class="card-diff"><span class="dbadge green">Dificultad media-baja</span></div>
+  </header>
+  <div class="lang-note">🗣️ Este grado se imparte íntegramente en inglés</div>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge">#101-150 del mundo · Shanghái</span><span class="rbadge gold">🏆 #11 del mundo en Ciencias Ambientales · Shanghái</span></div><div class="rank-src">Fuente: <a href="https://www.shanghairanking.com/universities/wageningen-university-research" target="_blank" rel="noopener">según el ranking de Shanghai</a></div>
+  <div class="metas"><div class="meta"><div class="mk">📍 Ciudad</div><div class="mv">Wageningen <span class="pop">(42.000 habitantes)</span><button class="mapbtn" onclick="scrollToMap('paises-bajos','map-paises-bajos')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="mk">⏱️ Duración</div><div class="mv">3 años (180 ECTS)</div></div><div class="meta"><div class="mk">💶 Coste</div><div class="mv">2.771€</div></div><div class="meta"><div class="mk">🗣️ Idioma de impartición</div><div class="mv">Inglés</div></div><div class="meta"><div class="mk">📅 Fecha límite</div><div class="mv">1 de mayo (matrícula)</div></div></div>
+  <div class="perfil"><p><strong>Perfil de la ciudad</strong>: es una pequeña ciudad universitaria de aproximadamente 42.000 habitantes, cuyo ambiente gira en torno a Wageningen University &amp; Research (WUR), referente internacional en ciencias ambientales, alimentación y sostenibilidad. Cerca de un tercio de sus residentes son estudiantes, lo que genera una atmósfera joven, dinámica y muy internacional, con estudiantes de más de 100 nacionalidades. La bicicleta es el medio de transporte predominante y permite desplazarse fácilmente entre el campus y el centro. Aunque pequeña, cuenta con una oferta cultural interesante: cine, teatro, museos, asociaciones estudiantiles, bares y festivales. Su entorno natural, junto al río Rin y rodeado de zonas verdes, ofrece numerosas posibilidades para practicar deporte y actividades al aire libre. <strong>Dato curioso:</strong> Wageningen es conocida como la «Ciudad de la Liberación», ya que aquí se firmó la capitulación alemana en los Países Bajos en mayo de 1945</p></div>
+  <div class="desc"><p><strong>Breve descripción del programa</strong>:</p><p><strong>Qué aprenderás</strong></p><ul><li>Investigarás los desafíos medioambientales, como la contaminación, la escasez de recursos y la transición hacia un modelo energético sostenible.</li><li>Aprenderás a analizar la naturaleza, la tecnología y la sociedad desde una perspectiva integral para desarrollar soluciones sostenibles.</li><li>Utilizarás la investigación científica y el análisis de datos para abordar eficazmente los problemas medioambientales.</li><li>Estudiarás cómo el comportamiento humano, las empresas y los gobiernos influyen en el medioambiente.</li></ul></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det-body"><ul><li><strong>Académicos</strong>:<ul><li>General certificate of secondary education<ul><li>Por lo menos 3 asignaturas con con nota A* - C<ul><li>Matemáticas, Física y Química</li></ul></li></ul></li></ul></li><li><strong>Requisitos de inglés:</strong><ul><li>C1 (Puntaje 169)</li></ul></li><li><strong>Apertura proceso de aplicación:</strong> 1 de octubre</li></ul><div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 1 de mayo<br><strong>Fecha de resolución:</strong> 4 – 8 semanas después de aplicar</div><ul><li><strong>Fecha de inicio:</strong> 1 de septiembre</li><li><strong>Proceso de selección:</strong> No hay proceso de selección. Cumplir con los requisitos garantiza la admisión.</li><li><strong>Dificultad de admisión:</strong> Media- Baja</li></ul></div>
+  </details>
+  <div class="card-foot"><a href="https://www.wur.nl/en/education/bachelor/bachelors-environmental-sciences?utm_source=chatgpt.com" target="_blank" rel="noopener"><strong>Enlace a la web de la universidad</strong> ↗</a></div>
+</article><div class="sec-sep"><span>UNIVERSITIES OF APPLIED SCIENCES</span></div>
+<article class="card" id="zuyd">
+  <header class="card-head">
+    <div class="card-titles">
+      <h3><a class="prog" href="https://www.zuyd.nl/en/programmes/built-environment-circular-cities-communities" target="_blank" rel="noopener">Built Environment – Circular Cities &amp; Communities <span class="click">🖱️</span></a></h3>
+      <div class="uni">ZUYD University of Applied Sciences · Heerlen</div>
+    </div>
+    <div class="card-diff"><span class="dbadge green">Dificultad baja</span></div>
+  </header>
+  <div class="lang-note">🗣️ Este grado se imparte íntegramente en inglés</div>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge none">No aparece en el ranking de Shanghái</span></div><div class="rank-src">Las universidades de <em>Applied Science</em> no entran en el ranking de Shanghái por su metodología de estudio.</div>
+  <div class="metas"><div class="meta"><div class="mk">📍 Ciudad</div><div class="mv">Heerlen <span class="pop">(aprox. 86.000 habitantes)</span><button class="mapbtn" onclick="scrollToMap('paises-bajos','map-paises-bajos')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="mk">⏱️ Duración</div><div class="mv">4 años (240 ECTS)</div></div><div class="meta"><div class="mk">💶 Coste</div><div class="mv">2.771 € / año</div></div><div class="meta"><div class="mk">🗣️ Idioma de impartición</div><div class="mv">Inglés</div></div><div class="meta"><div class="mk">📅 Fecha límite</div><div class="mv">1 de junio (matrícula)</div></div></div>
+  <div class="perfil"><p><strong>Perfil de la ciudad:</strong> Heerlen es una ciudad de tamaño medio, situada en la provincia de Limburg, cerca de las fronteras con Bélgica y Alemania. Cuenta con un ambiente universitario cercano y relativamente tranquilo, impulsado principalmente por <strong>Zuyd University of Applied Sciences</strong> y la Open University. Su comunidad estudiantil incluye alumnos internacionales, aunque su carácter multicultural es más moderado que el de ciudades universitarias como Maastricht. La bicicleta y los desplazamientos a pie son habituales, complementados por autobuses y trenes. Su estación ofrece conexiones regionales e internacionales. La oferta cultural incluye museos, teatros, conciertos, festivales y numerosos murales urbanos. <strong>Dato curioso:</strong> Heerlen fue una importante ciudad minera romana y posteriormente industrial. Conserva uno de los baños romanos más antiguos de los Países Bajos. Además, su ubicación permite explorar fácilmente Maastricht, Bélgica y Alemania.</p></div>
+  <div class="desc"><p><strong>Descripción del programa:</strong> El uso inteligente de la energía y los recursos en las ciudades y sus barrios. Ese es el eje central del grado en <strong>Circular Cities &amp; Communities (Ciudades y Comunidades Circulares)</strong>. ¿Sabías que es posible reutilizar materiales procedentes de demoliciones al sustituir un barrio antiguo por uno nuevo? ¿O que el calor residual generado por un centro de datos puede aprovecharse para calentar viviendas? Durante este grado aprenderás a desarrollar este tipo de soluciones innovadoras, ecológicas y sostenibles. Además, asesorarás a ayuntamientos y empresas sobre cómo ponerlas en práctica. Este itinerario internacional forma parte del programa de <strong>Built Environment (Entorno Construido)</strong> y es el único programa universitario de Europa dirigido a formar especialistas en circularidad dentro del sector de la construcción. Se trata de profesionales cada vez más necesarios: la demanda de vivienda sigue creciendo y, al mismo tiempo, Europa aspira a alcanzar una economía 100 % circular en 2050.</p><p>¡Es el momento de poner en práctica tu creatividad! Circular Cities &amp; Communities es un programa internacional en el que estudiarás y trabajarás con estudiantes y profesores de todo el mundo. Por este motivo, <strong>todas las clases se imparten en inglés</strong>.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det-body"><ul><li><strong>Académicos:</strong> Tu certificado de A-Levels con las asignaturas que estas cursando cumplen los requisitos</li><li><strong>Requisitos de inglés:</strong> C1 satisface este requisito</li><li><strong>Proceso de aplicación:</strong><ul><li><strong>Apertura proceso de aplicación:</strong> 1 de octubre</li></ul></li></ul><div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 1 de junio<br><strong>Fecha de resolución:</strong> 4 – 8 semanas después de haber enviado aplicación (Rolling admissions)</div><ul><li><strong>Fecha de inicio:</strong> 1 de septiembre</li><li><strong>Proceso de selección:</strong> No hay proceso de selección. Todos los candidatos que cumplan los requisitos de admisión deberían recibir su oferta condicional tras presentar la matrícula, que será oficial al presentar las notas finales.</li><li><strong>Dificultad de acceso:</strong> Baja</li></ul></div>
+  </details>
+  <div class="card-foot"><a href="https://www.zuyd.nl/en/programmes/built-environment-circular-cities-communities" target="_blank" rel="noopener"><strong>Enlace a la web de la universidad</strong> ↗</a></div>
+</article>
+<article class="card" id="avans">
+  <header class="card-head">
+    <div class="card-titles">
+      <h3><a class="prog" href="https://www.avans.nl/en/int/studying/programmes/bachelor/environmental-science-for-sustainability-ecosystems-and-technology-fulltime" target="_blank" rel="noopener">Environmental Science for Sustainability <span class="click">🖱️</span></a></h3>
+      <div class="uni">Avans University of Applied Sciences · Breda</div>
+    </div>
+    <div class="card-diff"><span class="dbadge green">Dificultad baja</span></div>
+  </header>
+  <div class="lang-note">🗣️ Este grado se imparte íntegramente en inglés</div>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge none">No aparece en el ranking de Shanghái</span></div><div class="rank-src">Las universidades de <em>Applied Science</em> no entran en el ranking de Shanghái por su metodología de estudio.</div>
+  <div class="metas"><div class="meta"><div class="mk">📍 Ciudad</div><div class="mv">Breda <span class="pop">(190.000 habitantes)</span><button class="mapbtn" onclick="scrollToMap('paises-bajos','map-paises-bajos')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="mk">⏱️ Duración</div><div class="mv">4 años (240 ECTS)</div></div><div class="meta"><div class="mk">💶 Coste</div><div class="mv">2.771 €</div></div><div class="meta"><div class="mk">🗣️ Idioma de impartición</div><div class="mv">Inglés</div></div><div class="meta"><div class="mk">📅 Fecha límite</div><div class="mv">1 de mayo (matrícula)</div></div></div>
+  <div class="perfil"><p><strong>Perfil de la ciudad:</strong> Breda es una ciudad de aproximadamente 190.000 habitantes, situada en la provincia de Brabante Septentrional. Cuenta con un ambiente universitario dinámico y juvenil, con alrededor de 19.000 estudiantes. Destacan <strong>Breda University of Applied Sciences (BUas)</strong> y <strong>Avans University of Applied Sciences</strong>, que atraen a numerosos estudiantes internacionales. La bicicleta es el medio de transporte habitual, complementada por autobuses y trenes. No es necesario disponer de coche para desplazarse por la ciudad. Su oferta cultural y de ocio incluye museos, teatros, conciertos, festivales, restaurantes y una animada vida nocturna. <strong>Dato curioso:</strong> Breda está a unos 30 minutos en tren de Rotterdam y Amberes, y aproximadamente a una hora de Ámsterdam y Bruselas. Su ubicación permite explorar fácilmente tanto los Países Bajos como Bélgica.</p></div>
+  <div class="desc"><p><strong>Descripción del programa:</strong> ¿Cómo podemos hacer frente al cambio climático, proteger ecosistemas de gran valor y mejorar la calidad del aire? En este programa aprenderás a desarrollar soluciones prácticas combinando conocimientos de ciencias naturales, gestión y tecnología. Por ejemplo, podrás investigar los hábitats de especies vegetales y animales protegidas, gestionar las emisiones de CO₂ de una empresa, producir bioplásticos a partir de aguas residuales o asesorar a un ayuntamiento en materia de adaptación al cambio climático. Desde el primer curso podrás elegir entre diferentes proyectos en función de tus intereses: <strong>soluciones basadas en la naturaleza o tecnologías innovadoras</strong>. Estas opciones te permitirán orientar tu formación de acuerdo con tus fortalezas, intereses y ambiciones profesionales.</p><p>Estudiarás en un entorno internacional, algo que se refleja tanto en los contenidos de los proyectos y trabajos como en las prácticas profesionales en el extranjero. También se manifiesta en la colaboración con estudiantes y profesores de distintas nacionalidades. El 50 % del alumnado procede de otros países, lo que crea un entorno de aprendizaje verdaderamente internacional.</p><p>Adquirirás experiencia orientada al mundo profesional mediante proyectos desarrollados con clientes reales, viajes internacionales de estudio y dos periodos de prácticas profesionales (<em>work placements</em>).</p><p>Al finalizar, obtendrás el título de <strong>Bachelor of Science (BSc)</strong>, que te permitirá incorporarte al mercado laboral en diferentes sectores o continuar tu formación cursando un máster universitario.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det-body"><ul><li><strong>Académicos:</strong> Tu certificado de A-Levels con las asignaturas que estas cursando cumplen los requisitos</li><li><strong>Requisitos de inglés:</strong><ul><li>C1 satisface este requisito</li></ul></li></ul><div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 1 de mayo.<br><strong>Fecha de resolución:</strong> 4-8 semanas después de enviar aplicación. Rolling admissions.</div><ul><li><strong>Fecha de inicio:</strong> 1 de septiembre</li><li><strong>Proceso de selección:</strong> No hay proceso de selección. Todos los candidatos que cumplan los requisitos de admisión deberían recibir su oferta condicional tras presentar la matrícula, que será oficial al presentar las notas finales.</li><li><strong>Dificultad de acceso:</strong> Baja</li></ul></div>
+  </details>
+  <div class="card-foot"><a href="https://www.avans.nl/en/int/studying/programmes/bachelor/environmental-science-for-sustainability-ecosystems-and-technology-fulltime#opbouw" target="_blank" rel="noopener"><strong>Enlace a la web de la universidad</strong> ↗</a></div>
+</article>
+  <div class="map-wrap">
+    <h3 class="map-title">🗺️ Mapa de las universidades — Países Bajos</h3>
+    <div class="map" id="map-paises-bajos"></div>
+  </div>
+</section>
+<section class="panel" id="panel-suecia">
+  <div class="country-intro">
+    <span class="flag big f-se"><span class="v"></span><span class="h"></span></span>
+    <div class="ci-main">
+      <h2>Suecia</h2>
+      <div class="ci-meta">
+        <div><span class="mk">Matrícula</span><span class="mv">0 € / año</span></div>
+        <div><span class="mk">Alojamiento</span><span class="mv">≈ 700 € / mes</span></div>
+        <div><span class="mk">Opciones</span><span class="mv">2</span></div>
+      </div>
+      <div class="ci-text"><p>Los estudiantes europeos se benefician de una subvención parcial en Suecia, Ubicando así el coste anual en <strong class="hl">0 €/año</strong>. Adicionalmente, el coste del <u>alojamiento</u> en Suecia ronda los 700€ mensuales.</p></div>
+    </div>
+  </div>
+  <div class="sec-sep"><span>RESEARCH UNIVERSITIES</span></div>
+<article class="card" id="lund">
+  <header class="card-head">
+    <div class="card-titles">
+      <h3><a class="prog" href="https://www.lunduniversity.lu.se/study/sciences-physical-geography-and-ecosystem-science-NGNAT-INES" target="_blank" rel="noopener">Physical Geography and Ecosystem Science <span class="click">🖱️</span></a></h3>
+      <div class="uni">Lund University · Lund</div>
+    </div>
+    <div class="card-diff"><span class="dbadge green">Dificultad media</span></div>
+  </header>
+  <div class="lang-note">🗣️ Este grado se imparte íntegramente en inglés</div>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge">#101-150 del mundo · Shanghái</span><span class="rbadge gold">🏆 #151-200 del mundo en Ciencias ambientales · Shanghái</span></div><div class="rank-src">Fuente: <a href="https://www.shanghairanking.com/universities/lund-university" target="_blank" rel="noopener">según el ranking de Shanghai</a></div>
+  <div class="metas"><div class="meta"><div class="mk">📍 Ciudad</div><div class="mv">Lund <span class="pop">(aprox. 130.000 habitantes)</span><button class="mapbtn" onclick="scrollToMap('suecia','map-suecia')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="mk">⏱️ Duración</div><div class="mv">3 años (180 ECTS)</div></div><div class="meta"><div class="mk">💶 Coste</div><div class="mv">0 € (100 % subvencionado)</div></div><div class="meta"><div class="mk">🗣️ Idioma de impartición</div><div class="mv">Inglés</div></div><div class="meta"><div class="mk">📅 Fecha límite</div><div class="mv"><span class="txt-red">15 de enero (1ª ronda)</span> · 15 de abril (2ª ronda)</div></div></div>
+  <div class="perfil"><p><strong>Perfil de la ciudad:</strong> Lund es una ciudad universitaria de aproximadamente 130.000 habitantes, situada en el sur del país. Su ambiente está marcado por la presencia de Lund University, una de las universidades más prestigiosas de Escandinavia. Los estudiantes representan casi la mitad de la población, lo que genera una atmósfera joven, dinámica y muy activa socialmente. Cuenta con una importante comunidad internacional, con estudiantes e investigadores procedentes de más de 130 nacionalidades. La bicicleta es el medio de transporte predominante, aunque dispone de una buena red de autobuses, tranvía y trenes; no es necesario tener coche. Su oferta cultural incluye museos, teatros, conciertos, festivales y numerosas asociaciones estudiantiles. <strong>Dato curioso:</strong> Lund está a solo 15 minutos en tren de Malmö y a menos de una hora de Copenhague (Dinamarca), lo que permite disfrutar fácilmente de dos grandes ciudades internacionales durante los fines de semana</p></div>
+  <div class="desc"><p><strong>Descripción del programa</strong>: Durante el programa, aprenderás sobre los procesos relacionados con el suelo, el agua, la biosfera y la atmósfera, así como sobre las interacciones que se producen entre ellos y con los seres humanos. Adquirirás conocimientos prácticos sobre Sistemas de Información Geográfica (SIG), climatología, ecosistemas y biodiversidad, además de aprender a utilizar imágenes aéreas y satelitales para la monitorización medioambiental. Aprenderás a analizar los cambios a lo largo del tiempo y en diferentes espacios geográficos, por ejemplo, en distintos paisajes, ecosistemas y climas. El programa te proporcionará los conocimientos necesarios para modelizar el clima futuro y encontrar soluciones que permitan adaptarse al cambio climático. La formación combina clases teóricas, prácticas de laboratorio, excursiones, trabajo de campo, seminarios y proyectos individuales. La teoría y la práctica se integran en diferentes escalas, desde el ámbito local hasta el global, y en distintos entornos geográficos. Adquirirás experiencia práctica con diversos métodos de medición y participarás en varias excursiones, desde salidas de un día hasta estudios de campo de varios días. También tendrás la oportunidad de participar en una excursión internacional de mayor duración. En los últimos años, este viaje se ha realizado a Ruanda. A lo largo del programa, tendrás contacto directo con investigadores y podrás conocer de primera mano proyectos de investigación de vanguardia.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det-body"><ul><li><strong>Académicos</strong>:<ul><li>Título de educación secundaria que otorgue acceso a grado universitario</li><li>Tus asignaturas de A-Levels aplican directamente<ul><li>Física, química, matemáticas</li></ul></li></ul></li><li><strong>Requisitos de inglés:</strong><ul><li>C1 (Puntaje mínimo de 180)</li></ul></li><li><strong>Fecha de inicio:</strong> 30 de agosto</li></ul><div class="deadline"><strong>Proceso de aplicación:</strong><div class="txt-red"><strong>Primera ronda (sugerida):</strong><ul><li><strong>Apertura:</strong> (sugerido): 16 de octubre</li><li><strong>Fecha límite de aplicación:</strong> 15 de enero</li><li><strong>Fecha límite de documentos:</strong> 1 de Febrero</li><li><strong>Fecha de resolución:</strong> 8 de Abril</li></ul></div><div><strong>Segunda ronda (Para ciudadanos EU)</strong>:<ul><li><strong>Apertura</strong>: 15 de Marzo</li><li><strong>Fecha limite de aplicación:</strong> 15 de Abril</li><li><strong>Fecha límite para presentar la matrícula:</strong> 15 de abril</li><li><strong>Fecha de resolución:</strong> Julio (7 semanas antes del inicio del curso)</li></ul></div></div><ul><li><strong>Proceso de selección:</strong> Sí, la universidad usa como principal criterio de admisión la nota media de los candidatos.</li><li><strong>Dificultad de acceso:</strong> Media.</li></ul></div>
+  </details>
+  <div class="card-foot"><a href="https://www.lunduniversity.lu.se/study/sciences-physical-geography-and-ecosystem-science-NGNAT-INES" target="_blank" rel="noopener"><strong>Enlace a la web de la universidad</strong> ↗</a></div>
+</article>
+<article class="card" id="jonkoping">
+  <header class="card-head">
+    <div class="card-titles">
+      <h3><a class="prog" href="https://ju.se/en/education/our-programmes/bachelors-programmes/industrial-engineering-and-management-sustainable-supply-chain-management-tgsc5?id=0b6757fd-bb13-11f0-953d-cdfbd18d49f3" target="_blank" rel="noopener">Industrial Engineering and Management: Sustainable Chain Management <span class="click">🖱️</span></a></h3>
+      <div class="uni">Jönköping University · Jönköping</div>
+    </div>
+    <div class="card-diff"><span class="dbadge green">Dificultad media</span></div>
+  </header>
+  <div class="lang-note">🗣️ Este grado se imparte íntegramente en inglés</div>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge none">No aparece en el ranking de Shanghái</span></div>
+  <div class="metas"><div class="meta"><div class="mk">📍 Ciudad</div><div class="mv">Jönköping <span class="pop">(aprox. 146.000 habitantes)</span><button class="mapbtn" onclick="scrollToMap('suecia','map-suecia')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="mk">⏱️ Duración</div><div class="mv">3 años (180 ECTS)</div></div><div class="meta"><div class="mk">💶 Coste</div><div class="mv">0 € (100 % subvencionado)</div></div><div class="meta"><div class="mk">🗣️ Idioma de impartición</div><div class="mv">Inglés</div></div><div class="meta"><div class="mk">📅 Fecha límite</div><div class="mv">15 de abril (2ª ronda)</div></div></div>
+  <div class="perfil"><p><strong>Perfil de la ciudad:</strong> Jönköping es una ciudad de aproximadamente 146.000 habitantes, situada junto al lago Vättern. Tiene un ambiente juvenil, seguro y dinámico, marcado por Jönköping University, que reúne unos 16.000 estudiantes. Su comunidad universitaria es muy internacional, con alrededor de 2.400 estudiantes extranjeros de más de 100 nacionalidades, y una activa vida social con asociaciones, eventos y actividades deportivas. El transporte combina autobuses urbanos, bicicleta y tren; el coche no es imprescindible para la vida cotidiana. La oferta cultural incluye teatros, conciertos, museos, restaurantes y actividades junto al lago. <strong>Dato curioso y práctico:</strong> Jönköping fue elegida Ciudad Universitaria del Año 2026 en Suecia.</p></div>
+  <div class="desc"><p><strong>Descripción del programa</strong>: El programa te prepara para tu futura carrera profesional proporcionándote una visión amplia de cómo gestionar las cadenas de suministro y los procesos industriales. Cursarás asignaturas relacionadas con las cadenas de suministro sostenibles, la gestión de la calidad, las metodologías Lean, la logística, las compras, las tecnologías de la información aplicadas a las cadenas de suministro, el comercio minorista, el transporte, el almacenamiento, las relaciones empresariales sostenibles y la simulación de procesos de ingeniería industrial. Además, realizarás asignaturas de carácter general relacionadas con el liderazgo, la gestión y organización de proyectos, y la comunicación intercultural e internacional. A lo largo de todo el programa, se prestará especial atención a la sostenibilidad y la internacionalización. Gracias a tus conocimientos en tecnología, economía y organización, contarás con un perfil profesional muy valorado en el mercado laboral. El programa tiene un marcado carácter internacional, sin perder sus estrechos vínculos con el tejido empresarial local. Se imparte íntegramente en inglés, lo que te permitirá colaborar con estudiantes de diferentes culturas y procedentes de todo el mundo. Asimismo, tendrás la posibilidad de realizar una estancia académica en el extranjero durante un semestre de intercambio.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det-body"><ul><li><strong>Académicos</strong>: Título de bachillerato español + Certificado de Calificaciones de 1º y 2º de Bachillerato.<ul><li>Matemáticas I y II</li></ul></li><li><strong>Requisitos de inglés:</strong> C1.<ul><li>TOEFL iBT nota mínima: 90 (con al menos 20 en writing).</li><li>Cambridge: se aceptan certificados CAE (C1) mínimo 180 puntos o CPE (C2).</li><li>IELTS Academic nota mínima: 6.5 (ninguna sección por debajo de 5.5)</li></ul></li><li><strong>Fecha de inicio: 1 de Septiembre</strong></li></ul><div class="deadline"><strong>Proceso de aplicación:</strong><div><strong>Segunda ronda (Para ciudadanos EU)</strong>:<ul><li><strong>Apertura</strong>: 15 de Marzo</li><li><strong>Fecha limite de aplicación:</strong> 15 de Abril</li><li><strong>Fecha límite para presentar la matrícula:</strong> 15 de abril</li><li><strong>Fecha de resolución:</strong> Julio (7 semanas antes del inicio del curso)</li></ul></div></div><ul><li><strong>Proceso de selección:</strong> Sí, la universidad usa como principal criterio de admisión la nota media de los candidatos.</li><li><strong>Dificultad de acceso:</strong> Media.</li></ul></div>
+  </details>
+  <div class="card-foot"><a href="https://ju.se/en/education/our-programmes/bachelors-programmes/industrial-engineering-and-management-sustainable-supply-chain-management-tgsc5?id=0b6757fd-bb13-11f0-953d-cdfbd18d49f3" target="_blank" rel="noopener"><strong>Enlace a la web de la universidad</strong> ↗</a></div>
+</article>
+  <div class="map-wrap">
+    <h3 class="map-title">🗺️ Mapa de las universidades — Suecia</h3>
+    <div class="map" id="map-suecia"></div>
+  </div>
+</section>
+<section class="panel" id="panel-alemania">
+  <div class="country-intro">
+    <span class="flag big f-de"><span></span><span></span><span></span></span>
+    <div class="ci-main">
+      <h2>Alemania</h2>
+      <div class="ci-meta">
+        <div><span class="mk">Matrícula</span><span class="mv">Cuota semestral de 365,00 € (incluye transporte público regional)</span></div>
+        <div><span class="mk">Alojamiento</span><span class="mv">≈ 500 € / mes (Kleve)</span></div>
+        <div><span class="mk">Opciones</span><span class="mv">2</span></div>
+      </div>
+      <div class="ci-text"><p>Aunque no hay coste de <u>matrícula en las universidades públicas</u>, sí que se debe abonar una cuota semestral de <strong class="hl"><u>365.00€,</u></strong> que incluye el coste del transporte público de la región.</p><p>El precio medio del <u>alojamiento</u> en una ciudad como Kleve es de unos 500€ mensuales.</p></div>
+    </div>
+  </div>
+  <div class="sec-sep"><span>UNIVERSITIES OF APPLIED SCIENCES</span></div>
+<article class="card" id="rhinewaal-efs">
+  <header class="card-head">
+    <div class="card-titles">
+      <h3><a class="prog" href="https://www.hochschule-rhein-waal.de/en/engineering-for-sustainability-bsc" target="_blank" rel="noopener">Engineering for Sustainability <span class="click">🖱️</span></a></h3>
+      <div class="uni">Rhine-Waal University of Applied Sciences · Kleve</div>
+    </div>
+    <div class="card-diff"><span class="dbadge green">Dificultad media-baja</span></div>
+  </header>
+  <div class="lang-note">🗣️ Este grado se imparte íntegramente en inglés</div>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge none">No aparece en el ranking de Shanghái</span></div><div class="rank-src">Al tratarse de una universidad de Applied Science no figura en el ranking de Shanghai, pues este ranking solo valora las metodologías teóricas e investigativas.</div>
+  <div class="metas"><div class="meta"><div class="mk">📍 Ciudad</div><div class="mv">Kleve <span class="pop">(53.000 habitantes)</span><button class="mapbtn" onclick="scrollToMap('alemania','map-alemania')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="mk">⏱️ Duración</div><div class="mv">3.5 años (incluyendo un semestre de prácticas), 240 ECTS</div></div><div class="meta"><div class="mk">💶 Coste</div><div class="mv">365.10€/semestre para estudiantes europeos</div></div><div class="meta"><div class="mk">🗣️ Idioma de impartición</div><div class="mv">Inglés</div></div><div class="meta"><div class="mk">📅 Fecha límite</div><div class="mv"><span class="txt-red">15 julio</span></div></div></div>
+  <div class="perfil"><p><strong>Perfil de la ciudad:</strong> Kleve es una pequeña ciudad de aproximadamente 53.000 habitantes, situada en el estado de Renania del Norte-Westfalia, muy cerca de la frontera con Países Bajos. Su ambiente es tranquilo, seguro y familiar, con una vida universitaria joven y multicultural gracias a la <em>Rhine-Waal University of Applied Sciences</em>, que cuenta con unos 3.700 estudiantes en su campus de Kleve. La universidad destaca por su internacionalidad: reúne estudiantes de más de 120 nacionalidades y alrededor del 75 % de sus programas se imparten en inglés. La bicicleta es uno de los medios de transporte más habituales, complementada por autobuses y conexiones ferroviarias regionales. Su oferta cultural incluye museos, cafeterías, actividades deportivas, jardines barrocos y el histórico Castillo de Schwanenburg. <strong>Dato curioso y práctico:</strong> Nijmegen (Países Bajos) está a poca distancia, lo que permite disfrutar de otra cultura y ampliar las opciones de ocio y excursiones.</p></div>
+  <div class="desc"><p><strong>Breve descripción del programa</strong>: En este programa apostamos plenamente por el <strong>aprendizaje basado en proyectos</strong>. Desde el primer semestre comenzarás a trabajar en varios proyectos de pequeña escala que te permitirán familiarizarte con este enfoque de aprendizaje y estudio, característico del programa. Además, contarás con el acompañamiento y la orientación personalizada de un tutor. No encontrarás clases magistrales ni seminarios tradicionales. En su lugar, nos centramos en itinerarios de aprendizaje personalizados, ayudándote a potenciar tus fortalezas y desarrollar nuevas competencias. Combinarás el trabajo en equipo en nuestros laboratorios —donde podrás aplicar inmediatamente los conocimientos teóricos a situaciones prácticas— con el estudio autónomo, que te permitirá profundizar en temas específicos. A medida que avances en tus estudios, los proyectos serán cada vez más complejos y exigentes. Podrás elegir las competencias especializadas que deseas adquirir, lo que te permitirá convertirte en un experto en un área concreta o desarrollar un perfil más generalista.</p><p>Durante el sexto semestre realizarás prácticas profesionales o participarás en un programa de intercambio internacional. Finalmente, en el séptimo semestre completarás tus estudios con la elaboración del <strong>Trabajo de Fin de Grado (TFG)</strong> y su correspondiente coloquio de presentación y debate</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det-body"><ul><li><strong>Académicos:</strong><ul><li>Título de Bachillerato / educación secundaria</li></ul></li><li><strong>Inglés</strong>:<ul><li>C1 satisface este requisito</li></ul></li><li><strong>Fecha de inicio:</strong> 1 de septiembre</li><li><strong>Apertura proceso de aplicación:</strong> 1 de mayo</li></ul><div class="deadline txt-red"><strong>Fecha límite: 15 julio</strong><br><strong>Fecha de resolución: Agosto</strong></div><ul><li><strong>Proceso de selección</strong>: Aplicar por medio de Uni Assist. Los solicitantes deben aplicar <strong>a través de la plataforma <a href="https://www.uni-assist.de/en/?euid=a4855017-189a-4a83-8c78-edfb426b8cdd&amp;cHash=4e39b4962f6bb3a391132ad429548222" target="_blank" rel="noopener">uni-assist</a></strong>. Este programa de grado tiene <strong>admisión limitada</strong>, lo que significa que existe un número restringido de plazas disponibles. Si el número de solicitudes supera el de plazas ofertadas, se llevará a cabo un proceso de selección. La asignación de plazas se realizará de acuerdo con la normativa del estado federado de Renania del Norte-Westfalia.<p>Una vez finalizado el proceso de selección, recibirás una de las siguientes notificaciones:</p><ul><li>Una carta de admisión.</li><li>Una carta de denegación de admisión.</li><li>Si te ofrecen una plaza, deberás formalizar tu matrícula en la <strong>Universidad de Ciencias Aplicadas Rhine-Waal</strong> dentro del plazo establecido. Encontrarás las instrucciones para hacerlo en la carta de admisión, que podrás descargar desde el portal de solicitudes de la universidad.</li><li><strong>Solo una vez completada la matrícula tendrás garantizada tu plaza en el programa.</strong></li></ul></li><li><strong>Dificultad de acceso</strong>: Media - Baja</li></ul></div>
+  </details>
+  <div class="card-foot"><a href="https://www.hochschule-rhein-waal.de/en/engineering-for-sustainability-bsc" target="_blank" rel="noopener"><strong>Enlace a la web de la universidad</strong> ↗</a></div>
+</article>
+<article class="card" id="rhinewaal-ee">
+  <header class="card-head">
+    <div class="card-titles">
+      <h3><a class="prog" href="https://www.hochschule-rhein-waal.de/en/environment-and-energy-bsc" target="_blank" rel="noopener">Environment and Energy <span class="click">🖱️</span></a></h3>
+      <div class="uni">Rhine-Waal University of Applied Sciences · Kleve</div>
+    </div>
+    <div class="card-diff"><span class="dbadge green">Dificultad baja</span></div>
+  </header>
+  <div class="lang-note">🗣️ Este grado se imparte íntegramente en inglés</div>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge none">No aparece en el ranking de Shanghái</span></div><div class="rank-src">Al tratarse de una universidad de Applied Science no figura en el ranking de Shanghai, pues este ranking solo valora las metodologías teóricas e investigativas.</div>
+  <div class="metas"><div class="meta"><div class="mk">📍 Ciudad</div><div class="mv">Kleve <span class="pop">(53.000 habitantes)</span><button class="mapbtn" onclick="scrollToMap('alemania','map-alemania')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="mk">⏱️ Duración</div><div class="mv">3.5 años (incluyendo un semestre de prácticas), 240 ECTS</div></div><div class="meta"><div class="mk">💶 Coste</div><div class="mv">365.10€/semestre para estudiantes europeos</div></div><div class="meta"><div class="mk">🗣️ Idioma de impartición</div><div class="mv">Inglés</div></div><div class="meta"><div class="mk">📅 Fecha límite</div><div class="mv"><span class="txt-red">15 julio</span></div></div></div>
+  <div class="perfil"><p><strong>Perfil de la ciudad:</strong> Kleve es una pequeña ciudad de aproximadamente 53.000 habitantes, situada en el estado de Renania del Norte-Westfalia, muy cerca de la frontera con Países Bajos. Su ambiente es tranquilo, seguro y familiar, con una vida universitaria joven y multicultural gracias a la <em>Rhine-Waal University of Applied Sciences</em>, que cuenta con unos 3.700 estudiantes en su campus de Kleve. La universidad destaca por su internacionalidad: reúne estudiantes de más de 120 nacionalidades y alrededor del 75 % de sus programas se imparten en inglés. La bicicleta es uno de los medios de transporte más habituales, complementada por autobuses y conexiones ferroviarias regionales. Su oferta cultural incluye museos, cafeterías, actividades deportivas, jardines barrocos y el histórico Castillo de Schwanenburg. <strong>Dato curioso y práctico:</strong> Nijmegen (Países Bajos) está a poca distancia, lo que permite disfrutar de otra cultura y ampliar las opciones de ocio y excursiones.</p></div>
+  <div class="desc"><p><strong>Breve descripción del programa</strong>: ¿Te gustaría contribuir a la protección del medioambiente? ¿Te apasionan las ciencias naturales? Entonces, considera estudiar el grado en <strong>Medioambiente y Energía (Environment and Energy)</strong>.</p><p>En este programa estudiarás y realizarás investigaciones en un entorno profundamente interdisciplinar, que integra las ciencias medioambientales, la tecnología energética, la economía y otras disciplinas. En este contexto, tus estudios se centrarán en las energías renovables, la sostenibilidad y el desarrollo de medidas eficaces para la protección del medioambiente.</p><p>El título de <strong>Grado en Ciencias (Bachelor of Science) en Medioambiente y Energía</strong> te permitirá desarrollar tu carrera profesional en organizaciones dedicadas a la protección y monitorización medioambiental, en el sector industrial y en el ámbito de las energías renovables.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det-body"><ul><li><strong>Académicos:</strong><ul><li>Título de Bachillerato / educación secundaria</li></ul></li><li><strong>Inglés</strong>:<ul><li>C1 satisface este requisito</li></ul></li><li><strong>Fecha de inicio:</strong> 1 de septiembre</li><li><strong>Apertura proceso de aplicación:</strong> 1 de mayo</li></ul><div class="deadline txt-red"><strong>Fecha límite: 15 julio</strong><br><strong>Fecha de resolución: Agosto</strong></div><ul><li><strong>Proceso de selección</strong>: Los solicitantes deben aplicar <strong>a través de la plataforma uni-assist</strong>. Las solicitudes enviadas por otros medios no serán aceptadas. Cumplir con los requisitos de admisión y la verificación de las credenciales académicas garantiza la admisión.</li><li><strong>Dificultad de admisión:</strong> Baja</li></ul></div>
+  </details>
+  <div class="card-foot"><a href="https://www.hochschule-rhein-waal.de/en/environment-and-energy-bsc" target="_blank" rel="noopener"><strong>Enlace a la web de la universidad</strong> ↗</a></div>
+</article>
+  <div class="map-wrap">
+    <h3 class="map-title">🗺️ Mapa de las universidades — Alemania</h3>
+    <div class="map" id="map-alemania"></div>
+  </div>
+</section>
+<section class="panel" id="panel-belgica">
+  <div class="country-intro">
+    <span class="flag big f-be"><span></span><span></span><span></span></span>
+    <div class="ci-main">
+      <h2>Bélgica</h2>
+      <div class="ci-meta">
+        <div><span class="mk">Matrícula</span><span class="mv">1.181 € / año</span></div>
+        <div><span class="mk">Alojamiento</span><span class="mv">≈ 600 € / mes</span></div>
+        <div><span class="mk">Opciones</span><span class="mv">1</span></div>
+      </div>
+      <div class="ci-text"><p>Los estudiantes europeos tenemos los <u>estudios</u> parcialmente subvencionados en Bélgica, siendo el coste anual que tenemos que pagar de <strong class="hl"><u>1.181€/año.</u></strong> El precio medio del <u>alojamiento</u> en Bélgica es de aproximadamente unos 600€ / mes.</p></div>
+    </div>
+  </div>
+  <div class="sec-sep"><span>RESEARCH UNIVERSITIES</span></div>
+<article class="card" id="antwerp">
+  <header class="card-head">
+    <div class="card-titles">
+      <h3><a class="prog" href="https://www.uantwerpen.be/en/study/programmes/all-programmes/urban-sustainability-studies/about-the-programme/" target="_blank" rel="noopener">Urban Sustainability Studies <span class="click">🖱️</span></a></h3>
+      <div class="uni">University of Antwerp · Amberes (Antwerp)</div>
+    </div>
+    <div class="card-diff"><span class="dbadge green">Dificultad media</span></div>
+  </header>
+  <div class="lang-note">🗣️ Este grado se imparte íntegramente en inglés</div>
+  <div class="rank"><span class="rank-label">Ranking de la universidad:</span><span class="rbadge">#201-300 del mundo · Shanghái</span></div><div class="rank-src">Fuente: <a href="https://www.shanghairanking.com/universities/university-of-antwerp" target="_blank" rel="noopener">según el ranking de Shanghai</a></div>
+  <div class="metas"><div class="meta"><div class="mk">📍 Ciudad</div><div class="mv">Amberes (Antwerp) <span class="pop">(aprox. 570.000 habitantes)</span><button class="mapbtn" onclick="scrollToMap('belgica','map-belgica')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="mk">⏱️ Duración</div><div class="mv">3 años (180 ECTS)</div></div><div class="meta"><div class="mk">💶 Coste</div><div class="mv">1.181 €/año</div></div><div class="meta"><div class="mk">🗣️ Idioma de impartición</div><div class="mv">Inglés</div></div><div class="meta"><div class="mk">📅 Fecha límite</div><div class="mv">31 de mayo (matrícula)</div></div></div>
+  <div class="perfil"><p><strong>Perfil de la ciudad</strong>: <strong>Amberes (Antwerp, Bélgica)</strong> es una ciudad de aproximadamente 570.000 habitantes y uno de los principales centros universitarios y culturales de Flandes. Cuenta con más de 50.000 estudiantes de educación superior, lo que genera un ambiente joven, dinámico e internacional. Su población reúne más de 170 nacionalidades, por lo que ofrece un entorno multicultural y abierto. La bicicleta es uno de los medios de transporte más utilizados, complementada por una amplia red de tranvías, autobuses y conexiones ferroviarias; no es necesario disponer de coche. Su oferta cultural es especialmente atractiva: museos, galerías de arte, festivales, conciertos y una reconocida escena de moda y diseño. <strong>Dato curioso:</strong> Amberes es considerada la capital mundial del comercio de diamantes y alberga uno de los puertos más importantes de Europa. Además, su estación central de trenes es una de las más espectaculares del continente</p></div>
+  <div class="desc"><div class="txt-red"><p><strong>Breve descripción del programa</strong>: Durante tu primer año en YUFE, comenzarás tus estudios de grado en la universidad que hayas elegido, donde adquirirás una base común en sostenibilidad urbana mediante una combinación de asignaturas presenciales y online. A medida que avances en tus estudios, podrás personalizar tu itinerario académico en función de los tres minors (menciones o módulos de especialización) que hayas elegido. Al menos dos de estos módulos deberán cursarse en universidades asociadas, lo que te permitirá estudiar en un mínimo de dos universidades diferentes de la red. Completarás tu formación académica con la elaboración de un Trabajo de Fin de Grado (TFG) y la elección de asignaturas optativas en tu universidad de origen.</p><p><a class="txt-red" href="https://www.uantwerpen.be/en/study/programmes/all-programmes/urban-sustainability-studies/about-the-programme/study-programme/" target="_blank" rel="noopener"><strong>Mas información acerca del programa de estudios</strong></a></p></div></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det-body"><ul><li><strong>Académicos</strong>:<ul><li>General Certificate of Education<ul><li>Tres GCSE A-Levels con una nota mínima de C</li></ul></li></ul></li><li><strong>Requisitos de inglés:</strong><ul><li>C1 satisface este requisito</li></ul></li><li><strong>Proceso de aplicación:</strong><ul><li><strong>Apertura proceso de aplicación:</strong> 4 de noviembre</li></ul></li></ul><div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 31 de mayo<br><strong>Fecha de resolución:</strong> 6 a 8 semanas después de la aplicación (Rolling Admissions)</div><ul><li><strong>Fecha de inicio:</strong> 27 de septiembre</li><li><strong>Proceso de selección:</strong> No hay proceso de selección. Cumplir los requisitos de admisión prácticamente garantiza la admisión.</li><li><strong>Dificultad de acceso:</strong> Media.</li></ul></div>
+  </details>
+  <div class="card-foot"><a href="https://www.uantwerpen.be/en/study/programmes/all-programmes/urban-sustainability-studies/about-the-programme/" target="_blank" rel="noopener"><strong>Enlace a la web de la universidad</strong> ↗</a></div>
+</article>
+  <div class="map-wrap">
+    <h3 class="map-title">🗺️ Mapa de las universidades — Bélgica</h3>
+    <div class="map" id="map-belgica"></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <svg class="logo-foot" role="img" aria-label="educoWay"   xmlns="http://www.w3.org/2000/svg" viewBox="0 0 371.17 89.18">
+  
+  <g  >
+    <g>
+      <g>
+        <path class="lf-5" d="M6.98,77.96c-.6-.35-1.3-.52-2.06-.52s-1.44,.18-2.04,.52c-.6,.35-1.08,.83-1.43,1.45-.34,.61-.51,1.31-.51,2.07s.17,1.46,.51,2.07c.34,.61,.82,1.1,1.43,1.45,.6,.35,1.29,.52,2.04,.52s1.45-.18,2.06-.52c.6-.35,1.08-.83,1.43-1.45,.34-.61,.51-1.31,.51-2.07s-.17-1.46-.51-2.07c-.34-.62-.82-1.1-1.43-1.45Zm-2.06,6.56c-.56,0-1.07-.13-1.52-.39-.45-.26-.8-.63-1.05-1.09-.25-.46-.38-.99-.38-1.56s.13-1.1,.38-1.56c.25-.46,.6-.83,1.05-1.09,.45-.26,.96-.39,1.52-.39s1.07,.13,1.52,.39c.45,.26,.8,.63,1.06,1.09,.26,.46,.39,.99,.39,1.56s-.13,1.1-.39,1.56c-.26,.46-.61,.83-1.06,1.09-.45,.26-.96,.39-1.52,.39Z"/>
+        <path class="lf-5" d="M15.84,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="lf-5" d="M20.42,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.31-.3-.82-.29-1.1,0Z"/>
+        <rect class="lf-5" x="20.46" y="77.57" width="1.03" height="7.81"/>
+        <path class="lf-5" d="M31.02,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="lf-5" d="M42.48,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="lf-5" d="M51.62,84.21c-.19,.09-.4,.18-.63,.24-.22,.06-.41,.1-.56,.1-.47,0-.79-.12-.94-.36-.17-.27-.25-.68-.25-1.23v-4.4h2.57v-.99h-2.57v-2.27l-1.03,.1v2.17h-1.59v.99h1.59v4.4c0,.83,.17,1.47,.49,1.89,.34,.44,.92,.66,1.73,.66,.5,0,1.04-.14,1.6-.43l.17-.09-.41-.89-.19,.09Z"/>
+        <path class="lf-5" d="M61.52,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="lf-5" d="M72.28,83.65c-.29,.29-.62,.51-.99,.65-.88,.34-1.9,.27-2.69-.15-.46-.25-.82-.6-1.08-1.06-.27-.46-.4-1-.4-1.61s.13-1.18,.4-1.64c.26-.45,.63-.81,1.08-1.04,.45-.24,.96-.36,1.52-.36,.4,0,.79,.07,1.15,.21,.36,.14,.67,.35,.94,.64l.14,.15,.71-.71-.14-.14c-.77-.77-1.7-1.15-2.78-1.15-.76,0-1.45,.17-2.06,.5-.61,.34-1.1,.82-1.45,1.43-.35,.61-.53,1.32-.53,2.11s.18,1.47,.53,2.09c.35,.61,.84,1.1,1.46,1.44,.61,.34,1.3,.51,2.05,.51,.52,0,1.04-.1,1.53-.29,.49-.19,.94-.48,1.32-.84l.14-.14-.7-.75-.15,.15Z"/>
+        <rect class="lf-5" x="76.5" y="77.57" width="1.03" height="7.81"/>
+        <path class="lf-5" d="M76.46,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <path class="lf-5" d="M87.13,77.96c-.6-.35-1.3-.52-2.06-.52s-1.44,.18-2.04,.52c-.6,.35-1.08,.83-1.43,1.45-.34,.61-.51,1.31-.51,2.07s.17,1.46,.51,2.07c.34,.61,.82,1.1,1.43,1.45,.6,.35,1.29,.52,2.04,.52s1.45-.18,2.06-.52c.6-.35,1.08-.83,1.43-1.45,.34-.61,.51-1.31,.51-2.07s-.17-1.46-.51-2.07c-.34-.62-.82-1.1-1.43-1.45Zm-2.06,6.56c-.56,0-1.07-.13-1.52-.39-.45-.26-.8-.63-1.05-1.09-.25-.46-.38-.99-.38-1.56s.13-1.1,.38-1.56c.25-.46,.6-.83,1.05-1.09,.45-.26,.96-.39,1.52-.39s1.07,.13,1.52,.39c.45,.26,.8,.63,1.06,1.09,.26,.46,.39,.99,.39,1.56s-.13,1.1-.39,1.56c-.26,.46-.61,.83-1.06,1.09-.45,.26-.96,.39-1.52,.39Z"/>
+        <polygon class="lf-5" points="86.82 74.48 85.57 74.48 84.18 76.7 85.26 76.7 86.82 74.48"/>
+        <path class="lf-5" d="M98.79,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="lf-5" d="M115.45,81.9c0,.48-.11,.93-.33,1.32-.22,.39-.52,.7-.91,.93-.39,.23-.85,.34-1.35,.34-.75,0-1.31-.21-1.71-.63-.4-.42-.6-1.04-.6-1.84v-4.45h-1.03v4.48c0,1.07,.3,1.92,.88,2.52,.59,.61,1.4,.92,2.41,.92,.65,0,1.25-.15,1.78-.45,.34-.19,.64-.44,.89-.72v1.07h1v-7.81h-1.03v4.33Z"/>
+        <path class="lf-5" d="M126.71,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <rect class="lf-5" x="131.56" y="77.57" width="1.03" height="7.81"/>
+        <path class="lf-5" d="M131.52,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <polygon class="lf-5" points="139.64 83.92 137.01 77.57 135.89 77.57 139.16 85.38 140.11 85.38 143.4 77.57 142.28 77.57 139.64 83.92"/>
+        <path class="lf-5" d="M151.82,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="lf-5" d="M160.47,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="lf-5" d="M169.7,81.37c-.45-.18-1.07-.34-1.84-.48-.61-.12-1.07-.23-1.39-.35-.29-.11-.5-.23-.61-.37-.11-.13-.16-.3-.16-.52,0-.38,.17-.67,.53-.88,.38-.23,.94-.35,1.66-.35,.5,0,.93,.06,1.29,.19,.36,.13,.72,.33,1.06,.6l.16,.13,.61-.76-.15-.13c-.42-.34-.87-.6-1.34-.77-.48-.17-1.02-.25-1.63-.25-.96,0-1.73,.19-2.3,.57-.6,.4-.9,.95-.9,1.64,0,.42,.1,.78,.31,1.06,.2,.27,.53,.5,.97,.68,.42,.17,1.01,.33,1.75,.47,.65,.13,1.16,.26,1.51,.38,.32,.12,.55,.25,.67,.41,.12,.14,.18,.33,.18,.56,0,.39-.19,.7-.57,.93-.41,.25-.96,.38-1.65,.38-.55,0-1.07-.1-1.54-.3-.47-.2-.85-.46-1.14-.79l-.15-.17-.66,.71,.11,.14c.34,.41,.82,.76,1.43,1.02,.6,.26,1.26,.39,1.95,.39,.95,0,1.73-.21,2.31-.61,.61-.42,.92-.99,.92-1.69,0-.44-.11-.82-.33-1.12-.22-.29-.56-.54-1.03-.73Z"/>
+        <path class="lf-5" d="M174.51,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <rect class="lf-5" x="174.55" y="77.57" width="1.03" height="7.81"/>
+        <path class="lf-5" d="M183.93,84.21c-.19,.09-.4,.18-.63,.24-.22,.06-.41,.1-.56,.1-.47,0-.79-.12-.94-.36-.17-.27-.25-.68-.25-1.23v-4.4h2.57v-.99h-2.57v-2.27l-1.03,.1v2.17h-1.59v.99h1.59v4.4c0,.83,.17,1.47,.49,1.89,.34,.44,.92,.66,1.73,.66,.5,0,1.04-.14,1.6-.43l.17-.09-.41-.89-.19,.09Z"/>
+        <path class="lf-5" d="M193.83,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="lf-5" d="M202.25,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <rect class="lf-5" x="206.86" y="77.57" width="1.03" height="7.81"/>
+        <path class="lf-5" d="M206.82,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <path class="lf-5" d="M218.34,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="lf-5" d="M234.87,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="lf-5" d="M246.33,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="lf-5" d="M262.65,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <rect class="lf-5" x="267.96" y="74.48" width="1.03" height="10.9"/>
+        <path class="lf-5" d="M284.5,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <polygon class="lf-5" points="295.51 77.57 294.23 77.57 293.08 79.12 292.04 80.47 289.89 77.57 288.61 77.57 291.41 81.31 288.38 85.38 289.63 85.38 292.05 82.16 294.45 85.38 295.74 85.38 292.68 81.31 295.51 77.57"/>
+        <path class="lf-5" d="M302.91,84.21c-.19,.09-.4,.18-.63,.24-.22,.06-.41,.1-.56,.1-.47,0-.79-.12-.94-.36-.17-.27-.25-.68-.25-1.23v-4.4h2.57v-.99h-2.57v-2.27l-1.03,.1v2.17h-1.59v.99h1.59v4.4c0,.83,.17,1.47,.49,1.89,.34,.44,.92,.66,1.73,.66,.5,0,1.04-.14,1.6-.43l.17-.09-.41-.89-.19,.09Z"/>
+        <path class="lf-5" d="M309.9,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="lf-5" d="M320.51,78.77c-.26-.32-.59-.6-.97-.81-.59-.34-1.27-.51-2.01-.51s-1.43,.17-2.02,.51c-.59,.34-1.06,.82-1.39,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.33,.61,.8,1.09,1.39,1.44,.59,.34,1.27,.52,2.02,.52s1.42-.17,2.01-.5c.39-.22,.71-.49,.98-.81v1.19h1.01v-7.81h-1v1.2Zm-2.95,5.74c-.57,0-1.08-.13-1.52-.38-.44-.25-.78-.61-1.03-1.06-.25-.46-.37-1-.37-1.6s.13-1.14,.37-1.6c.25-.46,.59-.81,1.03-1.06,.44-.25,.95-.38,1.52-.38s1.07,.13,1.51,.38c.44,.25,.79,.61,1.03,1.06,.25,.46,.37,1,.37,1.6s-.13,1.14-.37,1.6c-.25,.45-.59,.81-1.03,1.06-.44,.25-.95,.38-1.51,.38Z"/>
+        <path class="lf-5" d="M331.73,78.38c-.59-.61-1.41-.92-2.45-.92-.66,0-1.27,.15-1.81,.44-.35,.19-.65,.43-.9,.71v-1.05h-1v7.81h1.03v-4.33c0-.48,.11-.93,.33-1.32,.22-.39,.54-.7,.94-.93,.4-.23,.87-.34,1.38-.34,.76,0,1.33,.21,1.73,.63,.4,.42,.6,1.04,.6,1.84v4.45h1.03v-4.48c0-1.07-.3-1.92-.89-2.52h0Z"/>
+        <path class="lf-5" d="M336.58,86.47c0,.64-.09,1.1-.27,1.35-.17,.24-.44,.35-.85,.35-.37,0-.71-.1-1.02-.29l-.2-.12-.39,.91,.16,.09c.51,.27,.99,.41,1.44,.41,.74,0,1.29-.23,1.64-.68,.34-.44,.51-1.1,.51-2.03v-8.9h-1.03v8.9Z"/>
+        <path class="lf-5" d="M336.54,74.92c-.14,.15-.21,.33-.21,.54s.07,.4,.22,.54h0c.14,.14,.33,.22,.55,.22,.21,0,.4-.07,.54-.21,.15-.14,.23-.33,.23-.54s-.08-.4-.22-.55c-.3-.3-.82-.29-1.1,0Z"/>
+        <path class="lf-5" d="M347.14,77.92c-.59-.32-1.28-.48-2.05-.48s-1.44,.18-2.03,.52c-.59,.35-1.06,.83-1.4,1.44-.33,.61-.5,1.31-.5,2.08s.17,1.47,.5,2.08c.34,.61,.81,1.1,1.41,1.45,.6,.35,1.28,.52,2.04,.52,.68,0,1.31-.13,1.9-.4,.59-.27,1.07-.64,1.44-1.1l.12-.15-.76-.64-.13,.17c-.25,.33-.61,.6-1.08,.81-.47,.21-.98,.31-1.49,.31-.83,0-1.52-.25-2.04-.75-.48-.46-.77-1.09-.86-1.86h6.75l.02-.18c.01-.1,.02-.26,.02-.46,0-.75-.16-1.42-.48-2-.32-.58-.79-1.04-1.38-1.36Zm.85,3.01h-5.77c.1-.72,.39-1.31,.86-1.76,.52-.5,1.19-.75,2.01-.75,.57,0,1.09,.12,1.52,.34,.43,.23,.77,.55,1.02,.95,.21,.35,.34,.76,.36,1.21Z"/>
+        <path class="lf-5" d="M355.8,77.5c-.59,0-1.13,.17-1.61,.49-.28,.19-.53,.43-.74,.72v-1.13h-1v7.81h1.03v-4.01c0-.53,.1-1.02,.31-1.46,.2-.44,.49-.78,.84-1.03,.35-.25,.73-.37,1.15-.37s.81,.1,1.14,.3l.18,.11,.47-.89-.15-.1c-.45-.29-1-.44-1.62-.44Z"/>
+        <path class="lf-5" d="M366.98,79.41c-.34-.62-.82-1.1-1.43-1.45-.6-.35-1.3-.52-2.06-.52s-1.44,.18-2.04,.52c-.6,.35-1.08,.83-1.43,1.45-.34,.61-.51,1.31-.51,2.07s.17,1.46,.51,2.07c.34,.61,.82,1.1,1.43,1.45,.6,.35,1.29,.52,2.04,.52s1.45-.18,2.06-.52c.6-.35,1.08-.83,1.43-1.45,.34-.61,.51-1.31,.51-2.07s-.17-1.46-.51-2.07Zm-3.48,5.11c-.56,0-1.07-.13-1.52-.39-.45-.26-.8-.63-1.05-1.09-.25-.46-.38-.99-.38-1.56s.13-1.1,.38-1.56c.25-.46,.6-.83,1.05-1.09,.45-.26,.96-.39,1.52-.39s1.07,.13,1.52,.39c.45,.26,.8,.63,1.06,1.09,.26,.46,.39,.99,.39,1.56s-.13,1.1-.39,1.56c-.26,.46-.61,.83-1.06,1.09-.45,.26-.96,.39-1.52,.39Z"/>
+      </g>
+      <path class="lf-2" d="M240.85,13.34h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.01c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(5.31 92.75) rotate(-22.05)"/>
+      <path class="lf-4" d="M251.28,13.4h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.07c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(471.66 157.46) rotate(-157.95)"/>
+      <path class="lf-1" d="M272.09,13.34h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.01c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(511.78 165.16) rotate(-157.95)"/>
+      <path class="lf-3" d="M261.66,13.4h0c3,0,5.44,2.44,5.44,5.44v27.68c0,3.13-2.54,5.67-5.67,5.67h0c-3,0-5.44-2.44-5.44-5.44V19.07c0-3.13,2.54-5.67,5.67-5.67Z" transform="translate(6.81 100.57) rotate(-22.05)"/>
+      <g>
+        <path class="lf-5" d="M17.43,13.35C7.49,13.35,0,20.96,0,31.05s7.17,17.63,17.43,17.63c6,0,11.66-2.53,14.76-6.6l.3-.39-3.14-2.52-.31,.41c-2.54,3.36-7.66,4.86-11.61,4.86-7.01,0-12.17-4.53-13-11.34h29.91l.04-.45c.57-5.82-.75-10.69-3.83-14.09-3.04-3.36-7.7-5.2-13.12-5.2Zm12.98,15.85H4.43c.88-7.09,6.04-11.81,13-11.81,7.89,0,12.71,4.4,12.98,11.81Z"/>
+        <path class="lf-5" d="M78.09,19.83c-2.79-4.14-7.55-6.48-13.33-6.48-10.3,0-17.23,7.11-17.23,17.7s6.9,17.7,17.16,17.7c5.46,0,10.44-2.51,13.39-6.65v6.11h4.24V0h-4.24V19.83Zm-.07,11.16c0,7.84-5.52,13.53-13.12,13.53s-13.12-5.28-13.12-13.46c0-9.97,6.78-13.53,13.12-13.53,7.6,0,13.12,5.66,13.12,13.46Z"/>
+        <path class="lf-5" d="M124.29,32.87c0,6.68-4.7,11.58-11.17,11.64-.06,0-.11,0-.17,0-3.49,0-6.35-1.01-8.28-2.92-1.94-1.92-2.92-4.65-2.92-8.11V13.83h-4.3v19.72c0,9.24,6.1,15.2,15.55,15.2,4.8-.07,8.85-2,11.36-5.36v4.82h4.24V13.83h-4.3v19.05Z"/>
+        <path class="lf-5" d="M159.38,17.66c3.68,0,7.19,1.4,9.63,3.83l.35,.35,2.88-2.79-.37-.36c-3.38-3.31-7.81-5.13-12.49-5.13-10.38,0-17.63,7.19-17.63,17.5s7.41,17.5,17.63,17.5c4.74,0,9.18-1.82,12.49-5.14l.35-.35-2.93-2.93-.35,.35c-2.52,2.52-6.01,3.97-9.56,3.97-6.67,0-13.39-4.14-13.39-13.39s6.73-13.39,13.39-13.39Z"/>
+        <path class="lf-5" d="M201.73,13.29c-10.1,0-17.43,7.5-17.43,17.83s7.17,17.56,17.43,17.56,17.43-7.22,17.43-17.56-7.33-17.83-17.43-17.83Zm13.19,17.83c0,7.85-5.42,13.33-13.19,13.33s-13.19-5.48-13.19-13.33,5.55-13.73,13.19-13.73,13.19,5.77,13.19,13.73Z"/>
+        <path class="lf-5" d="M323.4,19.91c-2.85-4.05-7.63-6.42-13.12-6.42-9.94,0-17.43,7.55-17.43,17.56s7.49,17.7,17.43,17.7c5.35,0,9.96-2.3,13.12-6.51v5.97h4.3V13.89h-4.3v6.02Zm.29,11.17c0,3.53-1.19,6.81-3.35,9.24-2.43,2.74-5.91,4.18-10.06,4.18-7.6,0-13.12-5.66-13.12-13.46s5.52-13.39,13.12-13.39c9.21,0,13.41,6.96,13.41,13.43Z"/>
+        <polygon class="lf-5" points="366.48 14.56 357.94 34.6 354.54 43.2 351.08 34.67 343.16 14.56 338.48 14.56 352.1 48.13 345.72 63.01 350.33 63.01 371.17 14.56 366.48 14.56"/>
+      </g>
+    </g>
+  </g>
+</svg>
+  <p>Informe personalizado de opciones de grado · Preparado por educoWay para Marta Lidia Marin Avila</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const mapData = {
+ "dinamarca": {
+  "center": [
+   56.45,
+   9.9
+  ],
+  "zoom": 7,
+  "unis": [
+   {
+    "id": "aalborg",
+    "name": "Energy Engineering",
+    "school": "Aalborg University",
+    "lat": 57.0488,
+    "lng": 9.9217,
+    "webUrl": "https://www.en.aau.dk/education/bachelor/energy-engineering",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Aalborg+University%2C+Aalborg"
+   },
+   {
+    "id": "via",
+    "name": "Climate and Supply Engineering",
+    "school": "VIA University College",
+    "lat": 55.8607,
+    "lng": 9.8503,
+    "webUrl": "https://en.via.dk/programmes/bachelor/climate-supply-engineering",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=VIA+University+College%2C+Horsens"
+   }
+  ]
+ },
+ "paises-bajos": {
+  "center": [
+   51.75,
+   5.2
+  ],
+  "zoom": 8,
+  "unis": [
+   {
+    "id": "maastricht",
+    "name": "Circular Engineering",
+    "school": "Maastricht University",
+    "lat": 50.8514,
+    "lng": 5.691,
+    "webUrl": "https://www.maastrichtuniversity.nl/education/bachelor/programmes/circular-engineering/why-this-programme",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Maastricht+University%2C+Maastricht"
+   },
+   {
+    "id": "leiden",
+    "name": "Science for Sustainable Societies",
+    "school": "Leiden University",
+    "lat": 52.0705,
+    "lng": 4.3007,
+    "webUrl": "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/science-for-sustainable-societies",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Leiden+University%2C+La+Haya"
+   },
+   {
+    "id": "utrecht",
+    "name": "Global Sustainability Science",
+    "school": "Utrecht University",
+    "lat": 52.0907,
+    "lng": 5.1214,
+    "webUrl": "https://www.uu.nl/en/bachelors/global-sustainability-science",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Utrecht+University%2C+Utrecht"
+   },
+   {
+    "id": "wageningen",
+    "name": "Environmental Sciences",
+    "school": "Wageningen University",
+    "lat": 51.9692,
+    "lng": 5.6654,
+    "webUrl": "https://www.wur.nl/en/education/bachelor/bachelors-environmental-sciences?utm_source=chatgpt.com",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Wageningen+University%2C+Wageningen"
+   },
+   {
+    "id": "zuyd",
+    "name": "Built Environment – Circular Cities & Communities",
+    "school": "ZUYD University of Applied Sciences",
+    "lat": 50.8882,
+    "lng": 5.9795,
+    "webUrl": "https://www.zuyd.nl/en/programmes/built-environment-circular-cities-communities",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ZUYD+University+of+Applied+Sciences%2C+Heerlen"
+   },
+   {
+    "id": "avans",
+    "name": "Environmental Science for Sustainability",
+    "school": "Avans University of Applied Sciences",
+    "lat": 51.5719,
+    "lng": 4.7683,
+    "webUrl": "https://www.avans.nl/en/int/studying/programmes/bachelor/environmental-science-for-sustainability-ecosystems-and-technology-fulltime",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Avans+University+of+Applied+Sciences%2C+Breda"
+   }
+  ]
+ },
+ "suecia": {
+  "center": [
+   56.75,
+   13.6
+  ],
+  "zoom": 7,
+  "unis": [
+   {
+    "id": "lund",
+    "name": "Physical Geography and Ecosystem Science",
+    "school": "Lund University",
+    "lat": 55.7047,
+    "lng": 13.191,
+    "webUrl": "https://www.lunduniversity.lu.se/study/sciences-physical-geography-and-ecosystem-science-NGNAT-INES",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Lund+University%2C+Lund"
+   },
+   {
+    "id": "jonkoping",
+    "name": "Industrial Engineering and Management: Sustainable Chain Management",
+    "school": "Jönköping University",
+    "lat": 57.7826,
+    "lng": 14.1618,
+    "webUrl": "https://ju.se/en/education/our-programmes/bachelors-programmes/industrial-engineering-and-management-sustainable-supply-chain-management-tgsc5?id=0b6757fd-bb13-11f0-953d-cdfbd18d49f3",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=J%C3%B6nk%C3%B6ping+University%2C+J%C3%B6nk%C3%B6ping"
+   }
+  ]
+ },
+ "alemania": {
+  "center": [
+   51.7886,
+   6.1386
+  ],
+  "zoom": 13,
+  "unis": [
+   {
+    "id": "rhinewaal-efs",
+    "name": "Engineering for Sustainability",
+    "school": "Rhine-Waal University of Applied Sciences",
+    "lat": 51.7905,
+    "lng": 6.133,
+    "webUrl": "https://www.hochschule-rhein-waal.de/en/engineering-for-sustainability-bsc",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Rhine-Waal+University+of+Applied+Sciences%2C+Kleve"
+   },
+   {
+    "id": "rhinewaal-ee",
+    "name": "Environment and Energy",
+    "school": "Rhine-Waal University of Applied Sciences",
+    "lat": 51.7867,
+    "lng": 6.1442,
+    "webUrl": "https://www.hochschule-rhein-waal.de/en/environment-and-energy-bsc",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Rhine-Waal+University+of+Applied+Sciences%2C+Kleve"
+   }
+  ]
+ },
+ "belgica": {
+  "center": [
+   51.2194,
+   4.4025
+  ],
+  "zoom": 12,
+  "unis": [
+   {
+    "id": "antwerp",
+    "name": "Urban Sustainability Studies",
+    "school": "University of Antwerp",
+    "lat": 51.2194,
+    "lng": 4.4025,
+    "webUrl": "https://www.uantwerpen.be/en/study/programmes/all-programmes/urban-sustainability-studies/about-the-programme/",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=University+of+Antwerp%2C+Amberes"
+   }
+  ]
+ }
+};
+const mapsInitialized = {};
+const maps = {};
+
+function setHeaderHeight(){
+  const h = document.getElementById('top').offsetHeight;
+  document.documentElement.style.setProperty('--hh', h + 'px');
+}
+window.addEventListener('resize', setHeaderHeight);
+window.addEventListener('load', setHeaderHeight);
+setHeaderHeight();
+
+function showTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById('panel-' + id);
+  if (panel) panel.classList.add('active');
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  const b = btn || document.querySelector('.tab[data-tab="' + id + '"]');
+  if (b) { b.classList.add('active'); b.scrollIntoView({block:'nearest', inline:'center'}); }
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (mapData[id]) setTimeout(() => initMap(id), 60);
+}
+
+function currentTab(){
+  const p = document.querySelector('.panel.active');
+  return p ? p.id.replace('panel-','') : null;
+}
+
+function scrollToCard(id){
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+function goTo(tab, anchor){
+  if (currentTab() !== tab) {
+    showTab(tab);
+    setTimeout(() => scrollToCard(anchor), 120);
+  } else {
+    scrollToCard(anchor);
+  }
+}
+
+function scrollToMap(tab, anchor){
+  const go = () => {
+    const el = document.getElementById(anchor);
+    if (el) el.closest('.map-wrap').scrollIntoView({behavior:'smooth', block:'start'});
+  };
+  if (currentTab() !== tab) { showTab(tab); setTimeout(go, 150); }
+  else { initMap(tab); go(); }
+}
+
+function initMap(countryId){
+  if (mapsInitialized[countryId] || typeof L === 'undefined') {
+    if (maps[countryId]) maps[countryId].invalidateSize();
+    return;
+  }
+  const d = mapData[countryId];
+  const el = document.getElementById('map-' + countryId);
+  if (!d || !el) return;
+  const map = L.map(el, {scrollWheelZoom:false}).setView(d.center, d.zoom);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'
+  }).addTo(map);
+  const icon = L.divIcon({className:'', html:'<div class="uni-marker">🎓</div>', iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-12]});
+  const pts = [];
+  d.unis.forEach(u => {
+    const html = '<div class="pop-wrap"><div class="pp">' + u.name + '</div><div class="ps">' + u.school + '</div>' +
+      '<div class="pop-btns">' +
+      '<a class="b1" href="' + u.webUrl + '" target="_blank" rel="noopener">Ver grado</a>' +
+      '<button class="b2" onclick="scrollToCard(\'' + u.id + '\')">Ver ficha</button>' +
+      '<a class="b3" href="' + u.mapsUrl + '" target="_blank" rel="noopener">Google Maps</a>' +
+      '</div></div>';
+    L.marker([u.lat, u.lng], {icon}).addTo(map).bindPopup(html);
+    pts.push([u.lat, u.lng]);
+  });
+  if (pts.length > 1) map.fitBounds(pts, {padding:[50,50], maxZoom:13});
+  maps[countryId] = map;
+  mapsInitialized[countryId] = true;
+  setTimeout(() => map.invalidateSize(), 200);
+}
+</script>
+</body>
+</html>
