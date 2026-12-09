@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe de opciones de Medicina · Enrique Torres Serrano · educoWay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --teal:#0a9baa; --teal-dark:#077a87; --teal-light:#e0f5f7; --navy:#0d2b3e;
+  --bg:#f4f8fa; --border:#c8e0e5; --muted:#6b7f8c; --text:#1f2d36;
+  --red:#d40000; --green:#1e8a3c; --gold:#b8860b; --gold-bg:#fff6dc;
+  --hdr:170px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;color:var(--text);background:var(--bg)}
+a{color:var(--teal-dark)}
+h1,h2,h3{font-family:'Playfair Display',serif;color:var(--navy);margin:0}
+.red{color:var(--red)} .green{color:var(--green)}
+
+/* ---------- HEADER ---------- */
+header{position:sticky;top:0;z-index:1000;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.hdr-top{max-width:1180px;margin:0 auto;padding:14px 24px 10px;display:flex;align-items:center;gap:22px}
+.hdr-logo{width:92px;flex-shrink:0}
+.hdr-logo svg{width:100%;height:auto;display:block}
+.logo-white path{fill:#ffffff}
+.hdr-title h1{color:#fff;font-size:1.55rem;line-height:1.2}
+.hdr-title .for{font-variant:small-caps;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;color:#9fdbe2;margin-top:4px}
+nav.tabs{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.tab-btn{background:transparent;border:none;color:#cfe6ea;font:500 .9rem 'DM Sans',sans-serif;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tab-btn:hover{color:#fff}
+.tab-btn.active{color:#fff;border-bottom-color:var(--teal)}
+
+/* ---------- FLAGS (CSS only) ---------- */
+.flag{display:inline-block;position:relative;width:24px;height:16px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex-shrink:0;vertical-align:middle}
+.flag.big{width:72px;height:48px;border-radius:4px}
+.flag span{position:absolute;left:0;width:100%;display:block}
+.flag.hu span:nth-child(1){top:0;height:33.34%;background:#ce2939}
+.flag.hu span:nth-child(2){top:33.33%;height:33.34%;background:#fff}
+.flag.hu span:nth-child(3){top:66.66%;height:33.34%;background:#477050}
+.flag.cz span:nth-child(1){top:0;height:50%;background:#fff}
+.flag.cz span:nth-child(2){top:50%;height:50%;background:#d7141a}
+.flag.cz span:nth-child(3){top:0;height:100%;width:50%;background:#11457e;clip-path:polygon(0 0,100% 50%,0 100%)}
+.flag.lt span:nth-child(1){top:0;height:33.34%;background:#fdb913}
+.flag.lt span:nth-child(2){top:33.33%;height:33.34%;background:#006a44}
+.flag.lt span:nth-child(3){top:66.66%;height:33.34%;background:#c1272d}
+.flag.lv span:nth-child(1){top:0;height:40%;background:#9e3039}
+.flag.lv span:nth-child(2){top:40%;height:20%;background:#fff}
+.flag.lv span:nth-child(3){top:60%;height:40%;background:#9e3039}
+.flag.cy{background:#fff}
+.flag.cy span:nth-child(1){top:22%;left:24%;width:52%;height:30%;background:#d57800;border-radius:45% 60% 35% 55%/55% 45% 60% 40%;transform:rotate(-8deg)}
+.flag.cy span:nth-child(2){top:62%;left:30%;width:18%;height:12%;background:#4e5b31;border-radius:50% 0 50% 0;transform:rotate(-25deg)}
+.flag.cy span:nth-child(3){top:62%;left:52%;width:18%;height:12%;background:#4e5b31;border-radius:0 50% 0 50%;transform:rotate(25deg)}
+
+/* ---------- LAYOUT ---------- */
+main{max-width:1180px;margin:0 auto;padding:28px 24px 40px}
+.panel{display:none}
+.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.box{background:#fff;border:2px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:24px}
+.box h2{font-size:1.5rem;margin-bottom:14px}
+.box h3{font-size:1.15rem;margin:18px 0 8px}
+.welcome p{margin:0 0 12px}
+
+/* index */
+.idx-country{margin-top:20px}
+.idx-country-title{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.06em;font-size:.85rem;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:6px}
+.idx-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 18px}
+.idx-list a{display:block;text-decoration:none;padding:8px 12px;border-radius:8px;border-left:3px solid transparent;transition:.15s}
+.idx-list a:hover{background:var(--teal-light);border-left-color:var(--teal)}
+.idx-grade{display:block;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:400;color:var(--navy)}
+.idx-uni{display:block;font-family:'Playfair Display',serif;font-size:11.5px;font-style:italic;color:var(--muted)}
+.idx-note{font-size:12px;color:var(--muted);margin:4px 12px 0}
+
+.todo{background:linear-gradient(135deg,var(--teal-light),#fff);border-color:var(--teal)}
+
+/* country intro */
+.country-intro{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.country-intro h2{font-size:2rem;margin:0}
+.country-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.chip{background:var(--teal-light);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:.85rem;color:var(--navy)}
+.chip b{color:var(--teal-dark)}
+.country-text{margin-top:14px;font-size:.95rem;color:var(--muted)}
+.notice{background:#fff8e6;border:2px solid #f0c24b;border-left-width:6px;border-radius:12px;padding:18px 22px;margin-bottom:24px}
+.notice h3{font-family:'DM Sans',sans-serif;font-size:1rem;color:#8a5a00;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em}
+.notice ul{margin:6px 0;padding-left:22px}
+
+.section-sep{display:flex;align-items:center;gap:14px;margin:30px 0 18px;color:var(--teal-dark);font-weight:700;letter-spacing:.14em;font-size:.8rem}
+.section-sep::before,.section-sep::after{content:"";flex:1;height:2px;background:var(--border)}
+
+/* ---------- CARD ---------- */
+.card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:24px 28px;margin-bottom:26px;transition:border-color .2s,box-shadow .2s;scroll-margin-top:calc(var(--hdr) + 16px)}
+.card:hover{border-color:var(--teal);box-shadow:0 8px 26px rgba(10,155,170,.15)}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 5px rgba(10,155,170,.45)}100%{box-shadow:none}}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.card-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.card-title .ico{display:inline-block;font-size:1.05rem;transition:transform .2s}
+.card-title:hover{color:var(--teal)}
+.card-title:hover .ico{transform:scale(1.35)}
+.card-uni{color:var(--teal);font-weight:500;margin-top:2px}
+.rank-wrap{margin-top:10px}
+.rank-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+.rbadge{display:inline-block;background:var(--teal-light);color:var(--teal-dark);border:1px solid var(--border);border-radius:6px;padding:2px 9px;font-size:.8rem;font-weight:500;margin:3px 4px 3px 0;text-decoration:none}
+.rbadge.gold{background:var(--gold-bg);color:var(--gold);border-color:#e6c36a}
+.rbadge.none{background:#f1f3f5;color:var(--muted);border-color:#dde2e6}
+.rbadge.pend{background:#fff;border-style:dashed;color:var(--muted)}
+.diff{border:2px solid;border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:700;text-align:right;max-width:280px}
+.diff small{display:block;font-weight:500;font-size:.75rem}
+.diff.vh{color:#b3261e;background:#fdecea;border-color:#b3261e}
+.diff.h{color:#c25a00;background:#fff1e3;border-color:#e07b17}
+.diff.m{color:#1e7a39;background:#e8f6ec;border-color:#2e9d4f}
+
+.meta{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:18px 0}
+.meta div{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:.9rem}
+.meta .k{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.map-btn{display:inline-block;margin-top:5px;background:var(--teal-light);border:1px solid var(--teal);color:var(--teal-dark);border-radius:6px;font-size:.72rem;font-weight:700;padding:2px 8px;cursor:pointer;font-family:inherit}
+.map-btn:hover{background:var(--teal);color:#fff}
+.pending{display:inline-block;background:#fff;border:1px dashed #b8c4cc;color:var(--muted);border-radius:6px;padding:1px 7px;font-size:.78rem;font-style:italic}
+
+.desc{background:#f2f8fb;border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:16px 20px;margin:14px 0;font-size:.95rem}
+.desc p{margin:0 0 10px}
+.desc p:last-child{margin-bottom:0}
+.sub{font-weight:700;color:var(--navy);margin:16px 0 6px;font-size:.95rem}
+ul.arrow{list-style:none;padding-left:4px;margin:6px 0}
+ul.arrow li{position:relative;padding-left:24px;margin-bottom:6px;font-size:.95rem}
+ul.arrow li::before{content:"➜";position:absolute;left:0;color:var(--teal)}
+.costs{font-size:.93rem}
+.costs ul{margin:4px 0;padding-left:22px}
+.res{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.res a{background:var(--teal-light);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:.83rem;text-decoration:none;color:var(--teal-dark)}
+.res a:hover{border-color:var(--teal);background:#fff}
+
+details{margin-top:16px;border:1px solid var(--border);border-radius:10px;background:#fbfdfe}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--teal-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";display:inline-block;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+.det-body{padding:4px 20px 18px;font-size:.93rem}
+.det-body ul{padding-left:22px;margin:4px 0 8px}
+.det-body h4{font-family:'DM Sans',sans-serif;color:var(--navy);margin:14px 0 4px;font-size:.95rem}
+.deadline{background:#fff7cc;border:2px solid #f2d24b;border-radius:8px;padding:10px 14px;margin:12px 0;font-weight:500}
+
+.map-wrap{margin-top:34px;scroll-margin-top:calc(var(--hdr) + 16px)}
+.map{height:440px;border-radius:12px;border:2px solid var(--border);z-index:1}
+.leaflet-popup-content{font-family:'DM Sans',sans-serif;font-size:13px}
+.pop-g{font-weight:700;color:var(--navy)}
+.pop-u{font-family:'Playfair Display',serif;font-style:italic;color:var(--muted);margin-bottom:8px}
+.pop-btns{display:flex;gap:6px;flex-wrap:wrap}
+.pop-btns a,.pop-btns button{font:700 11px 'DM Sans',sans-serif;border:1px solid var(--teal);background:var(--teal-light);color:var(--teal-dark)!important;border-radius:6px;padding:4px 8px;cursor:pointer;text-decoration:none}
+.pop-btns a:hover,.pop-btns button:hover{background:var(--teal);color:#fff!important}
+.grad-icon{font-size:24px;line-height:24px;text-align:center;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+
+footer{text-align:center;padding:30px 20px 40px;color:var(--muted);font-size:.85rem}
+.foot-logo{width:110px;margin:0 auto 10px;opacity:.55}
+.foot-logo svg{width:100%;height:auto;display:block}
+
+@media(max-width:700px){
+  .hdr-top{padding:10px 14px 6px;gap:12px}.hdr-logo{width:64px}.hdr-title h1{font-size:1.1rem}
+  main{padding:18px 12px}.box,.card{padding:18px}
+  .card-title{font-size:1.25rem}.diff{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="hdr-top">
+    <div class="hdr-logo logo-white" aria-label="educoWay">
+      <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 406.8 219.7" role="img"><title>educoWay</title><g>
+<path fill="#1C57A5" d="M46.6,75.7c-2,1.7-4.3,2.5-7,2.5c-2.3,0-4.3-0.5-6-1.6L63.3,60c-0.9-4.2-2.7-8-5.3-11.6c-2.6-3.5-5.8-6.4-9.7-8.6c-3.9-2.2-8.2-3.2-13-3.2c-5.2,0-9.9,1.3-13.9,3.9c-4,2.6-7.2,6.1-9.5,10.6c-2.3,4.4-3.4,9.2-3.4,14.4c0,5.7,1.3,10.9,3.8,15.7c2.5,4.8,6.1,8.6,10.9,11.3c4.7,2.8,10.2,4.2,16.5,4.2c3.4,0,6.6-0.6,9.6-1.7c3-1.2,5.7-2.7,8.1-4.7c2.4-2,4.4-4.4,6-7.2L50.9,69.7C50,72,48.6,74,46.6,75.7z M29,59.9c0.6-1.5,1.5-2.7,2.7-3.6c1.2-0.8,2.5-1.3,4-1.3c2.2,0,4.1,0.9,5.6,2.6c0.4,0.4,0.7,0.9,1,1.5l-14.2,7.7c0-0.4-0.1-0.9-0.1-1.3C28,63.3,28.3,61.4,29,59.9z"/>
+<path fill="#1C57A5" d="M108.9,8.8v31.8c-0.1,0-0.1-0.1-0.2-0.1c-3.7-2.6-8.1-3.9-13.4-3.9c-5.3,0-10.1,1.3-14.3,4c-4.2,2.7-7.5,6.3-9.9,10.9c-2.4,4.6-3.5,9.7-3.5,15.2c0,5.5,1.2,10.6,3.5,15.2c2.4,4.6,5.6,8.2,9.9,10.9c4.2,2.7,9,4,14.3,4c5.2,0,9.7-1.3,13.4-3.9c0.1,0,0.1-0.1,0.2-0.1v2.9h20V8.8H108.9z M107.4,74.3c-1,2-2.3,3.5-3.9,4.3c-1.6,0.9-3.4,1.3-5.2,1.3c-2,0-3.8-0.4-5.5-1.3c-1.7-0.9-3-2.3-4-4.3c-1-2-1.6-4.6-1.6-7.7c0-2.8,0.5-5.2,1.6-7.2c1-2,2.4-3.6,4.1-4.6c1.7-1,3.5-1.6,5.4-1.6c1.8,0,3.5,0.5,5.1,1.6c1.7,1,3,2.6,4,4.6c1,2,1.5,4.5,1.5,7.2C108.9,69.7,108.4,72.3,107.4,74.3z"/>
+<path fill="#1C57A5" d="M154.9,37.7V64c0,4.2,0.5,7.5,1.5,9.7c1,2.2,3,3.4,6.1,3.4c3,0,5-1.1,6.1-3.4c1.1-2.3,1.6-5.5,1.6-9.7V37.7h20v31.2c0,9.2-2.5,16.1-7.6,20.6c-5.1,4.6-11.8,7-20.1,7.1c-8.2,0.2-14.9-2.1-20-6.8c-5.1-4.7-7.6-11.7-7.6-20.9V37.7H154.9z"/>
+<path fill="#1C57A5" d="M199.1,50.9c2.7-4.5,6.4-8.1,11.3-10.6c4.9-2.5,10.6-3.8,17.1-3.8c3.6,0,6.7,0.3,9.3,0.8c2.6,0.5,5,1.3,7.2,2.4v20.6c-1.5-1.8-3.5-3.1-6-4c-2.5-0.9-5.2-1.4-8.2-1.4c-2.7,0-5.1,0.5-7.2,1.6c-2.1,1.1-3.8,2.5-5,4.3c-1.2,1.8-1.8,3.7-1.8,5.8c0,2.1,0.6,4,1.8,5.8c1.2,1.8,2.8,3.2,5,4.3c2.1,1.1,4.5,1.6,7.2,1.6c3,0,5.7-0.5,8.2-1.4c2.5-0.9,4.5-2.3,6-4v20.6c-2.2,1.1-4.6,1.9-7.2,2.4c-2.6,0.5-5.7,0.8-9.3,0.8c-6.5,0-12.2-1.3-17.1-3.8c-4.9-2.5-8.7-6-11.3-10.6c-2.7-4.5-4-9.8-4-15.7C195.1,60.6,196.4,55.4,199.1,50.9z"/>
+<path fill="#1C57A5" d="M261.7,93c-4.6-2.5-8.2-6-10.8-10.6c-2.5-4.5-3.8-9.8-3.8-15.7c0-6.2,1.3-11.6,4-16.2c2.7-4.5,6.4-8,11-10.3c4.6-2.4,9.8-3.5,15.5-3.5c5.7,0,10.9,1.2,15.5,3.5c4.6,2.4,8.3,5.8,11,10.3c2.7,4.5,4,9.9,4,16.2c0,5.9-1.3,11.2-3.8,15.7c-2.5,4.5-6.1,8.1-10.8,10.6c-4.6,2.5-9.9,3.8-16,3.8S266.3,95.5,261.7,93z M268.5,72.7c0.8,1.8,1.9,3.4,3.5,4.5s3.4,1.7,5.7,1.7c2.2,0,4.1-0.6,5.7-1.7c1.5-1.2,2.7-2.7,3.5-4.5c0.8-1.9,1.2-3.9,1.2-6c0-2.2-0.4-4.2-1.2-6c-0.8-1.9-1.9-3.4-3.5-4.5c-1.5-1.2-3.4-1.7-5.7-1.7c-2.2,0-4.1,0.6-5.7,1.7s-2.7,2.7-3.5,4.5c-0.8,1.8-1.2,3.9-1.2,6C267.4,68.9,267.7,70.9,268.5,72.7z"/>
+<g>
+<path fill="#1C57A5" d="M207.9,104.2v26.4c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9c-1.2-2.6-1.8-6-1.8-10.3v-26.4H185h-7.3h-6.4v26.4c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9c-1.2-2.6-1.8-6-1.8-10.3v-26.4h-20v28.9c0,9.6,2.3,17,6.8,22.3c4.5,5.3,10.7,7.9,18.6,7.7c5.2-0.1,9.7-1.3,13.4-3.6c3.3-2,5.9-4.9,7.8-8.7c1.9,3.8,4.5,6.8,7.8,8.9c3.7,2.3,8.1,3.5,13.3,3.4c7.9-0.2,14.2-2.8,18.7-8c4.5-5.2,6.8-12.5,6.8-22.1v-28.9H207.9z"/>
+<path fill="#1C57A5" d="M281.2,109.4c-5.4-4.2-13.6-6.4-24.7-6.4c-3.4,0-6.6,0.3-9.5,0.8c-2.9,0.5-5.5,1.2-7.6,2v17.8c2.6-1,5.1-1.8,7.4-2.3c2.3-0.5,4.8-0.8,7.4-0.8c4.5,0,8.4,0.6,11.5,1.9c3.1,1.3,4.7,3.3,4.7,6.1v0.3c-1.1-0.9-2.4-1.7-3.8-2.4c-3.4-1.7-7.4-2.5-11.9-2.5c-5.2,0-9.5,0.8-13.1,2.5c-3.5,1.7-6.2,4-7.9,6.9c-1.7,2.9-2.6,6.3-2.6,10.2c0,3.7,1,7.1,3,10.1c2,3,4.8,5.4,8.4,7.1c3.6,1.7,7.6,2.5,12.2,2.5c4.5,0,8.5-0.9,11.9-2.6c1.4-0.7,2.7-1.5,3.8-2.5v3.9h18.8v-33.4C289.2,120.1,286.5,113.7,281.2,109.4z M269.3,145.6c-0.7,0.8-1.8,1.4-3.2,1.9c-1.4,0.5-3,0.8-4.9,0.8c-2.9,0-5.1-0.5-6.9-1.4c-1.7-0.9-2.6-2-2.6-3.4c0-1.3,0.9-2.4,2.6-3.4c1.7-0.9,4-1.4,6.9-1.4c1.8,0,3.5,0.2,4.9,0.6c1.4,0.4,2.4,1,3.2,1.6c0.7,0.7,1.1,1.3,1.1,2v0.1C270.4,144,270,144.8,269.3,145.6z"/>
+<path fill="#1C57A5" d="M370.9,145L362,155l9.2,9.3h-17.2v-1.8v-38.7v-19.5H334v19.5v8.3c0,7.3-2.3,13.8-9.4,13.8s-9.4-6.5-9.4-13.8v-27.8h-20v31.1c0,15.2,5.4,27.5,20.6,27.5c6.3,0,12.5-1.3,18.1-6.2v8.1c-25.2,0.1-38.8,8.7-38.8,24.8c0,9.5,6.2,21.7,27.6,21.7c13,0,31.1-7.1,31.1-31.4v-0.2l18.3,0.2l-8.4,9l9.8,8.9l24.6-27.6L370.9,145z M322.8,194.7c-5,0-8.6-2.4-8.5-6.7c0-6,8.3-8.5,19.7-8.5C334,186.7,330.3,194.7,322.8,194.7z"/>
+</g></g></svg>
+    </div>
+    <div class="hdr-title">
+      <h1>Informe de opciones de Medicina</h1>
+      <div class="for">Preparado para Enrique Torres Serrano</div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="intro" onclick="showTab('intro',this)">Introducción</button>
+    <button class="tab-btn" data-tab="hu" onclick="showTab('hu',this)"><span class="flag hu"><span></span><span></span><span></span></span>Hungría</button>
+    <button class="tab-btn" data-tab="cz" onclick="showTab('cz',this)"><span class="flag cz"><span></span><span></span><span></span></span>República Checa</button>
+    <button class="tab-btn" data-tab="lt" onclick="showTab('lt',this)"><span class="flag lt"><span></span><span></span><span></span></span>Lituania</button>
+    <button class="tab-btn" data-tab="lv" onclick="showTab('lv',this)"><span class="flag lv"><span></span><span></span><span></span></span>Letonia</button>
+    <button class="tab-btn" data-tab="cy" onclick="showTab('cy',this)"><span class="flag cy"><span></span><span></span><span></span></span>Chipre</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- =================== INTRODUCCIÓN =================== -->
+<section class="panel active" id="panel-intro">
+  <div class="box welcome">
+    <h2>Hola Enrique,</h2>
+    <p>En este documento hemos reunido las principales opciones de estudio en Medicina (en inglés) que se puede encontrar en Europa.</p>
+    <p>Las universidades que tiene un proceso de selección mas exigentes son de Charles University en la Republica Checa y Semmelweis en Hungría debido a su prestigio en los Rankings nacionales y mundiales.</p>
+    <p>Las otras universidades ofrecen realizar los exámenes de acceso online e incluso en Riga con una nota media en biología y química, no habrá falta realizar examen de acceso.</p>
+    <p>Te dejo el listado de opciones a continuación, y hablamos pronto para resolver dudas, ampliar información y ayudarte a decidir a cuáles de ellas presentamos la matrícula.</p>
+  </div>
+
+  <div class="box">
+    <h2>Grados de Medicina</h2>
+
+    <div class="idx-country">
+      <div class="idx-country-title"><span class="flag hu"><span></span><span></span><span></span></span>Hungría</div>
+      <ul class="idx-list">
+        <li><a href="#" onclick="goTo('hu','card-semmelweis');return false"><span class="idx-grade">Grado en Medicina</span><span class="idx-uni">Semmelweis University – Budapest</span></a></li>
+        <li><a href="#" onclick="goTo('hu','card-pecs');return false"><span class="idx-grade">Grado en Medicina</span><span class="idx-uni">University of Pécs – Pécs</span></a></li>
+      </ul>
+    </div>
+
+    <div class="idx-country">
+      <div class="idx-country-title"><span class="flag cz"><span></span><span></span><span></span></span>República Checa</div>
+      <p class="idx-note"><a href="#" onclick="goTo('cz','cz-charles');return false">Charles University – información común a sus 5 facultades</a></p>
+      <ul class="idx-list">
+        <li><a href="#" onclick="goTo('cz','card-cuni-lf1');return false"><span class="idx-grade">Grado en Medicina</span><span class="idx-uni">First Faculty of Medicine, Charles University – Praga</span></a></li>
+        <li><a href="#" onclick="goTo('cz','card-cuni-lf2');return false"><span class="idx-grade">Grado en Medicina</span><span class="idx-uni">Second Faculty of Medicine, Charles University – Praga</span></a></li>
+        <li><a href="#" onclick="goTo('cz','card-cuni-lf3');return false"><span class="idx-grade">Grado en Medicina</span><span class="idx-uni">Third Faculty of Medicine, Charles University – Praga</span></a></li>
+        <li><a href="#" onclick="goTo('cz','card-cuni-pilsen');return false"><span class="idx-grade">Grado en Medicina</span><span class="idx-uni">Faculty of Medicine, Charles University – Pilsen</span></a></li>
+        <li><a href="#" onclick="goTo('cz','card-cuni-hk');return false"><span class="idx-grade">Grado en Medicina</span><span class="idx-uni">Faculty of Medicine, Charles University – Hradec Králové</span></a></li>
+      </ul>
+    </div>
+
+    <div class="idx-country">
+      <div class="idx-country-title"><span class="flag lt"><span></span><span></span><span></span></span>Lituania</div>
+      <ul class="idx-list">
+        <li><a href="#" onclick="goTo('lt','card-lsmu');return false"><span class="idx-grade">Grado en Medicina</span><span class="idx-uni">Lithuanian University of Health Sciences (LSMU) – Kaunas</span></a></li>
+        <li><a href="#" onclick="goTo('lt','card-vilnius');return false"><span class="idx-grade">Grado en Medicina</span><span class="idx-uni">Vilnius University – Vilnius</span></a></li>
+      </ul>
+    </div>
+
+    <div class="idx-country">
+      <div class="idx-country-title"><span class="flag lv"><span></span><span></span><span></span></span>Letonia</div>
+      <ul class="idx-list">
+        <li><a href="#" onclick="goTo('lv','card-rsu');return false"><span class="idx-grade">Grado en Medicina</span><span class="idx-uni">Riga Stradins University (RSU) – Riga</span></a></li>
+      </ul>
+    </div>
+
+    <div class="idx-country">
+      <div class="idx-country-title"><span class="flag cy"><span></span><span></span><span></span></span>Chipre</div>
+      <ul class="idx-list">
+        <li><a href="#" onclick="goTo('cy','card-euc');return false"><span class="idx-grade">Grado en Medicina</span><span class="idx-uni">European University of Cyprus – Nicosia</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box todo">
+    <h2>¿Qué tienes que hacer ahora?</h2>
+    <p>Echa un vistazo a todas las opciones, mira los vídeos, lee el contenido de las webs (asignaturas, especializaciones, etc.), ve apuntando cualquier duda que te surja y pensando en qué opciones te gustan más. Cuando hayas terminado avísame y buscamos un día y hora para tener una reunión, comentar las opciones y resolver dudas.</p>
+    <p>Un saludo</p>
+  </div>
+</section>
+
+<!-- =================== HUNGRÍA =================== -->
+<section class="panel" id="panel-hu">
+  <div class="box country-intro">
+    <span class="flag big hu"><span></span><span></span><span></span></span>
+    <div>
+      <h2>Hungría</h2>
+      <div class="country-meta">
+        <span class="chip">Matrícula: <b>16.750 € – 18.200 € / año</b></span>
+        <span class="chip">Alojamiento: <b>150 – 600 € / mes (aprox.)</b></span>
+      </div>
+      <p class="country-text">El informe no incluye un texto general sobre el país; los datos anteriores resumen las cifras de las dos universidades húngaras.</p>
+    </div>
+  </div>
+
+  <!-- SEMMELWEIS -->
+  <article class="card" id="card-semmelweis">
+    <div class="card-head">
+      <div>
+        <a class="card-title" href="https://semmelweis.hu/admission/programs/medicine/" target="_blank" rel="noopener">Grado en Medicina <span class="ico">🖱️</span></a>
+        <div class="card-uni">Semmelweis University · Budapest</div>
+        <div class="rank-wrap"><span class="rank-label">Ranking de la universidad:</span>
+          <a class="rbadge" href="https://www.shanghairanking.com/universities/semmelweis-university" target="_blank" rel="noopener">#151-200 mundial</a>
+          <a class="rbadge gold" href="https://www.shanghairanking.com/universities/semmelweis-university" target="_blank" rel="noopener">Medicina: #151-200 mundial</a>
+        </div>
+      </div>
+      <div class="diff h">Dificultad alta<small>Examen escrito + entrevista</small></div>
+    </div>
+    <div class="meta">
+      <div><span class="k">Ciudad</span>Budapest (1.756.000 habitantes)<br><button class="map-btn" onclick="scrollToMap('hu','map-hu')">🗺️ Ver mapa</button></div>
+      <div><span class="k">Duración</span>6 años (360 ECTS)</div>
+      <div><span class="k">Coste</span>9,100€ semestre – 18,200€ año</div>
+      <div><span class="k">Idioma</span>Inglés</div>
+      <div><span class="k">Fecha límite</span><span class="red">31 de mayo</span></div>
+      <div><span class="k">Nota de corte</span><span class="pending">No aplica: admisión por examen</span></div>
+    </div>
+    <div class="desc">
+      <p>Los médicos generales se ocupan de la estructura y función del cuerpo humano, la descripción de enfermedades, las terapias y la investigación aplicada. Diagnostican y tratan lesiones y enfermedades, siendo parte integral de la atención y la prevención médicas.</p>
+      <p>Tras su graduación, un médico general puede acceder a un programa de formación especializada o a un programa de doctorado en investigación médica. Los médicos trabajan principalmente en entornos clínicos, como consultorios médicos, hospitales y clínicas; mientras que las opciones no clínicas incluyen instituciones de investigación, el sistema de salud pública o incluso la administración sanitaria.</p>
+      <p><b>Año 1 y 2:</b> El módulo teórico: abarca las disciplinas básicas: química médica, ciencias celulares, biofísica, biología molecular y celular, anatomía, histología, embriología y fisiología. El año preclínico</p>
+      <p><b>Año 3:</b> abarca patología, fisiopatología, microbiología e inmunología. El módulo clínico</p>
+      <p><b>Años 4 y 5:</b> abarca todo el espectro de disciplinas clínicas, impartidas en rotaciones de bloques en grupos reducidos. A lo largo de la formación médica se imparten asignaturas basadas en ciencias del comportamiento (p. ej., Introducción a la práctica médica, Ética, Psicología médica, etc.).</p>
+      <p><b>Año 6:</b> El último año de la formación médica, es el año de prácticas, que se centra en las principales disciplinas clínicas: medicina interna, cirugía, pediatría, ginecología y obstetricia, neurología y psiquiatría. Además, existen pequeños bloques que abarcan medicina transfusional, infectología, urgencias y medicina familiar.</p>
+      <p>La tesis médica se tramita formalmente durante el último año de la formación. El tema de la tesis debe declararse a más tardar al inicio del año de prácticas y entregarse a mediados del curso escolar (enero). Sin embargo, animamos a nuestros estudiantes a declarar el tema de su tesis con antelación, y les ofrecemos oportunidades para que apliquen su experiencia y resultados de investigación a sus tesis.</p>
+      <p>La formación médica completa se completa con exámenes estatales escritos y orales. El examen escrito es coordinado por el Comité Nacional de Exámenes Estatales. Los exámenes estatales orales se realizan ante un comité compuesto por instructores y examinadores de renombre en cada una de las principales materias clínicas del año de prácticas.</p>
+    </div>
+    <div class="sub">Puntos positivos de este grado</div>
+    <ul class="arrow">
+      <li>Esta Universidad de encuentra en la capital, Budapest. Lleva formando a estudiantes de Medicina desde hace más de 250 años, lo que la convierte en una de las universidades de Medicina más antigua de toda Hungría.</li>
+      <li>Desde el año 1989 llevan impartiendo programas universitarios en inglés. Los graduados de esta universidad son muy valorados en el mercado laboral del resto del mundo, como en USA, Japón e Israel, donde han obtenido buenos resultados en los exámenes de licencia correspondientes de cada país.</li>
+      <li>Las prácticas de laboratorio se realizan en grupos reducidos, lo que permite una relación más estrecha entre alumno-profesor.</li>
+      <li>La Universidad Semmelweis es uno de los proveedores de atención médica más grandes de Hungría; sus cuatro centros clínicos albergan casi 40 departamentos donde la atención al paciente, la educación y la investigación van de la mano.</li>
+    </ul>
+    <div class="sub">Costes</div>
+    <div class="costs"><ul>
+      <li><b>Grado en medicina: 9,100€ semestre – 18,200€ año</b></li>
+      <li><b>Proceso de Admisión (examen): 350€</b> — La paga del proceso de admisión se paga al momento de la solicitud.</li>
+      <li><b>Matricula: 200€</b> — La paga de matrícula se paga junto con la matrícula después de la admisión</li>
+      <li><b>Depósito: 1,730€</b>, que se deducirá de la matrícula del primer semestre. Los solicitantes admitidos en la universidad deben pagar un depósito no reembolsable dentro de los 14 días posteriores a la notificación de admisión.</li>
+      <li><b>Alojamiento: 200-450€ mes (aprox)</b></li>
+    </ul></div>
+    <div class="res">
+      <a href="https://www.youtube.com/watch?v=yh7VhT9t_l4" target="_blank" rel="noopener">▶ Video de la universidad</a>
+    </div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <h4>Requisitos académicos</h4>
+        <p>Certificado de finalización de estudios secundarios (o equivalente) expedido por un centro de enseñanza secundaria acreditado. Se debe indicar el número de registro de los documentos. Quienes aún no hayan recibido dicho certificado pueden presentar su solicitud y realizar el examen de ingreso. La fecha límite definitiva para subir el certificado de finalización de estudios es el 21 de agosto.</p>
+        <h4>Requisitos de inglés</h4>
+        <p>La universidad no exige una certificación de idioma. El nivel de inglés del solicitante se evalúa mediante exámenes escritos y una entrevista. El solicitante debe demostrar un nivel intermedio-alto de inglés. Además de lo mencionado anteriormente, también se requieren conocimientos básicos de inglés biomédico para aprobar el examen de admisión. Esto se refiere a la terminología utilizada en ciencias naturales como la biología y la química.</p>
+        <div class="deadline">📅 Fecha límite para matrícula: <span class="red">31 de mayo</span><br>Respuesta admisión: 2-3 semanas después de realizar los exámenes de acceso</div>
+        <h4>Proceso de selección</h4>
+        <p>*Hay un examen escrito y una entrevista oral. Los exámenes se realizarán regularmente, una o dos veces por semana, desde principios de marzo hasta finales de junio. Las fechas y horas exactas se comunicarán a los solicitantes que hayan presentado su(s) solicitud(es) a través del sistema de solicitud en línea de la Universidad. Los detalles finales y las instrucciones sobre cada examen específico se enviarán a los solicitantes que se hayan inscrito para el mismo.</p>
+        <ol>
+          <li>La parte escrita del <span class="red">examen (online)</span> de admisión a la Universidad Semmelweis se realiza a través de la interfaz en línea de Moodle. Los solicitantes pueden realizar las pruebas en línea desde sus ordenadores.<br>El examen escrito es una prueba en línea de Biología Médica, Química Médica, Inglés General e Inglés Biomédico. Cada parte consta de 20 preguntas</li>
+          <li>Parte oral: entrevista de 20-30 minutos con un profesor de la universidad sobre qué te motiva a estudiar medicina y relacionadas.<br>Esta entrevista personal, que se centra en la actitud profesional, la afinidad y la motivación del solicitante hacia las ciencias médicas, así como en sus habilidades de comunicación en inglés, incluye un examen oral para evaluar sus conocimientos en las disciplinas mencionadas.<br>Las entrevistas, incluido el examen oral, se realizarán después de las pruebas escritas. Se realizarán presencialmente o en línea a través de la plataforma Zoom. Se notificará oportunamente a los solicitantes sobre la modalidad presencial o en línea de cada entrevista para que puedan prepararse.</li>
+        </ol>
+        <p><a href="https://semmelweis.hu/admission/process/entrance-exam-medicine-dentistry-and-pharmaceutical-sciences/" target="_blank" rel="noopener">Mas información sobre los exámenes, contenido y tests de prueba</a></p>
+        <ul>
+          <li>Los solicitantes deben inscribirse para los exámenes de admisión tras presentar una solicitud válida (y abonar la tasa de admisión). Las inscripciones solo pueden cancelarse antes de la fecha límite de inscripción para el examen en cuestión. La ausencia de un solicitante registrado en el examen de admisión no se considera una cancelación de la inscripción, sino una presentación sin resultado.</li>
+          <li>El Comité de Admisiones de la Universidad evalúa el desempeño de los solicitantes en los exámenes de admisión. El Comité toma decisiones sobre la admisión basándose en las habilidades, conocimientos y actitudes, evaluados a partir del desempeño en el examen de admisión y en el historial académico de los solicitantes, reflejado en los documentos adjuntos a sus solicitudes. También se consideran los objetivos estratégicos de la Universidad, incluyendo los relativos a la diversidad geográfica y cultural y el equilibrio de género.</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <!-- PÉCS -->
+  <article class="card" id="card-pecs">
+    <div class="card-head">
+      <div>
+        <a class="card-title" href="https://international.pte.hu/study-programs/general-medicine-english" target="_blank" rel="noopener">Grado en Medicina <span class="ico">🖱️</span></a>
+        <div class="card-uni">University of Pécs · Pécs</div>
+        <div class="rank-wrap"><span class="rank-label">Ranking de la universidad:</span>
+          <span class="rbadge none">No aparece en el ranking de Shanghái</span>
+        </div>
+      </div>
+      <div class="diff m">Dificultad media<small>Examen online + entrevista · 180 plazas 26/27</small></div>
+    </div>
+    <div class="meta">
+      <div><span class="k">Ciudad</span>Pécs (156.000 habitantes)<br><button class="map-btn" onclick="scrollToMap('hu','map-hu')">🗺️ Ver mapa</button></div>
+      <div><span class="k">Duración</span>6 años (360 ECTS)</div>
+      <div><span class="k">Coste</span>€16,750 año</div>
+      <div><span class="k">Idioma</span>Inglés</div>
+      <div><span class="k">Fecha límite</span><b class="red">30 junio</b></div>
+      <div><span class="k">Nota de corte</span><span class="pending">No aplica: admisión por examen</span></div>
+    </div>
+    <div class="desc">
+      <p>El plan de estudios de medicina general en Pécs está diseñado para sentar las bases sobre las que el futuro médico pueda desarrollar sus conocimientos médicos en una profesión en constante evolución. El programa de formación consta de seis años de estudios preclínicos y clínicos (diez semestres y un año de rotaciones clínicas).</p>
+      <p>El plan de estudios se ha diseñado con la convicción de que la experiencia directa con los pacientes ya sea en la cama del paciente o en el quirófano, es fundamental para una sólida formación médica. En el primer módulo, o módulo básico, los estudiantes se familiarizan con la estructura y las funciones del cuerpo humano sano.</p>
+      <p>En el segundo, módulo preclínico, se estudian la formación y las características de los procesos patológicos y se familiarizan con las habilidades básicas de exploración del paciente.</p>
+      <p>En el módulo clínico, se enseñan las enfermedades específicas y se desarrollan las habilidades diagnósticas y terapéuticas de los estudiantes. La mayoría de estos estudios son de carácter práctico y se realizan principalmente en las salas. La rotación clínica consiste en un año completo de prácticas en las salas. Los estudiantes realizan principalmente actividades médicas bajo la supervisión de los profesores.</p>
+      <p>Todos los países de la Unión Europea y varios otros países (Noruega, EE.UU., Canadá, Israel, etc.) reconocen el diploma expedido por la Facultad de Medicina.</p>
+    </div>
+    <div class="sub">Puntos positivos de este grado</div>
+    <ul class="arrow">
+      <li>Es la universidad más antigua de Hungría (1367)</li>
+      <li>Es una de las universidades más prestigiosas de Hungría y cuenta con más de 35 años de experiencia en educación internacional con más de 80 programas universitarios en inglés.</li>
+      <li>El Hospital Clínico de la universidad tiene una capacidad de aproximadamente 1.350 camas. El “Centro Universitario del Corazón” es el más actualizado y mejor equipado departamento médico en Hungría.</li>
+      <li>La universidad tiene aproximadamente 5000 estudiantes internacionales y se encuentra en una de las ciudades más amigables, multiculturales y abiertas de Hungría.</li>
+    </ul>
+    <div class="sub">Costes</div>
+    <div class="costs"><ul>
+      <li><b>Grado en Medicina: €16,750 año</b></li>
+      <li><b>Otro:</b>
+        <ul>
+          <li><b>Costo de Inscripción examen: 250$</b></li>
+          <li><b>Application fee: USD 200$</b></li>
+          <li><b>Registration fee: USD 220$</b></li>
+          <li><b>Alojamiento: 150-300€ mes (aprox)</b></li>
+        </ul>
+      </li>
+    </ul></div>
+    <div class="res">
+      <a href="https://www.youtube.com/watch?v=pVoezwwdJGc" target="_blank" rel="noopener">▶ Video de la universidad</a>
+      <a href="https://admissions.medschool.pte.hu/general-medicine" target="_blank" rel="noopener">📄 Brochure y Curriculum</a>
+    </div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <h4>Requisitos académicos</h4>
+        <ul>
+          <li>Tener un diploma de bachillerato/transcripción oficial de calificaciones de la escuela secundaria (o un certificado provisional que acredite que se graduará durante el período de solicitud; por lo tanto, solo podrá presentarlo posteriormente, como máximo en el momento de la matrícula) con las mejores calificaciones posibles en Química, <span class="red">Física</span> y Biología.</li>
+          <li>Las admisiones se basan íntegramente en los resultados de los exámenes de ingreso, no hay problema si el estudiante no cursa biología o química en su último año de estudios. De todas formas, deberá presentar su diploma una vez obtenido, pero no se tienen en cuenta las calificaciones ni las asignaturas.</li>
+          <li>Aprobar un examen de admisión complejo (oral y escrito) (posibilidad de realizar exámenes en línea).</li>
+        </ul>
+        <h4>Requisitos de inglés</h4>
+        <p><b>Tener un nivel de inglés B2 (intermedio alto).</b> No es necesario presentar ningún certificado oficial que acredite el nivel de idioma.</p>
+        <div class="deadline">📅 Deadline matrícula: <b class="red">30 junio</b></div>
+        <h4>Proceso de selección: 180 plazas 26/27</h4>
+        <ul>
+          <li>Una vez recibido el pago de la matrícula, y los documentos subidos a la plataforma comenzaremos a evaluar tu solicitud y te invitaremos al examen de admisión o a una entrevista por Skype.</li>
+          <li>Si apruebas el examen de admisión o la entrevista por Skype, recibirás la Carta de Admisión Condicional y una notificación para el pago de la matrícula.</li>
+          <li>Una vez recibido el pago de la matrícula, te emitiremos la Carta de Admisión y podrás empezar a organizar tu viaje a Pécs.</li>
+        </ul>
+        <h4><a class="red" href="https://admissions.medschool.pte.hu/application-about-the-exam" target="_blank" rel="noopener">Examen (online):</a></h4>
+        <ul>
+          <li>Los exámenes de admisión en 2026 se realizarán principalmente en línea. La entrevista de admisión se podrá realizar entre el 4 de marzo y el 15 de julio de 2026.</li>
+          <li>Los exámenes constan de una parte escrita en línea y una entrevista oral a través de Zoom o MS Teams. La parte escrita se realiza en la plataforma de exámenes de la universidad, a la que solo se puede acceder mediante enlaces individuales enviados por correo electrónico a cada candidato antes del examen.</li>
+          <li><b>Parte escrita</b>: La parte escrita incluye pruebas de opción múltiple en Biología (20 preguntas), Química (20 preguntas), Inglés General (40 preguntas) e Inglés Médico (20 preguntas). <a href="https://admissions.medschool.pte.hu/application-entrance-exam-topics" target="_blank" rel="noopener">Contenido examen</a></li>
+          <li><b>Parte oral</b>: La parte oral consiste en una entrevista personal de 20 a 30 minutos con un profesor universitario sobre cuestiones relacionadas con la medicina y su motivación. La entrevista oral es obligatoria y puede realizarse en línea a través de Zoom o Ms Teams, presencialmente en Pécs, Budapest o en el extranjero durante un examen de admisión organizado por la Facultad de Medicina o sus representantes autorizados.</li>
+        </ul>
+        <ul>
+          <li>Tenga en cuenta que, en caso de no aprobar el examen de admisión, solo podrá repetirlo dos veces. También tenga en cuenta que, debido a las limitaciones de capacidad y tiempo, en el caso de las solicitudes para el Stipendium Hungaricum, solo podrá presentarse una vez al examen. Tenga en cuenta que, incluso en caso de repetir el examen de admisión, solo debe completar y enviar su solicitud en línea una vez antes de la primera convocatoria. Registraremos en nuestro sistema sus tres máximos de solicitudes de examen con el mismo número de solicitud.</li>
+          <li>Está estrictamente prohibido el uso de teléfonos móviles, relojes inteligentes o cualquier otro dispositivo electrónico durante cualquier parte del examen. Cualquier incumplimiento de esta norma puede resultar en la cancelación de sus calificaciones, la expulsión del examen o la prohibición de presentarse a futuras convocatorias.</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <div class="map-wrap" id="map-hu"><h3 style="margin-bottom:10px">Mapa de universidades · Hungría</h3><div class="map" id="leaflet-hu"></div></div>
+</section>
+
+<!-- =================== REPÚBLICA CHECA =================== -->
+<section class="panel" id="panel-cz">
+  <div class="box country-intro">
+    <span class="flag big cz"><span></span><span></span><span></span></span>
+    <div>
+      <h2>República Checa</h2>
+      <div class="country-meta">
+        <span class="chip">Matrícula: <b>16.100 € – 24.250 € / año</b></span>
+        <span class="chip">Alojamiento: <b>200 – 500 € (aprox.)</b></span>
+      </div>
+      <p class="country-text">Las cinco opciones de este país son facultades de Charles University. Abajo tienes la información común a todas ellas.</p>
+    </div>
+  </div>
+
+  <div class="notice" id="cz-charles" style="scroll-margin-top:calc(var(--hdr) + 16px)">
+    <h3>⚠️ Charles University – información común a todas las facultades</h3>
+    <p>*<a href="https://cuni.cz/UKEN-1162.html" target="_blank" rel="noopener">Charles University</a> tiene 5 facultades en Republica Checa 3 en Praga, 1 en Pilsen y uno en Hradec Králové. Si solicita admisión en otras facultades de la Universidad, deberá presentar sus solicitudes por separado. El enlace al formulario de solicitud se publicará <a href="https://cuni.cz/UKEN-1162.html" target="_blank" rel="noopener">aquí</a> en cuanto se abra el sistema de solicitud el 1 de diciembre de 2025.</p>
+    <ul>
+      <li><b>Ciudad (diferentes ubicaciones):</b>
+        <ul>
+          <li>First, Second y Third Faculty of Medicine: Prague (1.309.000 habitantes)</li>
+          <li>Faculty of Medicine Pilsen (171.000 habitantes)</li>
+          <li>Faculty of Medicine Hradec Králové (92.000 habitantes)</li>
+        </ul>
+      </li>
+      <li><b>Duración:</b> 6 años (360 ECTS) – todas las facultades</li>
+      <li><b>Ranking:</b> 1ª nacional y 401-500 en el mundo según el (<a href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">Ranking Shanghái</a>) · #151-200 en el mundo de grados de Medicina según (<a href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">Ranking Shanghái</a>)</li>
+      <li><b>Requisitos académicos generales todas las facultades:</b>
+        <ul>
+          <li>Haber completado los estudios de educación secundaria antes de acceder al primer curso de un programa de Grado (Bachelor’s) o de un programa de Máster de ciclo largo.</li>
+          <li>Aprobar examen de acceso* (más abajo) muy probable hay que realizar un proceso de verificación del título para cada matricula.</li>
+          <li>Cada facultad tiene su propio matricula y examen.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <!-- LF1 -->
+  <article class="card" id="card-cuni-lf1">
+    <div class="card-head">
+      <div>
+        <a class="card-title" href="https://en.lf1.cuni.cz/" target="_blank" rel="noopener">Grado en Medicina <span class="ico">🖱️</span></a>
+        <div class="card-uni">First Faculty of Medicine, Charles University · Praga</div>
+        <div class="rank-wrap"><span class="rank-label">Ranking de la universidad:</span>
+          <a class="rbadge" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">#401-500 mundial</a>
+          <a class="rbadge" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">1ª de República Checa</a>
+          <a class="rbadge gold" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">Medicina: #151-200 mundial</a>
+        </div>
+      </div>
+      <div class="diff vh">Dificultad muy alta<small>Examen presencial en Praga + MMI</small></div>
+    </div>
+    <div class="meta">
+      <div><span class="k">Ciudad</span>Praga (1.309.000 habitantes)<br><button class="map-btn" onclick="scrollToMap('cz','map-cz')">🗺️ Ver mapa</button></div>
+      <div><span class="k">Duración</span>6 años (360 ECTS)</div>
+      <div><span class="k">Coste</span>24,250 €/ año</div>
+      <div><span class="k">Idioma</span>Inglés</div>
+      <div><span class="k">Fecha límite</span><span class="red">30 de abril</span></div>
+      <div><span class="k">Plazas</span><span class="pending">Pendiente</span></div>
+    </div>
+    <div class="desc"><p><span class="pending">Descripción del grado pendiente: el informe no incluye una descripción del plan de estudios de esta facultad.</span></p></div>
+    <div class="sub">Puntos fuertes First Faculty of Medicine Charles University</div>
+    <ul class="arrow">
+      <li>Extensa tradición histórica y prestigio: Es la facultad médica más antigua de Europa Central (fundada en 1348), con una reputación muy consolidada tanto en Europa como globalmente.</li>
+      <li>Amplia base clínica y hospitales asociados: Sus estudiantes entrenan en múltiples hospitales importantes de Praga, lo que ofrece variedad y volumen clínico.</li>
+      <li>Programas en Medicina y Odontología: Ofrece tanto Medicina General como Odontología con reconocimiento internacional.</li>
+      <li>Rankings y reconocimiento: Frecuentemente clasificada entre el top 1 % de facultades de medicina del mundo y con fuerte reputación académica (muy competitiva).</li>
+      <li>Investigación y enfoque científico sólido: Las actividades de investigación y la calidad docente están muy bien valoradas, con grandes oportunidades para estudiantes interesados en ciencia médica y publicaciones.</li>
+    </ul>
+    <div class="sub">Costes</div>
+    <div class="costs"><ul>
+      <li><b>Costo de Inscripción: 285€</b></li>
+      <li><b>Coste grado: 24,250 €/ año</b></li>
+      <li><b>Alojamiento: 200-500€ aprox.</b></li>
+    </ul></div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <p>Requisitos académicos: ver la información común de Charles University al principio de esta pestaña.</p>
+        <div class="deadline">📅 Fecha límite para matrícula: <span class="red">30 de abril</span><br>Confirmar admisión antes del 15/7 <a href="https://cuni.cz/UKEN-593-version1-formy_overeni_abecedni_seznam_statu_ss.pdf" target="_blank" rel="noopener">* proceso de verificación del titulo</a></div>
+        <h4>Proceso de selección</h4>
+        <ul>
+          <li>Una vez enviada tu solicitud y pagada la tarifa, ¡es hora de empezar a prepararte! <a href="https://en.lf1.cuni.cz/how-to-prepare-for-entrance-exams" target="_blank" rel="noopener">Consulta los materiales preparatorios y los ejemplos de preguntas para ayudarte.</a></li>
+          <li>El examen de admisión es el principal requisito de admisión. Para el curso académico 2026/2027, no se requieren certificados de dominio del inglés ni una declaración personal.</li>
+          <li>Proceso de selección: <b class="red">examen presencial en Praga (escrito)</b>
+            <ul>
+              <li>Fecha examen: 25 May 2027 Written Examination (MCQ) Multiple-choice test in Biology, Chemistry, and General Science
+                <ul>
+                  <li>Formato en papel</li>
+                  <li>Tiempo límite: 90 minutos</li>
+                  <li>Preguntas de opción múltiple en cada área temática</li>
+                  <li>Se otorga un punto por cada respuesta correcta</li>
+                  <li>Sin calificación negativa</li>
+                  <li>Total: 75 puntos</li>
+                  <li>Cada área temática vale 25 puntos</li>
+                </ul>
+              </li>
+              <li>Los exámenes se basan en el formato de Mejor Respuesta Única (SBA), donde cada pregunta tiene varias opciones posibles, pero solo una respuesta claramente mejor y correcta. Este formato fomenta el pensamiento crítico y es ampliamente utilizado.</li>
+            </ul>
+          </li>
+          <li>Examen Oral (MMI) Mini Entrevistas Múltiples (solo si has superado el examen escrito)
+            <ul>
+              <li>Realizado en línea</li>
+              <li>mini entrevistas consecutivas</li>
+              <li>Duración de 10 minutos cada una</li>
+              <li>Cada estación se evalúa individualmente</li>
+              <li>Máximo 20 puntos por estación</li>
+              <li>100 puntos en total</li>
+            </ul>
+          </li>
+          <li>Los MMI están diseñados para evaluar diversas habilidades y cualidades esenciales para futuros profesionales de la medicina, incluyendo:
+            <ul>
+              <li>Pensamiento crítico e interpretación de la información</li>
+              <li>Juego de roles en situaciones relevantes para estudiantes de medicina de primer año</li>
+              <li>Cálculos básicos en un contexto clínico o de resolución de problemas</li>
+              <li>Pensamiento creativo y adaptabilidad</li>
+              <li>Motivación para estudiar medicina</li>
+              <li>Logros previos, conocimientos relevantes y experiencia práctica. Cada estación de entrevista es calificada de forma independiente por evaluadores capacitados.</li>
+            </ul>
+          </li>
+        </ul>
+        <p>* Nota: Solo los puntos de la segunda ronda (MMI) determinan la decisión final de admisión. Los puntos de las partes escrita y oral no se suman.</p>
+      </div>
+    </details>
+  </article>
+
+  <!-- LF2 -->
+  <article class="card" id="card-cuni-lf2">
+    <div class="card-head">
+      <div>
+        <a class="card-title" href="https://www.lf2.cuni.cz/en" target="_blank" rel="noopener">Grado en Medicina <span class="ico">🖱️</span></a>
+        <div class="card-uni">Second Faculty of Medicine, Charles University · Praga</div>
+        <div class="rank-wrap"><span class="rank-label">Ranking de la universidad:</span>
+          <a class="rbadge" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">#401-500 mundial</a>
+          <a class="rbadge" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">1ª de República Checa</a>
+          <a class="rbadge gold" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">Medicina: #151-200 mundial</a>
+        </div>
+      </div>
+      <div class="diff vh">Dificultad muy alta<small>Examen presencial en Praga + entrevista · 90 plazas 26/27</small></div>
+    </div>
+    <div class="meta">
+      <div><span class="k">Ciudad</span>Praga (1.309.000 habitantes)<br><button class="map-btn" onclick="scrollToMap('cz','map-cz')">🗺️ Ver mapa</button></div>
+      <div><span class="k">Duración</span>6 años (360 ECTS)</div>
+      <div><span class="k">Coste</span>approximately €17,000–18,000</div>
+      <div><span class="k">Idioma</span>Inglés</div>
+      <div><span class="k">Fecha límite</span><span class="red">30 de abril</span></div>
+      <div><span class="k">Plazas</span>90 plazas 26/27</div>
+    </div>
+    <div class="desc"><p><span class="pending">Descripción del grado pendiente: el informe no incluye una descripción del plan de estudios de esta facultad.</span></p></div>
+    <div class="sub">Puntos Fuertes de Second Faculty of Medicine Charles University</div>
+    <ul class="arrow">
+      <li>Ambiente más personalizado: Tamaño más reducido y ratio alumno-profesor típicamente mejor, lo cual favorece un apoyo más cercano.</li>
+      <li>Hospital universitario Motol: Su base clínica principal es el Motol University Hospital, uno de los hospitales más grandes de Europa, lo que permite formación práctica desde etapas tempranas.</li>
+      <li>Enfoque práctico y clínico: La formación incorpora práctica clínica desde años iniciales y suele enfocarse más rápidamente en casos reales.</li>
+      <li>Preparación para la práctica médica real: Los estudiantes tienen más contacto con pacientes y experiencia hospitalaria intensa.</li>
+    </ul>
+    <div class="sub">Costes</div>
+    <div class="costs"><ul>
+      <li><b>Costes: (approximately €17,000–18,000)</b></li>
+      <li><b>Costo de Inscripción: 103€</b></li>
+      <li><b>Alojamiento: 200-500€ aprox.</b></li>
+    </ul></div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <p>Requisitos académicos: ver la información común de Charles University al principio de esta pestaña.</p>
+        <div class="deadline">📅 Fecha límite para matrícula: <span class="red">30 de abril</span><br>Confirmar admisión antes del 15/7<br>Antes del 31 agosto subir resultados de estudios académicos: <a href="https://www.lf2.cuni.cz/en/applicants/how-to-apply/assessment-of-foreign-secondary-and-tertiary-education-in-the-admissions" target="_blank" rel="noopener">más información para verificación</a></div>
+        <h4>Proceso de selección: 90 plazas 26/27</h4>
+        <ul>
+          <li>Una vez enviada tu solicitud y pagada la tarifa, ¡es hora de empezar a prepararte!</li>
+          <li>El examen de admisión es el principal requisito de admisión. Para el curso académico 2026/2027, no se requieren certificados de dominio del inglés ni una declaración personal.</li>
+          <li>Proceso de selección: <b class="red">examen presencial en Praga (escrito)</b></li>
+          <li>Fecha de examen: 3 June 2027
+            <ul>
+              <li>El examen de admisión consta de dos partes: una prueba escrita de opción múltiple y una entrevista.</li>
+              <li>Mas información del examen <a href="https://www.lf2.cuni.cz/en/applicants/how-to-apply/entrance-exam" target="_blank" rel="noopener">https://www.lf2.cuni.cz/en/applicants/how-to-apply/entrance-exam</a></li>
+              <li><b>Primera parte: Prueba de opción múltiple</b>
+                <ul>
+                  <li>Los solicitantes realizan una prueba escrita de opción múltiple en Biología, Física, Química (3 x 20 preguntas) y Lógica (15 preguntas), correspondiente al currículo estándar de secundaria. Los temas de la prueba de admisión y los ejemplos de las preguntas están disponibles en nuestra página web.</li>
+                  <li>Los solicitantes disponen de 90 minutos para completar la prueba. Cada pregunta de Biología, Física y Química tiene cuatro posibles respuestas, a diferencia de Lógica, que solo tiene una respuesta correcta. Se otorgan tres puntos si se seleccionan todas las respuestas correctas y se dejan todas las incorrectas sin seleccionar. No se otorgan puntos si hay una discrepancia entre la selección final y la respuesta correcta.</li>
+                  <li>La puntuación total de la prueba escrita es de 225. Las pruebas escritas completadas se califican de forma anónima.</li>
+                  <li><a href="https://www.lf2.cuni.cz/en/applicants/topics-examples-of-the-entrance-test" target="_blank" rel="noopener">Contenido y ejemplos del examen</a></li>
+                </ul>
+              </li>
+              <li><b>Segunda parte: Entrevista</b>
+                <ul>
+                  <li>Los solicitantes con los mejores resultados en el examen, según la decisión del decano, serán convocados a una entrevista.</li>
+                  <li>Los comités examinadores están compuestos por tres profesores. Se espera que los solicitantes seleccionados demuestren interés en el campo de estudio, capacidad para debatir temas relacionados con la medicina y capacidad para defender sus opiniones. Los solicitantes sortean al azar dos preguntas o temas de debate por los que se puede obtener hasta 90 puntos.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <!-- LF3 -->
+  <article class="card" id="card-cuni-lf3">
+    <div class="card-head">
+      <div>
+        <a class="card-title" href="https://www.lf3.cuni.cz/3LFEN-1.html" target="_blank" rel="noopener">Grado en Medicina <span class="ico">🖱️</span></a>
+        <div class="card-uni">Third Faculty of Medicine, Charles University · Praga</div>
+        <div class="rank-wrap"><span class="rank-label">Ranking de la universidad:</span>
+          <a class="rbadge" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">#401-500 mundial</a>
+          <a class="rbadge" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">1ª de República Checa</a>
+          <a class="rbadge gold" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">Medicina: #151-200 mundial</a>
+        </div>
+      </div>
+      <div class="diff vh">Dificultad muy alta<small>Examen presencial en Praga + entrevista · 90 plazas 26/27</small></div>
+    </div>
+    <div class="meta">
+      <div><span class="k">Ciudad</span>Praga (1.309.000 habitantes)<br><button class="map-btn" onclick="scrollToMap('cz','map-cz')">🗺️ Ver mapa</button></div>
+      <div><span class="k">Duración</span>6 años (360 ECTS)</div>
+      <div><span class="k">Coste</span>17.969 €</div>
+      <div><span class="k">Idioma</span>Inglés</div>
+      <div><span class="k">Fecha límite</span><span class="red">30 de abril</span></div>
+      <div><span class="k">Plazas</span>90 plazas 26/27</div>
+    </div>
+    <div class="desc"><p><span class="pending">Descripción del grado pendiente: el informe no incluye una descripción del plan de estudios de esta facultad.</span></p></div>
+    <div class="sub">Puntos fuertes de Third Faculty of Medicine Charles University</div>
+    <ul class="arrow">
+      <li>Currículo moderno e integrado: Su enfoque educativo está basado en módulos integrados que combinan materias relacionadas (no sólo teoría separada), favoreciendo una comprensión más holística del proceso médico.</li>
+      <li>Contacto clínico desde el primer año: Los estudiantes interactúan con pacientes y escenarios prácticos desde los primeros años, lo que acelera la adquisición de habilidades clínicas.</li>
+      <li>Internacionalización y enfoque innovador: Normalmente es vista como favorable para estudiantes internacionales por su estilo de enseñanza más parecido a modelos occidentales.</li>
+      <li>Formación en habilidades suaves y éticas: Además de conocimientos médicos, se hace hincapié en comunicación, razonamiento clínico y trabajo en equipo.</li>
+    </ul>
+    <div class="sub">Costes</div>
+    <div class="costs"><ul>
+      <li><b>Costes: 17.969 €.</b></li>
+      <li><b>Costo de Inscripción: 40€ (antes del 15 abril)</b></li>
+      <li><b>Alojamiento: 200-500€ aprox.</b></li>
+    </ul></div>
+    <div class="res">
+      <a href="https://youtu.be/ItEX2rkmexs" target="_blank" rel="noopener">▶ Video</a>
+    </div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <p>Requisitos académicos: ver la información común de Charles University al principio de esta pestaña.</p>
+        <div class="deadline">📅 Fecha límite para matrícula: <span class="red">30 de abril</span><br>Confirmar admisión antes del 15/7: <a href="https://www.lf2.cuni.cz/en/applicants/how-to-apply/assessment-of-foreign-secondary-and-tertiary-education-in-the-admissions" target="_blank" rel="noopener">más información para verificación</a></div>
+        <h4>Proceso de selección: 90 plazas 26/27</h4>
+        <ul>
+          <li>Una vez enviada tu solicitud y pagada la tarifa, ¡es hora de empezar a prepararte!</li>
+          <li>Una vez que la facultad procese tu solicitud, elegirás la fecha exacta de tu examen.
+            <ul><li>Espera la convocatoria para el examen de admisión con más detalles (debe hacerse aproximadamente un mes antes del examen).</li></ul>
+          </li>
+          <li>Examen: May 29th, 2026, (<span class="red">presencial en Prague)</span></li>
+          <li>El examen de admisión consta de dos partes: una prueba escrita de opción múltiple y una entrevista.
+            <ul>
+              <li>El examen escrito consta de dos partes: Biología y Química.</li>
+              <li>El examen se realiza electrónicamente en la computadora portátil u otro dispositivo del solicitante. Cada parte consta de 30 preguntas. En total, deberá responder 60 preguntas.</li>
+              <li>Cada pregunta tiene solo una respuesta correcta de 4 posibles.</li>
+              <li>Cada pregunta vale un punto; puede obtener de 0 a 60 puntos en la parte escrita del examen.</li>
+              <li>(El mínimo y el máximo de puntos posibles son: mínimo 0 - máximo 60).</li>
+              <li>El decano establecerá el mínimo de puntos para pasar a la segunda parte del examen basándose en los resultados de la primera parte de los exámenes de admisión.</li>
+              <li><a href="https://www.lf3.cuni.cz/3LFEN-819-version1-eng_2025_test.pdf" target="_blank" rel="noopener">Ejemplos y contenido</a></li>
+            </ul>
+          </li>
+          <li><b>Segunda parte: Entrevista</b>
+            <ul>
+              <li>interpretación de un texto de divulgación científica, visión general, capacidad de juicio independiente y habilidades de comunicación. La entrevista para la parte oral del examen de admisión tiene una duración total de 10 minutos (independientemente del número de preguntas). Los solicitantes se evalúan según los siguientes criterios:</li>
+              <li>En el circuito de texto:
+                <ul>
+                  <li>Cantidad de información (1-5 puntos)</li>
+                  <li>Presentación concisa y lógica de las ideas (1-5 puntos)</li>
+                  <li>Síntesis de ideas e integración en el contexto general (1-5 puntos)</li>
+                  <li>Capacidad de debate (1-5 puntos)</li>
+                  <li>Cultura oratoria (1-5 puntos)</li>
+                </ul>
+              </li>
+              <li>En el circuito de entrevistas:
+                <ul>
+                  <li>Confianza, franqueza y apertura (1-5 puntos)</li>
+                  <li>Sensibilidad interpersonal (1-5 puntos)</li>
+                  <li>Orientación a la tarea (1-5 puntos)</li>
+                  <li>Tolerancia a fenómenos vagos (1-5 puntos)</li>
+                  <li>Forma de pensar (1-5 puntos)</li>
+                  <li>Interés y motivación por el estudio (1-5 puntos)</li>
+                </ul>
+              </li>
+              <li>Otro elemento es la Recomendación (1-7 puntos), es decir, una recomendación individual para la admisión de la solicitante formulada por cada evaluador. La evaluación de la parte oral se basa en la impresión general, incluyendo la respuesta a la pregunta sobre la motivación del solicitante para estudiar.</li>
+            </ul>
+          </li>
+        </ul>
+        <p>*La puntuación mínima y máxima posible es: mínimo 12 - máximo 62. El decano de la facultad determina la puntuación requerida para la admisión en función del número previsto de admisiones. El conjunto de conocimientos requeridos en las asignaturas mencionadas corresponde al programa educativo marco de los centros de bachillerato de la República Checa.</p>
+        <p>El programa de estudios se imparte sin especialización (de acuerdo con el artículo 3, apartado 1, del Código de Procedimiento de Admisión para los Solicitantes de Charles University ).</p>
+      </div>
+    </details>
+  </article>
+
+  <!-- PILSEN -->
+  <article class="card" id="card-cuni-pilsen">
+    <div class="card-head">
+      <div>
+        <a class="card-title" href="https://lfp.cuni.cz/en/about-faculty/" target="_blank" rel="noopener">Grado en Medicina <span class="ico">🖱️</span></a>
+        <div class="card-uni">Faculty of Medicine, Charles University · Pilsen</div>
+        <div class="rank-wrap"><span class="rank-label">Ranking de la universidad:</span>
+          <a class="rbadge" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">#401-500 mundial</a>
+          <a class="rbadge" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">1ª de República Checa</a>
+          <a class="rbadge gold" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">Medicina: #151-200 mundial</a>
+        </div>
+      </div>
+      <div class="diff vh">Dificultad muy alta<small>Examen presencial en Pilsen · 105 plazas 26/27</small></div>
+    </div>
+    <div class="meta">
+      <div><span class="k">Ciudad</span>Pilsen (171.000 habitantes)<br><button class="map-btn" onclick="scrollToMap('cz','map-cz')">🗺️ Ver mapa</button></div>
+      <div><span class="k">Duración</span>6 años (360 ECTS)</div>
+      <div><span class="k">Coste</span>16,100€ / año</div>
+      <div><span class="k">Idioma</span>Inglés</div>
+      <div><span class="k">Fecha límite</span><span class="red">30 de abril</span></div>
+      <div><span class="k">Plazas</span>105 plazas 26/27</div>
+    </div>
+    <div class="desc"><p><span class="pending">Descripción del grado pendiente: el informe no incluye una descripción del plan de estudios de esta facultad.</span></p></div>
+    <div class="sub">Costes</div>
+    <div class="costs"><ul>
+      <li><b>Costes: grado 16,100€ / año</b></li>
+      <li><b>Costo de Inscripción: 38€</b></li>
+      <li><b>Alojamiento: 200-400€ aprox.</b></li>
+    </ul></div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <p>Requisitos académicos: ver la información común de Charles University al principio de esta pestaña.</p>
+        <div class="deadline">📅 Fecha límite para matrícula: <span class="red">30 de abril</span><br>Todos los documentos enviados antes del 31 agosto una vez admitido: <a href="https://lfp.cuni.cz/en/high-school-documents/" target="_blank" rel="noopener">proceso verificación</a></div>
+        <h4>Proceso de selección: 105 plazas 26/27</h4>
+        <ul>
+          <li>El examen de admisión es el principal requisito de admisión. Para el curso académico 2026/2027, no se requieren certificados de dominio del inglés ni una declaración personal.</li>
+          <li>Examen: <span class="red">Regular term of the entrance examination will be held in Pilsen in May/June 2026. (TBA)</span></li>
+          <li>El examen de admisión consiste en una prueba escrita de opción múltiple en Química, Biología y Física, en la forma actual. La Facultad es responsable de establecer el formato del examen. Consta de 75 preguntas, y cada asignatura tiene 25. Siempre hay una sola respuesta correcta, que se valora con 1 punto. No hay penalizaciones por errores. El requisito para ser admitido es aprobar el examen de admisión en Física, Química y Biología y obtener una puntuación determinada.</li>
+        </ul>
+        <p>El número mínimo de puntos necesarios para aprobar el examen de admisión se anunciará con suficiente antelación antes de la fecha de inicio del mismo.</p>
+        <p>Las pruebas son administradas y calificadas por un profesor universitario. No obstante, la admisión de los estudiantes es responsabilidad del Decano de la Facultad. Dependiendo del resultado del examen, quienes obtengan los resultados requeridos se matricularán en la Facultad de Medicina de Pilsen a finales de septiembre del mismo año.</p>
+        <p>Se informará a los solicitantes sobre la disponibilidad de los resultados en los días siguientes al examen de admisión. Los resultados se enviarán por correo electrónico.</p>
+        <p>Los estudiantes que no aprueben el examen de admisión no podrán volver a presentarse durante el mismo año académico.</p>
+        <p><a href="https://lfp.cuni.cz/en/faculty-of-medicine-in-pilsen/admission-procedure/#entrance-examination" target="_blank" rel="noopener">Contenido y ejemplos de los exámenes</a></p>
+      </div>
+    </details>
+  </article>
+
+  <!-- HRADEC KRÁLOVÉ -->
+  <article class="card" id="card-cuni-hk">
+    <div class="card-head">
+      <div>
+        <a class="card-title" href="https://www.lfhk.cuni.cz/LFHKEN-10.html" target="_blank" rel="noopener">Grado en Medicina <span class="ico">🖱️</span></a>
+        <div class="card-uni">Faculty of Medicine, Charles University · Hradec Králové</div>
+        <div class="rank-wrap"><span class="rank-label">Ranking de la universidad:</span>
+          <a class="rbadge" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">#401-500 mundial</a>
+          <a class="rbadge" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">1ª de República Checa</a>
+          <a class="rbadge gold" href="https://www.shanghairanking.com/universities/charles-university-in-prague" target="_blank" rel="noopener">Medicina: #151-200 mundial</a>
+        </div>
+      </div>
+      <div class="diff vh">Dificultad muy alta<small>Examen online + entrevista · 105 plazas 27/28</small></div>
+    </div>
+    <div class="meta">
+      <div><span class="k">Ciudad</span>Hradec Králové (92.000 habitantes)<br><button class="map-btn" onclick="scrollToMap('cz','map-cz')">🗺️ Ver mapa</button></div>
+      <div><span class="k">Duración</span>6 años (360 ECTS)</div>
+      <div><span class="k">Coste</span>16.335 €</div>
+      <div><span class="k">Idioma</span>Inglés</div>
+      <div><span class="k">Fecha límite</span><span class="red">30 de abril</span></div>
+      <div><span class="k">Plazas</span>105 plazas 27/28</div>
+    </div>
+    <div class="desc"><p><span class="pending">Descripción del grado pendiente: el informe no incluye una descripción del plan de estudios de esta facultad.</span></p></div>
+    <div class="sub">Costes</div>
+    <div class="costs"><ul>
+      <li><b>Costes: 16.335 €</b></li>
+      <li><b>Costo de Inscripción: 104€</b></li>
+      <li><b>Alojamiento: 200-400€ aprox.</b></li>
+    </ul></div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <p>Requisitos académicos: ver la información común de Charles University al principio de esta pestaña.</p>
+        <div class="deadline">📅 Fecha límite para matrícula: <span class="red">30 de abril</span><br>Todos los documentos enviados antes del 31 agosto una vez admitido (<a href="https://www.lfhk.cuni.cz/LFHKEN-286.html" target="_blank" rel="noopener">información verificación del título</a>)</div>
+        <h4>Proceso de selección: 105 plazas 27/28</h4>
+        <ul>
+          <li>El examen de admisión es el principal requisito de admisión. Para el curso académico 2027/2028, no se requieren certificados de dominio del inglés ni una declaración personal.</li>
+          <li>Fecha examen <span class="red">ONLINE:</span> 12. 5. 2027</li>
+          <li>El examen de admisión (realizado en inglés) se basa en una prueba escrita (opción múltiple) sobre los conocimientos del solicitante en ciencias básicas de Biología, Química, Física o Matemáticas, y una entrevista.
+            <ul>
+              <li>Los exámenes en línea son organizados por un proveedor externo, especializado en la prestación de diversos servicios educativos, incluyendo exámenes supervisados.</li>
+              <li>Enlace del proveedor para el perfil del solicitante en el entorno de evaluación: 23/ 4.</li>
+              <li>Reporte de problemas técnicos: hasta el 30 / 4.</li>
+              <li>Prueba escrita en línea: por confirmar (hora de Praga)</li>
+            </ul>
+          </li>
+          <li>Entrevista a través de MS Teams: por confirmar
+            <ul><li>El solicitante se inscribirá para la entrevista después de las 10:00. Consulte el manual aquí.</li></ul>
+          </li>
+          <li>Resultados: por confirmar: En <a href="https://www.sciolink.cz/zkousky/faculty-of-medicine-in-hradec-kralove" target="_blank" rel="noopener">este enlace</a> puede consultar la información actualizada sobre el examen en línea.</li>
+        </ul>
+        <p>*La fecha del examen de ingreso se determina con suficiente antelación para garantizar que tenga tiempo suficiente para tramitar su visa, que demora más de 3 meses.</p>
+      </div>
+    </details>
+  </article>
+
+  <div class="map-wrap" id="map-cz"><h3 style="margin-bottom:10px">Mapa de universidades · República Checa</h3><div class="map" id="leaflet-cz"></div></div>
+</section>
+
+<!-- =================== LITUANIA =================== -->
+<section class="panel" id="panel-lt">
+  <div class="box country-intro">
+    <span class="flag big lt"><span></span><span></span><span></span></span>
+    <div>
+      <h2>Lituania</h2>
+      <div class="country-meta">
+        <span class="chip">Matrícula: <b>12.600 € – 14.100 € / año</b></span>
+        <span class="chip">Alojamiento: <b>150 – 500 € / mes (aprox.)</b></span>
+      </div>
+      <p class="country-text">El informe no incluye un texto general sobre el país; los datos anteriores resumen las cifras de las dos universidades lituanas.</p>
+    </div>
+  </div>
+
+  <!-- LSMU -->
+  <article class="card" id="card-lsmu">
+    <div class="card-head">
+      <div>
+        <a class="card-title" href="https://lsmu.lt/en/" target="_blank" rel="noopener">Grado en Medicina <span class="ico">🖱️</span></a>
+        <div class="card-uni">Lithuanian University of Health Sciences (LSMU) · Kaunas</div>
+        <div class="rank-wrap"><span class="rank-label">Ranking de la universidad:</span>
+          <span class="rbadge none">No aparece en el ranking de Shanghái</span>
+        </div>
+      </div>
+      <div class="diff m">Dificultad media<small>Exenta de examen con Bachiller + Selectividad con un 7</small></div>
+    </div>
+    <div class="meta">
+      <div><span class="k">Ciudad</span>Kaunas (295.000 habitantes)<br><button class="map-btn" onclick="scrollToMap('lt','map-lt')">🗺️ Ver mapa</button></div>
+      <div><span class="k">Duración</span>6 años (360 ECTS)</div>
+      <div><span class="k">Coste</span>€12,600 años 1, 2 y 3 / €13,100 años 4, 5 y 6</div>
+      <div><span class="k">Idioma</span>Inglés</div>
+      <div><span class="k">Fecha límite</span><span class="red">6 julio</span></div>
+      <div><span class="k">Nota de corte</span>Exenta de examen con Selectividad con un 7</div>
+    </div>
+    <div class="desc">
+      <p>Los estudios comienzan con la "Introducción a la profesión", durante la cual se enseña la organización de los estudios, se introducen las metodologías de aprendizaje y los recursos universitarios, el sistema de organización y regulación de los estudios, y las competencias generales requeridas durante los estudios y en la práctica médica (liderazgo, trabajo en equipo, conocimiento de la situación, comunicación efectiva, etc.). Mediante la implementación de métodos de enseñanza avanzados y orientados al estudiante, se garantiza la preparación profesional para el trabajo práctico. Se anima a los estudiantes a participar activamente en el proceso de estudio. Mediante la aplicación del modelo de aprendizaje basado en problemas, los estudios se basan en el pensamiento lógico, la comprensión, el conocimiento práctico y el trabajo de investigación independiente. El material factual se presenta de forma concisa, se reduce la carga de trabajo de los estudiantes presenciales y se aumenta la proporción de estudios independientes y trabajo de investigación. A partir del cuarto año de estudios, los estudios se organizan analizando los casos clínicos más frecuentes en la práctica diaria, discutiendo soluciones y aprendiendo a transmitir información de manera eficiente. En el tercer año de estudios, se imparten los conocimientos y competencias básicas necesarios para el trabajo científico final de los años 4 a 6.</p>
+      <p>Se utiliza la formación tradicional en simulación para situaciones clínicas complejas para enseñar habilidades prácticas, donde el instructor trabaja directamente con un grupo de estudiantes, mientras que las habilidades sencillas se enseñan de forma independiente con la supervisión remota de un tutor/instructor mediante un programa híbrido de simulación médica. El aprendizaje de habilidades prácticas (en entornos clínicos y de simulación) se divide en unidades del programa de estudio en los años I, III, IV, V y VI. De esta manera, se crea un programa de formación en habilidades coherente e integrado, que complementa el currículo con nuevos resultados de aprendizaje y conecta competencias generales (comunicación efectiva, conocimiento de la situación, liderazgo y toma de decisiones, etc.) para desarrollar ciertas competencias clínicas específicas.</p>
+      <p>Además de ciertas habilidades clínicas, los estudiantes se acostumbran a organizar y planificar el proceso de estudio, a ser responsables de la evaluación intermedia de sus colegas, a comunicarse eficazmente entre sí y a resolver problemas prácticos. Desde el primer año, se han creado las condiciones para familiarizarse con el entorno clínico, atender a los pacientes y adquirir habilidades clínicas. Esto incluye prácticas de observación en centros de atención primaria para estudiantes de primer año, exploración y asesoramiento a pacientes, realización de procedimientos durante el cuarto y quinto año de prácticas, y prácticas clínicas (prácticas) durante el sexto año.</p>
+    </div>
+    <div class="sub">Puntos positivos de este grado</div>
+    <ul class="arrow">
+      <li>LSMU cuenta con el hospital clínico más grande de los Estados Bálticos.</li>
+      <li>Los estudiantes internacionales de 70 países diferentes representan casi el 17% de la población estudiantil total en LSMU.</li>
+      <li>Se aprende en pequeños grupos académicos (hasta 10 estudiantes, en cursos clínicos).</li>
+      <li>Aprendizaje basado en problemas: el método de enseñanza combina el estilo clásico con el PBL (método basado en el planteamiento de problemas). Este método combina exámenes orales y escritos, exámenes de opción múltiple y pruebas prácticas.</li>
+      <li>Diploma reconocido en la UE, EEUU., Israel y otros países.</li>
+      <li>Posibilidad de pasar un semestre o un año en el extranjero con el programa de intercambio Erasmus +.</li>
+      <li>La biblioteca es una de las más modernas y equipadas de Europa</li>
+      <li>universidad colabora con más de 140 universidades de Europa, América y Asia.</li>
+      <li>Si eres admitido en una universidad española o de otro país y quieres rechazar la plaza en LSMU, se te devolverá todo el dinero desembolsado a la universidad, excepto el depósito de 1000 €.</li>
+    </ul>
+    <div class="sub">Costes</div>
+    <div class="costs"><ul>
+      <li><b>Costes: grado: €12,600 años 1,2 y 3 / €13,100 año 4, 5 y 6</b></li>
+      <li><b>Otros:</b>
+        <ul>
+          <li>Costo de Inscripción examen: 150€</li>
+          <li>Costo de matrícula: 250€</li>
+          <li>Alojamiento: 200-500€ mes (aprox)</li>
+        </ul>
+      </li>
+    </ul></div>
+    <div class="res">
+      <a href="https://www.youtube.com/watch?v=-64BuSC_aeo&amp;embeds_referring_euri=https%3A%2F%2Flsmu.lt%2F&amp;feature=emb_imp_woyt" target="_blank" rel="noopener">▶ Vídeo de la universidad</a>
+      <a href="https://www.youtube.com/watch?v=TP7-RvGD9bc" target="_blank" rel="noopener">▶ Videotestimonio estudiante de la universidad</a>
+    </div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <h4>Requisitos académicos</h4>
+        <ul>
+          <li>Título de Bachillerato o certificado de finalización de los estudios de educación secundaria, debidamente homologado o legalizado por las autoridades gubernamentales competentes (véase el apartado «Legalización de documentos académicos»), redactado en inglés o acompañado de una traducción oficial al inglés.</li>
+          <li>Certificado académico de Bachillerato o de educación secundaria superior que acredite haber cursado y superado satisfactoriamente las asignaturas de Biología y Química.</li>
+        </ul>
+        <p><b>Exenta del examen:</b> Spanish certificate – “Titulo de Bachiller” accompanied by “Selectividad” con un 7</p>
+        <h4>Requisitos de inglés</h4>
+        <p>Certificado que acredite el conocimiento del idioma inglés: se aceptarán los siguientes certificados y puntuaciones mínimas:</p>
+        <ul>
+          <li>TOEFL iBT: mínimo 4,0 puntos.</li>
+          <li>IELTS: puntuación superior a 5,5.</li>
+          <li>PTE Academic: puntuación mínima entre 55 y 67 puntos.</li>
+          <li>Duolingo English Test: puntuación mínima de 95 puntos.</li>
+          <li>LanguageCert IESOL: certificado acreditativo del nivel de inglés.</li>
+          <li>Otros certificados académicos que acrediten un nivel mínimo de inglés B1, según el Marco Común Europeo de Referencia para las Lenguas (MCER/CEFR), o equivalente.</li>
+        </ul>
+        <div class="deadline">📅 Fecha límite para matrícula: <span class="red">6 julio</span><br>Todos los documentos enviados antes del 31 agosto una vez admitido (<a href="https://lsmu.lt/wp-content/uploads/procedureofacademicrecognitionapproved-3.pdf" target="_blank" rel="noopener">información verificación del título</a>)</div>
+        <h4>Proceso de selección</h4>
+        <p>El examen de admisión se realiza en línea (online). Los candidatos que cumplan los requisitos recibirán un enlace de inscripción por parte de un responsable de admisiones de la Universidad LSMU. Cada solicitante deberá inscribirse en una de las fechas de examen disponibles. El examen de admisión también podrá realizarse presencialmente en Kaunas durante las jornadas de puertas abiertas (Open Days).</p>
+        <p>El examen consta de dos partes: una entrevista personal y una prueba escrita tipo test de opción múltiple. Para los candidatos de todos los programas, el examen tipo test incluye preguntas de Biología y Química (30 preguntas de cada asignatura), excepto para los solicitantes del grado de Psicología, cuyo examen incluye Biología y Matemáticas (30 preguntas de Biología y 15 de Matemáticas). La duración total del examen escrito es de 90 minutos.</p>
+        <p>Los candidatos deberán organizar su disponibilidad teniendo en cuenta que la entrevista se realiza unos días antes del examen escrito. No presentarse a la entrevista supondrá la cancelación automática del examen de admisión.</p>
+        <p>El cambio de fecha del examen únicamente será posible con la autorización de un responsable de admisiones de LSMU y siempre que haya plazas disponibles en otras fechas alternativas. En caso contrario, la solicitud de cambio se considerará inválida.</p>
+        <p>Si los candidatos no pueden presentar un certificado que acredite su nivel de inglés (TOEFL, IELTS, nivel B1 de usuario independiente según el Marco Común Europeo de Referencia para las Lenguas —MCER— o equivalente), deberán realizar una prueba de inglés elaborada por la propia universidad.</p>
+        <h4>Materiales de preparación para el examen de admisión</h4>
+        <ul>
+          <li><a href="https://lsmu.lt/wp-content/uploads/2023/01/Biology-topics-and-books.pdf?utm_source=chatgpt.com" target="_blank" rel="noopener">Temario de Biología para el examen de admisión</a></li>
+          <li><a href="https://lsmu.lt/wp-content/uploads/2023/01/Chemistry-topics-and-books.pdf?utm_source=chatgpt.com" target="_blank" rel="noopener">Temario de Química para el examen de admisión</a></li>
+          <li><a href="https://lsmu.lt/wp-content/uploads/Mathematics-Topics-and-Formulas-for-the-Entrance-Test-.pdf?utm_source=chatgpt.com" target="_blank" rel="noopener">Temario y fórmulas de Matemáticas para el examen de admisión</a></li>
+          <li><a href="https://lsmu.lt/wp-content/uploads/Recommended-text-books.pdf?utm_source=chatgpt.com" target="_blank" rel="noopener">Libros de texto recomendados</a></li>
+          <li><a href="https://lsmu.lt/wp-content/uploads/Entrance-test-example-2023.04.pdf?utm_source=chatgpt.com" target="_blank" rel="noopener">Ejemplo de examen de admisión</a></li>
+        </ul>
+        <h4>Fechas exámenes</h4>
+        <ul>
+          <li>21 January 2027 10:00 AM</li>
+          <li>25 February 2027 2:00 PM</li>
+          <li>18 March 2027 10:00 AM</li>
+          <li>8 April 2027 2:00 PM</li>
+          <li>29 April 2027 10:00 AM</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <!-- VILNIUS -->
+  <article class="card" id="card-vilnius">
+    <div class="card-head">
+      <div>
+        <a class="card-title" href="https://www.vu.lt/en/studies/bachelor-and-integrated-studies/medicine" target="_blank" rel="noopener">Grado en Medicina <span class="ico">🖱️</span></a>
+        <div class="card-uni">Vilnius University · Vilnius</div>
+        <div class="rank-wrap"><span class="rank-label">Ranking de la universidad:</span>
+          <a class="rbadge" href="https://www.shanghairanking.com/universities/vilnius-university" target="_blank" rel="noopener">#401-500 mundial</a>
+          <a class="rbadge gold" href="https://www.shanghairanking.com/universities/vilnius-university" target="_blank" rel="noopener">1ª de Lituania</a>
+        </div>
+      </div>
+      <div class="diff h">Dificultad alta<small>Exenta de examen con 8 en Biología y 8 en Química (Selectividad)</small></div>
+    </div>
+    <div class="meta">
+      <div><span class="k">Ciudad</span>Vilnius (607,667 habitantes)<br><button class="map-btn" onclick="scrollToMap('lt','map-lt')">🗺️ Ver mapa</button></div>
+      <div><span class="k">Duración</span>6 años (360 ECTS)</div>
+      <div><span class="k">Coste</span>14,100 año€</div>
+      <div><span class="k">Idioma</span>Inglés</div>
+      <div><span class="k">Fecha límite</span><span class="red">1 julio</span></div>
+      <div><span class="k">Nota de corte</span>Exenta de examen con 8/10 en Biología y 8/10 en Química</div>
+    </div>
+    <div class="desc">
+      <p>El titular de una cualificación profesional como médico posee: un conocimiento adecuado de las ciencias en las que se basa la medicina y una buena comprensión de los métodos científicos; una comprensión suficiente de la estructura, las funciones y el comportamiento de las personas sanas y enfermas, así como de las relaciones entre el estado de salud y el entorno físico y social del ser humano; y un conocimiento adecuado de las disciplinas y prácticas clínicas.</p>
+      <p>Durante los dos primeros años, se imparten ciencias médicas básicas en una serie de cursos organizados en cuatro temas simultáneos: aspectos moleculares/celulares de la medicina; estructura y funciones humanas; atención sanitaria en la comunidad; y desarrollo clínico y profesional temprano. La integración de la ciencia y la práctica clínica comienza desde el inicio de los cursos. A través de una serie de conferencias, seminarios y visitas a consultorios médicos y hospitales, se familiarizará con el contacto con los pacientes y aprenderá los principios de la historia clínica y la realización de exámenes. Los componentes seleccionados por el estudiante permiten el estudio en profundidad de temas específicos. Posteriormente, pasará a la fase clínica, donde rotará por una serie de prácticas en importantes centros docentes de la región y la comunidad.</p>
+      <p>*Hay tres exámenes estatales de graduación para el programa de estudios de Medicina: Cirugía; Medicina Interna; y Enfermedades de la mujer y el niño.</p>
+    </div>
+    <div class="sub">Puntos positivos de este grado</div>
+    <ul class="arrow">
+      <li>El programa incorpora el modelo de enseñanza clásico para garantizar que desarrolles una sólida base en ciencias básicas antes de acceder al ámbito clínico.</li>
+      <li>Una oportunidad única para ejercer en uno de los seis hospitales más grandes de Lituania y beneficiarte de una interacción temprana con los pacientes.</li>
+      <li>Prácticas profesionales integradas.</li>
+    </ul>
+    <div class="sub">Costes</div>
+    <div class="costs"><ul>
+      <li><b>Grado en Medicina: 14,100 año€</b></li>
+      <li>Costo de Inscripción examen: 200€</li>
+      <li>Alojamiento: 150-350€ mes (aprox)</li>
+    </ul></div>
+    <div class="res">
+      <a href="https://youtu.be/GaEzV2O83cQ" target="_blank" rel="noopener">▶ Video</a>
+      <a href="https://www.vu.lt/en/studies/bachelor-and-integrated-studies/medicine#programme-structure" target="_blank" rel="noopener">📄 Curriculum</a>
+    </div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <h4>Requisitos académicos</h4>
+        <p>Certificate of Complete Secondary Education (Título de Bachiller) + EVAU</p>
+        <h4>Requisitos de inglés</h4>
+        <p>Para los programas de Grado (Bachelor’s) y los programas de estudios integrados impartidos en inglés, se aceptan los siguientes certificados oficiales de conocimiento del idioma inglés:</p>
+        <ul>
+          <li>IELTS Academic: 6,0 o superior.</li>
+          <li>TOEFL iBT: 4,0 o superior.</li>
+          <li>Cambridge English Exam: 169 puntos o superior.</li>
+          <li>Pearson PTE Academic: 52 puntos o superior.</li>
+          <li>LanguageCert Academic: 61 puntos o superior.</li>
+          <li>Duolingo English Test: 105 puntos o superior.</li>
+          <li>Password Skills Plus: 6,0 o superior.</li>
+          <li>Oxford English Test: 111 puntos o superior.</li>
+          <li>También se aceptará cualquier otro certificado de competencia lingüística equivalente al nivel B2 del Marco Común Europeo de Referencia para las Lenguas (MCER).</li>
+          <li>Exención del certificado de inglés: Los candidatos cuya lengua materna sea el inglés o que hayan cursado sus estudios anteriores en inglés como lengua vehicular de enseñanza estarán exentos de presentar un certificado que acredite su nivel de inglés.</li>
+        </ul>
+        <div class="deadline">📅 Fecha límite para matrícula: <span class="red">1 julio</span><br><span class="red">Students are obliged to confirm if they accept the study offer within 7 working days once accepted.</span></div>
+        <h4>Proceso de selección</h4>
+        <p>El solicitante deberá realizar un examen de admisión.<br>El examen se llevará a cabo en línea en las siguientes fechas:</p>
+        <ul>
+          <li>21 de enero de 2027: a las 14:00 h (EET, UTC+2).</li>
+          <li>18 de febrero de 2027: a las 14:00 h (EET, UTC+2).</li>
+          <li>18 de marzo de 2027: a las 14:00 h (EET, UTC+2).</li>
+          <li>15 de abril de 2027: a las 14:00 h (EET, UTC+3).</li>
+          <li>Las fechas de los exámenes correspondientes a los meses de mayo, junio y julio se publicarán más adelante.</li>
+          <li>¡IMPORTANTE! Para los ciudadanos de países no pertenecientes a la Unión Europea (UE), la última oportunidad para realizar el examen de admisión será en mayo.</li>
+        </ul>
+        <p>El solicitante debe inscribirse para el examen y elegir una fecha adecuada. El formulario de inscripción está disponible aquí. Encontrará más información sobre el examen aquí. Solo se puede realizar un examen por cada periodo de solicitud.</p>
+        <p>Tasa del examen de admisión: 200 EUR. ¡IMPORTANTE! La tasa del examen de admisión debe abonarse al menos 48 horas antes de la fecha del examen y no es reembolsable.</p>
+        <p>Si el solicitante ha aprobado los siguientes exámenes como máximo durante el segundo año anterior a la admisión, puede presentar la solicitud sin realizar el examen de admisión, pero deberá presentar los resultados de una de las siguientes pruebas (los resultados tienen una validez de 2 años).</p>
+        <p>Si el solicitante dispone de alguna de las siguientes titulaciones académicas, podrá solicitar la admisión sin necesidad de realizar el examen de acceso. Esta exención se aplica únicamente a aquellos candidatos que ya hayan finalizado sus estudios de educación secundaria.</p>
+        <ul><li>Título español de «Título de Bachiller» acompañado de la «Selectividad» (EBAU/EvAU), con una calificación mínima de 8 sobre 10 en Biología y 8 sobre 10 en Química.</li></ul>
+      </div>
+    </details>
+  </article>
+
+  <div class="map-wrap" id="map-lt"><h3 style="margin-bottom:10px">Mapa de universidades · Lituania</h3><div class="map" id="leaflet-lt"></div></div>
+</section>
+
+<!-- =================== LETONIA =================== -->
+<section class="panel" id="panel-lv">
+  <div class="box country-intro">
+    <span class="flag big lv"><span></span><span></span><span></span></span>
+    <div>
+      <h2>Letonia</h2>
+      <div class="country-meta">
+        <span class="chip">Matrícula: <b>13.500 € / año</b></span>
+        <span class="chip">Alojamiento: <b>150 – 400 € / mes (aprox.)</b></span>
+      </div>
+      <p class="country-text">El informe no incluye un texto general sobre el país; los datos anteriores corresponden a Riga Stradins University.</p>
+    </div>
+  </div>
+
+  <article class="card" id="card-rsu">
+    <div class="card-head">
+      <div>
+        <a class="card-title" href="https://www.rsu.lv/en/study-programme/medicine" target="_blank" rel="noopener">Grado en Medicina <span class="ico">🖱️</span></a>
+        <div class="card-uni">Riga Stradins University (RSU) · Riga</div>
+        <div class="rank-wrap"><span class="rank-label">Ranking de la universidad:</span>
+          <span class="rbadge none">No aparece en el ranking de Shanghái</span>
+        </div>
+      </div>
+      <div class="diff m">Admisión directa<small>Sin examen: evaluación del expediente · 375 plazas 27/28</small></div>
+    </div>
+    <div class="meta">
+      <div><span class="k">Ciudad</span>Riga (632.000 habitantes)<br><button class="map-btn" onclick="scrollToMap('lv','map-lv')">🗺️ Ver mapa</button></div>
+      <div><span class="k">Duración</span>6 años (360 ECTS)</div>
+      <div><span class="k">Coste</span>13,500€ año</div>
+      <div><span class="k">Idioma</span>Inglés</div>
+      <div><span class="k">Fecha límite</span><b class="red">1 julio</b></div>
+      <div><span class="k">Nota de corte</span>Mínimo 70 % en las asignaturas requeridas</div>
+    </div>
+    <div class="desc">
+      <p>La cooperación estudiantil y su participación activa en el trabajo en equipo caracterizan el programa. Los estudios implican trabajar en una serie de problemas centrados en el paciente que revelan los principios básicos que influyen en la salud y la enfermedad humanas. Los estudiantes adquieren conocimientos médicos y habilidades clínicas prácticas mediante la oportunidad de trabajar con pacientes a partir del tercer año.</p>
+      <p>La Facultad de Medicina ofrece una formación profesional y la oportunidad de estudiar medicina bajo la tutela de profesores de universidades y hospitales letones, así como del extranjero. Como estudiante de este programa, adquirirás conocimientos y habilidades actualizados, competitivos en Europa y el resto del mundo.</p>
+      <p>El programa de estudios se basa en el concepto de que un médico es un profesional médico capacitado que actúa directa o indirectamente en los seres humanos mediante actividades médicas con base científica. Las actividades profesionales de un médico incluyen la prevención, el diagnóstico, el tratamiento y la rehabilitación médica, así como la evaluación de enfermedades y las limitaciones funcionales que estas pueden causar.</p>
+      <p>El proceso de estudio incluye prácticas en atención clínica al paciente, medicina interna, cirugía, y obstetricia y ginecología, que complementan los conocimientos teóricos con habilidades prácticas. En el Centro de Tecnología de Educación Médica (METC) se implementa la educación médica basada en simulación, utilizando modernas simulaciones multinivel para mejorar las habilidades prácticas tanto en situaciones individuales como de equipo.</p>
+      <p>Los graduados y profesores de la RSU en la Facultad de Medicina cuentan con profesionales que trabajan con éxito en clínicas letonas y extranjeras, en institutos de investigación y organizaciones sanitarias internacionales.</p>
+      <p>Los departamentos de la Facultad de Medicina coordinan la formación en todas las disciplinas médicas, tanto clínicas como teóricas. En colaboración con universidades e institutos de investigación de otros países, los departamentos de la facultad se han convertido en escuelas científicas y centros de investigación, lo que garantiza la calidad profesional del profesorado de la RSU.</p>
+    </div>
+    <div class="sub">Puntos positivos de este grado</div>
+    <ul class="arrow">
+      <li>RSU es una universidad moderna, prestigiosa y reconocida en Europa y el mundo, donde el principal valor son las personas y que brinda una educación superior basada en la investigación de alta calidad. Al ser una universidad pública, ofrece principalmente estudios de medicina y atención de la salud. Estos campos han sido su marca durante 70 años.</li>
+      <li>Actualmente hay 9000 estudiantes estudiando en RSU, de los cuales 2497 son estudiantes internacionales. Aunque el 86% de los estudiantes internacionales de RSU son de países de la UE/EEE, sus estudiantes representan a 61 países diferentes. RSU es la universidad líder en los países bálticos en cuanto a estudiantes internacionales.</li>
+      <li>Formar profesionales sanitarios y de ciencias sociales de alta calidad para la comunidad europea y mundial, y garantizar que los conocimientos, las habilidades, las competencias y las actitudes adquiridas durante los estudios estén en consonancia con los más altos requisitos de la Union Europea y las tradiciones humanas, así como formar una base sólida para el aprendizaje a lo largo de toda la vida.</li>
+      <li>RSU ha sido reconocida como la mejor universidad con la más alta reputación en Letonia. Desde 2018, RSU ha sido clasificada por el ranking QS como una de las 1000 mejores universidades del mundo. En 2020, RSU ocupa el puesto 301 - 400 entre las principales universidades del mundo en el ranking de impacto de la educación superior del Times después de que la universidad fuera evaluada por los 17 Objetivos de Desarrollo Sostenible de las Naciones Unidas (eficiencia en el fomento del desarrollo sostenible en el mundo y su inclusión de los aspectos sociales, económicos y sociales). aspectos ambientales en este trabajo (RSU recibió la calificación más alta en la categoría de promoción de un estilo de vida saludable). También en 2020, RSU estuvo entre las 25 mejores universidades del mundo en el ranking U- Multirank de disponibilidad de publicaciones científicas.</li>
+      <li>RSU también obtuvo la calificación más alta entre las 10 universidades más grandes de Letonia según un estudio de la reputación de las universidades letonas realizado por la empresa de investigación de mercado Kantar TNS en 2018.</li>
+      <li>La universidad evalúa el expediente académico de cada estudiante de manera individual para decidir si se le ofrece una plaza en Medicina en su universidad.</li>
+    </ul>
+    <div class="sub">Costes</div>
+    <div class="costs"><ul>
+      <li><b>Grado en medicina 13,500€ año</b></li>
+      <li>Costo de Inscripción: 100€</li>
+      <li>Registration administration fee: EUR 1,800</li>
+      <li>Alojamiento: 150-400€ mes (aprox)</li>
+    </ul></div>
+    <div class="res">
+      <a href="https://www.youtube.com/watch?v=1liovu23yic" target="_blank" rel="noopener">▶ Vídeo de la universidad</a>
+      <a href="https://www.youtube.com/watch?v=u5M077nfH8k" target="_blank" rel="noopener">▶ Video de la universidad (Centro tecnológico de la facultad de Ciencias de la Salud)</a>
+      <a href="https://educoway.com/estudiar-medicina-en-letonia-testimonio-de-un-padre" target="_blank" rel="noopener">💬 Testimonio del padre de una estudiante en Riga</a>
+      <a href="https://www.rsu.lv/en/study-programme/medicine" target="_blank" rel="noopener">📄 Curriculm</a>
+    </div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <h4>Requisitos académicos</h4>
+        <ul>
+          <li>Titulo de bachiller + EVAU</li>
+          <li>La universidad exige haber cursado determinadas asignaturas durante al menos dos semestres en la etapa de educación secundaria o Bachillerato, y haber obtenido calificaciones altas y competitivas.
+            <ul>
+              <li>Debes obtener una calificación mínima del 70 % en las asignaturas requeridas.</li>
+              <li>Debes haber cursado Biología y/o Química.</li>
+              <li>Aunque únicamente es obligatorio haber cursado una de estas dos asignaturas, además de Inglés y Matemáticas, haber estudiado tanto Biología como Química supone una ventaja en el proceso de admisión.</li>
+            </ul>
+          </li>
+        </ul>
+        <h4>Requisitos de inglés</h4>
+        <ul>
+          <li>TOEFL: mínimo 80 puntos (iBT);</li>
+          <li>IELTS: superior a 6.0 puntos;</li>
+          <li>PTE Academic: mínimo 51 puntos;</li>
+          <li>Cambridge B2 / C1: 170</li>
+          <li>Duolingo: mínimo 115 puntos;</li>
+          <li>otro certificado académico que acredite conocimientos de inglés al menos a nivel B1 (MCER) o similar.</li>
+        </ul>
+        <div class="deadline">📅 Deadline matrícula: <b class="red">1 julio</b></div>
+        <h4>Proceso de selección: 375 plazas 27/28</h4>
+        <p>La decisión del Comité de Admisiones Internacionales de RSU sobre la oferta de plaza/carta de rechazo se anunciará en un plazo de dos meses tras recibir la solicitud digital completa. Las decisiones sobre las plazas se toman de forma continua. Al principio del proceso de admisión, las decisiones se toman aproximadamente una vez al mes. Más adelante, las decisiones son más frecuentes, cada dos semanas o incluso cada semana. Por lo tanto, si solicita con antelación y presenta todos los documentos necesarios, recibirá una respuesta rápida.</p>
+        <p>Consulte las actualizaciones de su solicitud en línea. Si RSU decide emitirle una Oferta de Plaza, esta se publicará en su solicitud en línea. La misma información también se enviará a la dirección de correo electrónico que indicó en su solicitud en línea.</p>
+      </div>
+    </details>
+  </article>
+
+  <div class="map-wrap" id="map-lv"><h3 style="margin-bottom:10px">Mapa de universidades · Letonia</h3><div class="map" id="leaflet-lv"></div></div>
+</section>
+
+<!-- =================== CHIPRE =================== -->
+<section class="panel" id="panel-cy">
+  <div class="box country-intro">
+    <span class="flag big cy"><span></span><span></span><span></span></span>
+    <div>
+      <h2>Chipre</h2>
+      <div class="country-meta">
+        <span class="chip">Matrícula: <b>23.000 € / año (Nicosia) · 25.000 € (Frankfurt)</b></span>
+        <span class="chip">Alojamiento: <b>650 – 900 € / mes (aprox.), Nicosia y Frankfurt</b></span>
+      </div>
+      <p class="country-text">El informe no incluye un texto general sobre el país; los datos anteriores corresponden a European University of Cyprus.</p>
+    </div>
+  </div>
+
+  <article class="card" id="card-euc">
+    <div class="card-head">
+      <div>
+        <a class="card-title" href="https://euc.ac.cy/en/programs/bachelor-medicine/" target="_blank" rel="noopener">Grado en Medicina <span class="ico">🖱️</span></a>
+        <div class="card-uni">European University of Cyprus · Nicosia</div>
+        <div class="rank-wrap"><span class="rank-label">Ranking de la universidad:</span>
+          <span class="rbadge none">No aparece en el ranking de Shanghái</span>
+        </div>
+      </div>
+      <div class="diff h">Dificultad alta<small>Nota media equivalente al 90 % o superior + entrevista</small></div>
+    </div>
+    <div class="meta">
+      <div><span class="k">Ciudad</span>Nicosia, campus de Engomi (269.500 habitantes) o Frankfurt, Alemania<br><button class="map-btn" onclick="scrollToMap('cy','map-cy')">🗺️ Ver mapa</button></div>
+      <div><span class="k">Duración</span>6 años (360 ECTS)</div>
+      <div><span class="k">Coste</span>23.000 € por año académico (60 ECTS) o 25,000€ Frankfurt</div>
+      <div><span class="k">Idioma</span>Inglés</div>
+      <div><span class="k">Fecha límite</span><b class="red">1 julio</b></div>
+      <div><span class="k">Nota de corte</span>Nota media equivalente al 90 % o superior</div>
+    </div>
+    <div class="desc">
+      <p>El programa de Medicina de European University Cyprus ofrece una formación médica integral de seis años, impartida completamente en inglés y estructurada en 360 créditos ECTS.</p>
+      <p>Durante los primeros cursos, los estudiantes adquieren una sólida base científica mediante asignaturas como Anatomía, Biología Celular y Molecular, Bioquímica Médica, Fisiología, Histología, Genética, Microbiología, Inmunología y Farmacología.</p>
+      <p>A medida que avanzan en el programa, se incorporan asignaturas clínicas como Medicina Interna, Cirugía, Dermatología, Pediatría, Salud Maternoinfantil, Psiquiatría y Medicina Familiar.</p>
+      <p>Los dos últimos cursos incluyen formación clínica y prácticas hospitalarias (Traineeships), en las que los estudiantes desarrollan competencias profesionales y aplican los conocimientos adquiridos durante su formación teórica.</p>
+      <p>El sexto año está dedicado principalmente a las prácticas clínicas en diferentes especialidades médicas y a la elaboración del trabajo de fin de grado.</p>
+      <p>El objetivo del programa es formar médicos con conocimientos científicos sólidos, capacidad de razonamiento clínico, habilidades prácticas y competencias para desarrollar su carrera profesional en un entorno sanitario internacional.</p>
+    </div>
+    <div class="sub">Puntos positivos de este grado</div>
+    <ul class="arrow">
+      <li>Formación íntegramente en inglés: permite desarrollar competencias médicas y lingüísticas en un entorno internacional.</li>
+      <li>Programa de 360 ECTS: cumple la estructura europea de seis años de formación médica.</li>
+      <li>Formación científica y clínica progresiva: combina asignaturas básicas con prácticas clínicas y rotaciones hospitalarias.</li>
+      <li>Experiencia internacional: la universidad cuenta con estudiantes de diferentes nacionalidades y un entorno académico multicultural.</li>
+      <li>Admisión con evaluación individual: se tienen en cuenta las calificaciones, la motivación, las recomendaciones académicas y las experiencias de voluntariado.</li>
+      <li>Programa preparatorio (Foundation Program): ofrece una alternativa a los estudiantes que todavía no cumplen los requisitos de acceso o desean reforzar sus conocimientos de Biología, Química, Física y Matemáticas antes de comenzar Medicina.</li>
+      <li>Ubicación: Nicosia es la capital de Chipre y cuenta con aproximadamente 269.500 habitantes en su área urbana, según datos de 2025.</li>
+      <li>Formación orientada al ámbito internacional: prepara a los estudiantes para desarrollar su carrera en diferentes especialidades y entornos sanitarios.</li>
+    </ul>
+    <div class="sub">Costes</div>
+    <div class="costs"><ul>
+      <li><b>Grado en medicina 23.000 € por año académico (60 ECTS) o 25,000€ frankfurt.</b></li>
+      <li>Tasa de inscripción o solicitud: 200 € (no reembolsable).</li>
+      <li>Pago inicial tras la admisión: 1.100 € para estudiantes de la UE y 3.000 € para estudiantes de fuera de la UE, como depósito a cuenta de la matrícula.</li>
+      <li>Alojamiento: 650-900€ mes (aprox), Nicosia y Frankfurt</li>
+    </ul></div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <h4>Requisitos académicos</h4>
+        <ul>
+          <li>Título de Bachillerato o titulación equivalente que permita acceder a la universidad.</li>
+          <li>Para candidatos internacionales, se exige una nota media equivalente al 90 % o superior en el título de educación secundaria.</li>
+          <li>Haber aprobado Biología y, además, una de las siguientes asignaturas: Química, Matemáticas o Física, en los exámenes nacionales del país de origen</li>
+        </ul>
+        <h4>Requisitos de inglés</h4>
+        <ul>
+          <li>Nivel mínimo exigido: B2 del Marco Común Europeo de Referencia para las Lenguas (MCER).</li>
+          <li>Se acepta un certificado internacional reconocido equivalente al nivel B2 o superior.</li>
+          <li>También se puede acreditar el inglés mediante estudios secundarios o universitarios realizados en instituciones donde el inglés sea la lengua de enseñanza.</li>
+          <li>Los candidatos no pertenecientes a la UE que necesiten visado de estudiante deben presentar obligatoriamente un certificado oficial de inglés.</li>
+          <li>La universidad no especifica en la página del programa una lista cerrada de puntuaciones mínimas para cada certificado; conviene confirmar las equivalencias directamente con Admisiones.</li>
+        </ul>
+        <div class="deadline">📅 Deadline matrícula: <b class="red">1 julio</b></div>
+        <h4>Proceso de selección</h4>
+        <ul>
+          <li>Presentar el formulario de solicitud online y abonar la tasa no reembolsable de 200 €.</li>
+          <li>Entregar el título de Bachillerato y el expediente académico oficial.</li>
+          <li>Presentar una carta de recomendación académica, que debe enviarse directamente desde el centro educativo o universidad del profesor que la emite a <a href="mailto:medicine@euc.ac.cy">medicine@euc.ac.cy</a>.</li>
+          <li>Presentar una carta de motivación (Personal Statement) en inglés, explicando el perfil del candidato, sus cualidades y sus motivos para estudiar Medicina.</li>
+          <li>Se valorará positivamente la experiencia de voluntariado en hospitales, centros de rehabilitación, cuidados paliativos u organizaciones benéficas.</li>
+          <li>Los candidatos seleccionados serán convocados a una entrevista personal, que podrá realizarse online. Se preguntará sobre su motivación, rendimiento académico, conocimientos generales, aficiones e intereses personales.</li>
+          <li>Una vez recibida la oferta de admisión, el candidato deberá confirmar su aceptación en un plazo de una semana y realizar el pago inicial correspondiente.</li>
+        </ul>
+        <p>La universidad no publica un número fijo de plazas en la página del programa ni un porcentaje de admisión.</p>
+      </div>
+    </details>
+  </article>
+
+  <div class="map-wrap" id="map-cy"><h3 style="margin-bottom:10px">Mapa de universidades · Chipre</h3><div class="map" id="leaflet-cy"></div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-logo" id="foot-logo"></div>
+  <div>Informe preparado por educoWay · Orientación universitaria en el extranjero</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* Logo del footer: misma SVG inline en sus colores originales */
+document.getElementById('foot-logo').innerHTML = document.querySelector('.hdr-logo').innerHTML;
+
+const gm = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+
+const mapData = {
+  hu: { center:[47.0, 18.8], zoom:7, unis:[
+    { id:'card-semmelweis', name:'Grado en Medicina', school:'Semmelweis University – Budapest', lat:47.4868, lng:19.0698, webUrl:'https://semmelweis.hu/admission/programs/medicine/', mapsUrl:gm('Semmelweis University, Budapest') },
+    { id:'card-pecs', name:'Grado en Medicina', school:'University of Pécs – Pécs', lat:46.0757, lng:18.2117, webUrl:'https://international.pte.hu/study-programs/general-medicine-english', mapsUrl:gm('University of Pécs Medical School, Pécs') }
+  ]},
+  cz: { center:[50.0, 14.8], zoom:7, unis:[
+    { id:'card-cuni-lf1', name:'Grado en Medicina', school:'First Faculty of Medicine, Charles University – Praga', lat:50.0735, lng:14.4235, webUrl:'https://en.lf1.cuni.cz/', mapsUrl:gm('First Faculty of Medicine Charles University, Kateřinská 32, Prague') },
+    { id:'card-cuni-lf2', name:'Grado en Medicina', school:'Second Faculty of Medicine, Charles University – Praga', lat:50.0717, lng:14.3412, webUrl:'https://www.lf2.cuni.cz/en', mapsUrl:gm('Second Faculty of Medicine Charles University, V Úvalu 84, Prague') },
+    { id:'card-cuni-lf3', name:'Grado en Medicina', school:'Third Faculty of Medicine, Charles University – Praga', lat:50.0697, lng:14.4588, webUrl:'https://www.lf3.cuni.cz/3LFEN-1.html', mapsUrl:gm('Third Faculty of Medicine Charles University, Ruská 87, Prague') },
+    { id:'card-cuni-pilsen', name:'Grado en Medicina', school:'Faculty of Medicine, Charles University – Pilsen', lat:49.7468, lng:13.3726, webUrl:'https://lfp.cuni.cz/en/about-faculty/', mapsUrl:gm('Faculty of Medicine in Pilsen, Charles University, Husova 3, Plzeň') },
+    { id:'card-cuni-hk', name:'Grado en Medicina', school:'Faculty of Medicine, Charles University – Hradec Králové', lat:50.2079, lng:15.8268, webUrl:'https://www.lfhk.cuni.cz/LFHKEN-10.html', mapsUrl:gm('Faculty of Medicine in Hradec Králové, Šimkova 870') }
+  ]},
+  lt: { center:[54.85, 24.6], zoom:8, unis:[
+    { id:'card-lsmu', name:'Grado en Medicina', school:'Lithuanian University of Health Sciences (LSMU) – Kaunas', lat:54.8985, lng:23.9130, webUrl:'https://lsmu.lt/en/', mapsUrl:gm('Lithuanian University of Health Sciences, Kaunas') },
+    { id:'card-vilnius', name:'Grado en Medicina', school:'Vilnius University – Vilnius', lat:54.6826, lng:25.2875, webUrl:'https://www.vu.lt/en/studies/bachelor-and-integrated-studies/medicine', mapsUrl:gm('Vilnius University Faculty of Medicine, Vilnius') }
+  ]},
+  lv: { center:[56.952, 24.08], zoom:12, unis:[
+    { id:'card-rsu', name:'Grado en Medicina', school:'Riga Stradins University (RSU) – Riga', lat:56.9516, lng:24.0757, webUrl:'https://www.rsu.lv/en/study-programme/medicine', mapsUrl:gm('Rīga Stradiņš University, Dzirciema iela 16, Riga') }
+  ]},
+  cy: { center:[35.159, 33.327], zoom:12, unis:[
+    { id:'card-euc', name:'Grado en Medicina', school:'European University of Cyprus – Nicosia (campus de Engomi)', lat:35.1593, lng:33.3274, webUrl:'https://euc.ac.cy/en/programs/bachelor-medicine/', mapsUrl:gm('European University Cyprus, Engomi, Nicosia') },
+    { id:'card-euc', name:'Grado en Medicina', school:'European University of Cyprus – Frankfurt (Alemania)', lat:50.1109, lng:8.6821, webUrl:'https://euc.ac.cy/en/programs/bachelor-medicine/', mapsUrl:gm('European University Cyprus Frankfurt') }
+  ]}
+};
+
+const mapsInitialized = {};
+const maps = {};
+
+function setHeaderVar(){
+  document.documentElement.style.setProperty('--hdr', document.getElementById('hdr').offsetHeight + 'px');
+}
+window.addEventListener('resize', setHeaderVar);
+window.addEventListener('load', setHeaderVar);
+setHeaderVar();
+
+function hdrOffset(){ return document.getElementById('hdr').offsetHeight + 14; }
+function scrollToEl(el){
+  if(!el) return;
+  const y = el.getBoundingClientRect().top + window.pageYOffset - hdrOffset();
+  window.scrollTo({top:y, behavior:'smooth'});
+}
+
+function showTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('panel-' + id);
+  if(panel) panel.classList.add('active');
+  const b = btn || document.querySelector('.tab-btn[data-tab="' + id + '"]');
+  if(b){ b.classList.add('active'); b.scrollIntoView({block:'nearest', inline:'nearest'}); }
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(mapData[id]) setTimeout(() => initMap(id), 60);
+}
+
+function currentTab(){
+  const a = document.querySelector('.panel.active');
+  return a ? a.id.replace('panel-','') : null;
+}
+
+function flash(el){
+  if(el && el.classList.contains('card')){ el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+}
+
+function goTo(tab, anchor){
+  if(currentTab() !== tab) showTab(tab);
+  setTimeout(() => { const el = document.getElementById(anchor); scrollToEl(el); flash(el); }, 120);
+}
+
+function scrollToCard(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const panel = el.closest('.panel');
+  const tab = panel ? panel.id.replace('panel-','') : null;
+  if(tab && currentTab() !== tab){ goTo(tab, id); return; }
+  scrollToEl(el); flash(el);
+}
+
+function scrollToMap(tab, anchor){
+  if(currentTab() === tab){
+    initMap(tab); scrollToEl(document.getElementById(anchor));
+  } else {
+    showTab(tab);
+    setTimeout(() => scrollToEl(document.getElementById(anchor)), 160);
+  }
+}
+
+function initMap(countryId){
+  const d = mapData[countryId];
+  if(!d) return;
+  if(mapsInitialized[countryId]){ maps[countryId].invalidateSize(); return; }
+  if(typeof L === 'undefined') return;
+  const m = L.map('leaflet-' + countryId, {scrollWheelZoom:false}).setView(d.center, d.zoom);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'
+  }).addTo(m);
+  const icon = L.divIcon({className:'grad-icon', html:'🎓', iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-12]});
+  const pts = [];
+  d.unis.forEach(u => {
+    const html = `<div class="pop-g">${u.name}</div><div class="pop-u">${u.school}</div>
+      <div class="pop-btns">
+        <a href="${u.webUrl}" target="_blank" rel="noopener">Ver grado</a>
+        <button onclick="scrollToCard('${u.id}')">Ver ficha</button>
+        <a href="${u.mapsUrl}" target="_blank" rel="noopener">Google Maps</a>
+      </div>`;
+    L.marker([u.lat, u.lng], {icon}).addTo(m).bindPopup(html);
+    pts.push([u.lat, u.lng]);
+  });
+  if(pts.length > 1) m.fitBounds(pts, {padding:[50,50], maxZoom:d.zoom + 4});
+  maps[countryId] = m;
+  mapsInitialized[countryId] = true;
+  setTimeout(() => m.invalidateSize(), 100);
+}
+</script>
+</body>
+</html>
