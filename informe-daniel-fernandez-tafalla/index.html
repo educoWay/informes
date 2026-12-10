@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe personalizado de opciones de grado · Daniel Fernández Tafalla · educoWay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --teal:#0a9baa; --teal-dark:#077a87; --teal-light:#e0f5f7; --navy:#0d2b3e;
+  --bg:#f4f8fa; --border:#c8e0e5; --muted:#6b7f8a; --text:#1f2f3a;
+  --red:#c62828; --red-bg:#fdecea; --orange:#e67e00; --orange-bg:#fff3e0; --green:#2e7d32; --green-bg:#e8f5e9;
+  --gold:#b8860b; --gold-bg:#fff6d6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--text);background:var(--bg)}
+a{color:var(--teal-dark)}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:var(--navy);line-height:1.25}
+
+/* ---------- Header ---------- */
+header.site{position:sticky;top:0;z-index:1000;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.head-inner{max-width:1100px;margin:0 auto;padding:14px 24px 8px;display:flex;align-items:center;gap:22px}
+.head-logo{width:92px;flex-shrink:0}
+.head-logo svg{width:100%;height:auto;display:block}
+.logo-white path{fill:#ffffff}
+.head-text h1{color:#fff;margin:0;font-size:1.45rem}
+.head-text .for{font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em;font-size:.95rem;color:#a9dbe1;margin-top:2px}
+.head-text .for strong{font-weight:700;color:#fff}
+nav.tabs{max-width:1100px;margin:0 auto;padding:0 18px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.tab-btn{background:transparent;border:none;color:#c9e6ea;font-family:inherit;font-size:.92rem;font-weight:500;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:color .2s,border-color .2s}
+.tab-btn:hover{color:#fff}
+.tab-btn.active{color:#fff;border-bottom-color:var(--teal)}
+
+/* ---------- Flags (pure CSS) ---------- */
+.flag{display:inline-flex;width:22px;height:15px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex-shrink:0;position:relative}
+.flag.big{width:66px;height:45px;border-radius:5px}
+.flag-nl{flex-direction:column}
+.flag-nl span{flex:1;display:block}
+.flag-nl span:nth-child(1){background:#ae1c28}.flag-nl span:nth-child(2){background:#fff}.flag-nl span:nth-child(3){background:#21468b}
+.flag-be span{flex:1;display:block}
+.flag-be span:nth-child(1){background:#000}.flag-be span:nth-child(2){background:#fdda24}.flag-be span:nth-child(3){background:#ef3340}
+.flag-dk{background:#c8102e}
+.flag-dk span{position:absolute;background:#fff;display:block}
+.flag-dk span:nth-child(1){left:0;right:0;top:42.85%;height:14.3%}
+.flag-dk span:nth-child(2){top:0;bottom:0;left:32.4%;width:10.8%}
+
+/* ---------- Layout ---------- */
+main{max-width:1100px;margin:0 auto;padding:28px 24px 60px}
+.panel{display:none;animation:fade .25s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.box{background:#fff;border:2px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:24px}
+.box h2{margin-top:0}
+.red{color:#ee0000;font-weight:500}
+.green{color:#2e7d32;font-weight:500}
+.hl{color:var(--teal-dark);font-weight:700}
+
+/* ---------- Index ---------- */
+.index-country{margin:18px 0 6px;display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--navy);font-weight:600}
+.index-list{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.index-list a{display:block;text-decoration:none;padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.index-list a:hover{border-color:var(--teal);box-shadow:0 4px 14px rgba(10,155,170,.15)}
+.ix-degree{display:block;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:400;color:var(--navy)}
+.ix-uni{display:block;font-family:'Playfair Display',serif;font-size:11.5px;font-style:italic;color:var(--muted);margin-top:2px}
+
+/* ---------- Country intro ---------- */
+.country-intro{display:flex;gap:24px;align-items:flex-start}
+.country-intro h2{margin:0 0 8px;font-size:2rem}
+.country-meta{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+.chip{background:var(--teal-light);border:1px solid var(--teal);color:var(--teal-dark);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:700}
+.section-sep{display:flex;align-items:center;gap:14px;margin:34px 0 18px;color:var(--teal-dark);font-weight:700;letter-spacing:.14em;font-size:.82rem}
+.section-sep::before,.section-sep::after{content:"";flex:1;height:2px;background:var(--border)}
+
+/* ---------- Cards ---------- */
+.card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:24px 26px;margin-bottom:24px;box-shadow:0 2px 6px rgba(13,43,62,.04);transition:border-color .25s,box-shadow .25s;scroll-margin-top:150px}
+.card:hover{border-color:var(--teal);box-shadow:0 10px 28px rgba(13,43,62,.12)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.card-title{margin:0;font-size:1.45rem}
+.card-title a{color:var(--navy);text-decoration:none;transition:color .2s}
+.card-title a:hover{color:var(--teal)}
+.card-title .click{display:inline-block;font-size:.9em;margin-left:6px;transition:transform .2s}
+.card-title a:hover .click{transform:scale(1.3)}
+.uni{color:var(--teal);font-weight:700;margin-top:4px}
+.diff{flex-shrink:0;border:1.5px solid;border-radius:8px;padding:5px 12px;font-size:.82rem;font-weight:700;white-space:nowrap}
+.diff-red{color:var(--red);background:var(--red-bg);border-color:var(--red)}
+.diff-orange{color:var(--orange);background:var(--orange-bg);border-color:var(--orange)}
+.diff-green{color:var(--green);background:var(--green-bg);border-color:var(--green)}
+.lang-box{display:flex;align-items:center;gap:10px;margin:16px 0 4px;background:#eef6ff;border:1.5px solid #9cc3e8;border-radius:10px;padding:9px 14px;font-size:.92rem;color:var(--navy)}
+.lang-box .lang-tag{background:#1c57a5;color:#fff;border-radius:6px;padding:2px 9px;font-size:.75rem;font-weight:700;letter-spacing:.06em}
+.rank-label{color:var(--muted);font-size:.78rem;margin-top:14px}
+.ranks{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}
+.rank{background:var(--teal-light);color:var(--teal-dark);border-radius:6px;padding:3px 10px;font-size:.82rem;font-weight:700}
+.rank.gold{background:var(--gold-bg);color:var(--gold);border:1px solid #e8c766}
+.rank.none{background:#f1f3f4;color:var(--muted);font-weight:500}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:18px 0}
+.meta{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px 13px}
+.meta .k{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.meta .v{display:block;font-size:.93rem;color:var(--navy);font-weight:500}
+.pending{color:var(--orange);font-style:italic;font-weight:500}
+.map-btn{margin-top:6px;background:var(--teal-light);border:1px solid var(--teal);color:var(--teal-dark);font-family:inherit;font-size:.74rem;font-weight:700;border-radius:6px;padding:2px 9px;cursor:pointer}
+.map-btn:hover{background:var(--teal);color:#fff}
+.desc{background:#f2f9fb;border-left:4px solid var(--teal);border-radius:0 9px 9px 0;padding:14px 18px;margin:6px 0 14px}
+.desc p{margin:0 0 10px}.desc p:last-child{margin:0}
+details{border:1.5px solid var(--border);border-radius:10px;margin-top:10px;background:#fff}
+details summary{cursor:pointer;padding:11px 16px;font-weight:700;color:var(--teal-dark);list-style:none;display:flex;align-items:center;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+details .inner{padding:2px 20px 16px;font-size:.95rem}
+details .inner h4{margin:14px 0 4px;color:var(--navy);font-size:.95rem}
+details .inner ul{margin:4px 0 8px;padding-left:22px}
+.deadline{background:#fff8d6;border:1.5px solid #f0cf4a;border-radius:9px;padding:10px 14px;margin:12px 0;font-weight:500}
+.deadline strong{color:#8a6d00}
+.notice{background:#fff8d6;border:2px solid #f0cf4a;border-radius:12px;padding:16px 20px;margin-bottom:24px}
+
+/* ---------- Map ---------- */
+.map-wrap{scroll-margin-top:150px}
+.map{height:460px;border-radius:12px;border:2px solid var(--border);margin-top:8px}
+.grad-icon{font-size:24px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.popup h4{margin:0 0 2px;font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--navy)}
+.popup .s{font-family:'Playfair Display',serif;font-style:italic;color:var(--muted);font-size:.82rem;margin-bottom:8px}
+.popup .btns{display:flex;flex-wrap:wrap;gap:5px}
+.popup .btns a,.popup .btns button{font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:700;border-radius:6px;padding:4px 8px;cursor:pointer;text-decoration:none;border:1px solid var(--teal);background:var(--teal-light);color:var(--teal-dark)}
+.popup .btns a.primary{background:var(--teal);color:#fff}
+
+/* ---------- Footer ---------- */
+footer{text-align:center;padding:30px 20px 40px;color:var(--muted);font-size:.85rem}
+footer .flogo{width:120px;opacity:.55;margin:0 auto 8px}
+footer .flogo svg{width:100%;height:auto}
+
+@media (max-width:700px){
+  .head-inner{gap:14px;padding:12px 16px 6px}.head-logo{width:66px}.head-text h1{font-size:1.1rem}
+  .card-head{flex-direction:column}.box,.card{padding:18px}
+  .country-intro{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="head-inner">
+    <div class="head-logo logo-white" aria-label="educoWay">
+      <svg viewBox="0 0 406.8 219.7" xmlns="http://www.w3.org/2000/svg" role="img"><title>educoWay</title><g><path fill="#1C57A5" d="M46.6,75.7c-2,1.7-4.3,2.5-7,2.5c-2.3,0-4.3-0.5-6-1.6L63.3,60c-0.9-4.2-2.7-8-5.3-11.6c-2.6-3.5-5.8-6.4-9.7-8.6c-3.9-2.2-8.2-3.2-13-3.2c-5.2,0-9.9,1.3-13.9,3.9c-4,2.6-7.2,6.1-9.5,10.6c-2.3,4.4-3.4,9.2-3.4,14.4c0,5.7,1.3,10.9,3.8,15.7c2.5,4.8,6.1,8.6,10.9,11.3c4.7,2.8,10.2,4.2,16.5,4.2c3.4,0,6.6-0.6,9.6-1.7c3-1.2,5.7-2.7,8.1-4.7c2.4-2,4.4-4.4,6-7.2L50.9,69.7C50,72,48.6,74,46.6,75.7z M29,59.9c0.6-1.5,1.5-2.7,2.7-3.6c1.2-0.8,2.5-1.3,4-1.3c2.2,0,4.1,0.9,5.6,2.6c0.4,0.4,0.7,0.9,1,1.5l-14.2,7.7c0-0.4-0.1-0.9-0.1-1.3C28,63.3,28.3,61.4,29,59.9z"/><path fill="#1C57A5" d="M108.9,8.8v31.8c-0.1,0-0.1-0.1-0.2-0.1c-3.7-2.6-8.1-3.9-13.4-3.9c-5.3,0-10.1,1.3-14.3,4c-4.2,2.7-7.5,6.3-9.9,10.9c-2.4,4.6-3.5,9.7-3.5,15.2c0,5.5,1.2,10.6,3.5,15.2c2.4,4.6,5.6,8.2,9.9,10.9c4.2,2.7,9,4,14.3,4c5.2,0,9.7-1.3,13.4-3.9c0.1,0,0.1-0.1,0.2-0.1v2.9h20V8.8H108.9z M107.4,74.3c-1,2-2.3,3.5-3.9,4.3c-1.6,0.9-3.4,1.3-5.2,1.3c-2,0-3.8-0.4-5.5-1.3c-1.7-0.9-3-2.3-4-4.3c-1-2-1.6-4.6-1.6-7.7c0-2.8,0.5-5.2,1.6-7.2c1-2,2.4-3.6,4.1-4.6c1.7-1,3.5-1.6,5.4-1.6c1.8,0,3.5,0.5,5.1,1.6c1.7,1,3,2.6,4,4.6c1,2,1.5,4.5,1.5,7.2C108.9,69.7,108.4,72.3,107.4,74.3z"/><path fill="#1C57A5" d="M154.9,37.7V64c0,4.2,0.5,7.5,1.5,9.7c1,2.2,3,3.4,6.1,3.4c3,0,5-1.1,6.1-3.4c1.1-2.3,1.6-5.5,1.6-9.7V37.7h20v31.2c0,9.2-2.5,16.1-7.6,20.6c-5.1,4.6-11.8,7-20.1,7.1c-8.2,0.2-14.9-2.1-20-6.8c-5.1-4.7-7.6-11.7-7.6-20.9V37.7H154.9z"/><path fill="#1C57A5" d="M199.1,50.9c2.7-4.5,6.4-8.1,11.3-10.6c4.9-2.5,10.6-3.8,17.1-3.8c3.6,0,6.7,0.3,9.3,0.8c2.6,0.5,5,1.3,7.2,2.4v20.6c-1.5-1.8-3.5-3.1-6-4c-2.5-0.9-5.2-1.4-8.2-1.4c-2.7,0-5.1,0.5-7.2,1.6c-2.1,1.1-3.8,2.5-5,4.3c-1.2,1.8-1.8,3.7-1.8,5.8c0,2.1,0.6,4,1.8,5.8c1.2,1.8,2.8,3.2,5,4.3c2.1,1.1,4.5,1.6,7.2,1.6c3,0,5.7-0.5,8.2-1.4c2.5-0.9,4.5-2.3,6-4v20.6c-2.2,1.1-4.6,1.9-7.2,2.4c-2.6,0.5-5.7,0.8-9.3,0.8c-6.5,0-12.2-1.3-17.1-3.8c-4.9-2.5-8.7-6-11.3-10.6c-2.7-4.5-4-9.8-4-15.7C195.1,60.6,196.4,55.4,199.1,50.9z"/><path fill="#1C57A5" d="M261.7,93c-4.6-2.5-8.2-6-10.8-10.6c-2.5-4.5-3.8-9.8-3.8-15.7c0-6.2,1.3-11.6,4-16.2c2.7-4.5,6.4-8,11-10.3c4.6-2.4,9.8-3.5,15.5-3.5c5.7,0,10.9,1.2,15.5,3.5c4.6,2.4,8.3,5.8,11,10.3c2.7,4.5,4,9.9,4,16.2c0,5.9-1.3,11.2-3.8,15.7c-2.5,4.5-6.1,8.1-10.8,10.6c-4.6,2.5-9.9,3.8-16,3.8S266.3,95.5,261.7,93z M268.5,72.7c0.8,1.8,1.9,3.4,3.5,4.5s3.4,1.7,5.7,1.7c2.2,0,4.1-0.6,5.7-1.7c1.5-1.2,2.7-2.7,3.5-4.5c0.8-1.9,1.2-3.9,1.2-6c0-2.2-0.4-4.2-1.2-6c-0.8-1.9-1.9-3.4-3.5-4.5c-1.5-1.2-3.4-1.7-5.7-1.7c-2.2,0-4.1,0.6-5.7,1.7s-2.7,2.7-3.5,4.5c-0.8,1.8-1.2,3.9-1.2,6C267.4,68.9,267.7,70.9,268.5,72.7z"/><g><path fill="#1C57A5" d="M207.9,104.2v26.4c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9c-1.2-2.6-1.8-6-1.8-10.3v-26.4H185h-7.3h-6.4v26.4c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9c-1.2-2.6-1.8-6-1.8-10.3v-26.4h-20v28.9c0,9.6,2.3,17,6.8,22.3c4.5,5.3,10.7,7.9,18.6,7.7c5.2-0.1,9.7-1.3,13.4-3.6c3.3-2,5.9-4.9,7.8-8.7c1.9,3.8,4.5,6.8,7.8,8.9c3.7,2.3,8.1,3.5,13.3,3.4c7.9-0.2,14.2-2.8,18.7-8c4.5-5.2,6.8-12.5,6.8-22.1v-28.9H207.9z"/><path fill="#1C57A5" d="M281.2,109.4c-5.4-4.2-13.6-6.4-24.7-6.4c-3.4,0-6.6,0.3-9.5,0.8c-2.9,0.5-5.5,1.2-7.6,2v17.8c2.6-1,5.1-1.8,7.4-2.3c2.3-0.5,4.8-0.8,7.4-0.8c4.5,0,8.4,0.6,11.5,1.9c3.1,1.3,4.7,3.3,4.7,6.1v0.3c-1.1-0.9-2.4-1.7-3.8-2.4c-3.4-1.7-7.4-2.5-11.9-2.5c-5.2,0-9.5,0.8-13.1,2.5c-3.5,1.7-6.2,4-7.9,6.9c-1.7,2.9-2.6,6.3-2.6,10.2c0,3.7,1,7.1,3,10.1c2,3,4.8,5.4,8.4,7.1c3.6,1.7,7.6,2.5,12.2,2.5c4.5,0,8.5-0.9,11.9-2.6c1.4-0.7,2.7-1.5,3.8-2.5v3.9h18.8v-33.4C289.2,120.1,286.5,113.7,281.2,109.4z M269.3,145.6c-0.7,0.8-1.8,1.4-3.2,1.9c-1.4,0.5-3,0.8-4.9,0.8c-2.9,0-5.1-0.5-6.9-1.4c-1.7-0.9-2.6-2-2.6-3.4c0-1.3,0.9-2.4,2.6-3.4c1.7-0.9,4-1.4,6.9-1.4c1.8,0,3.5,0.2,4.9,0.6c1.4,0.4,2.4,1,3.2,1.6c0.7,0.7,1.1,1.3,1.1,2v0.1C270.4,144,270,144.8,269.3,145.6z"/><path fill="#1C57A5" d="M370.9,145L362,155l9.2,9.3h-17.2v-1.8v-38.7v-19.5H334v19.5v8.3c0,7.3-2.3,13.8-9.4,13.8s-9.4-6.5-9.4-13.8v-27.8h-20v31.1c0,15.2,5.4,27.5,20.6,27.5c6.3,0,12.5-1.3,18.1-6.2v8.1c-25.2,0.1-38.8,8.7-38.8,24.8c0,9.5,6.2,21.7,27.6,21.7c13,0,31.1-7.1,31.1-31.4v-0.2l18.3,0.2l-8.4,9l9.8,8.9l24.6-27.6L370.9,145z M322.8,194.7c-5,0-8.6-2.4-8.5-6.7c0-6,8.3-8.5,19.7-8.5C334,186.7,330.3,194.7,322.8,194.7z"/></g></g></svg>
+    </div>
+    <div class="head-text">
+      <h1>Informe personalizado de opciones de grado</h1>
+      <div class="for">Preparado para <strong>Daniel Fernández Tafalla</strong></div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="intro" onclick="showTab('intro', this)">Introducción</button>
+    <button class="tab-btn" data-tab="rvs" onclick="showTab('rvs', this)">Research vs Applied Sciences</button>
+    <button class="tab-btn" data-tab="nl" onclick="showTab('nl', this)"><span class="flag flag-nl"><span></span><span></span><span></span></span>Países Bajos</button>
+    <button class="tab-btn" data-tab="dk" onclick="showTab('dk', this)"><span class="flag flag-dk"><span></span><span></span></span>Dinamarca</button>
+    <button class="tab-btn" data-tab="be" onclick="showTab('be', this)"><span class="flag flag-be"><span></span><span></span><span></span></span>Bélgica</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===================== INTRODUCCIÓN ===================== -->
+<section class="panel active" id="panel-intro">
+  <div class="box">
+    <p>Hola Daniel,</p>
+    <p>Enhorabuena de nuevo por tu valentía y gracias por haber confiado en nosotros para acompañarte en este gran paso. Estoy convencido de que estás tomando una decisión súper acertada, de la que te alegrarás y acordarás toda la vida.</p>
+    <p>Estos días he estado trabajando en la búsqueda de grados en química, ingeniería química, y programas afines que, según lo que hemos hablado, podrían interesarte.</p>
+    <p>Te dejo primero un índice para que te ayude a localizar las opciones en el listado, y a continuación el listado completo con todos los detalles relevantes, junto con unas indicaciones finales:</p>
+  </div>
+
+  <div class="box">
+    <h2>Índice de opciones</h2>
+
+    <div class="index-country"><span class="flag flag-nl"><span></span><span></span><span></span></span>Países Bajos</div>
+    <ul class="index-list">
+      <li><a href="#fontys-chem" onclick="goTo('nl','fontys-chem');return false;"><span class="ix-degree">Chemistry and Chemical Engineering</span><span class="ix-uni">Fontys University of Applied Sciences</span></a></li>
+      <li><a href="#rug-chemeng" onclick="goTo('nl','rug-chemeng');return false;"><span class="ix-degree">Chemical Engineering</span><span class="ix-uni">University of Groningen</span></a></li>
+      <li><a href="#rug-lst" onclick="goTo('nl','rug-lst');return false;"><span class="ix-degree">Life Science &amp; Technology</span><span class="ix-uni">University of Groningen</span></a></li>
+      <li><a href="#um-circular" onclick="goTo('nl','um-circular');return false;"><span class="ix-degree">Circular Engineering</span><span class="ix-uni">Maastricht University</span></a></li>
+      <li><a href="#ut-cse" onclick="goTo('nl','ut-cse');return false;"><span class="ix-degree">Chemical Science &amp; Engineering</span><span class="ix-uni">University of Twente</span></a></li>
+    </ul>
+
+    <div class="index-country"><span class="flag flag-dk"><span></span><span></span></span>Dinamarca</div>
+    <ul class="index-list">
+      <li><a href="#dtu-geneng" onclick="goTo('dk','dtu-geneng');return false;"><span class="ix-degree">General Engineering</span><span class="ix-uni">Technical University of Denmark (DTU)</span></a></li>
+      <li><a href="#aau-chembio" onclick="goTo('dk','aau-chembio');return false;"><span class="ix-degree">Chemical Engineering and Biotechnology</span><span class="ix-uni">Aalborg University</span></a></li>
+      <li><a href="#ruc-natsci" onclick="goTo('dk','ruc-natsci');return false;"><span class="ix-degree">International Bachelor in Natural Sciences</span><span class="ix-uni">Roskilde University</span></a></li>
+      <li><a href="#absalon-biotech" onclick="goTo('dk','absalon-biotech');return false;"><span class="ix-degree">Engineering in Biotechnology</span><span class="ix-uni">University College Absalon</span></a></li>
+      <li><a href="#via-climate" onclick="goTo('dk','via-climate');return false;"><span class="ix-degree">Climate and Supply Engineering</span><span class="ix-uni">VIA University College</span></a></li>
+    </ul>
+
+    <div class="index-country"><span class="flag flag-be"><span></span><span></span><span></span></span>Bélgica</div>
+    <ul class="index-list">
+      <li><a href="#kul-engtech" onclick="goTo('be','kul-engtech');return false;"><span class="ix-degree">Bachelor of Engineering Technology</span><span class="ix-uni">KU Leuven</span></a></li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>¿Qué tienes que hacer ahora?</h2>
+    <p>Echa un vistazo a todas las opciones, explora el perfil de las ciudades, mira los videos, lee el contenido de las webs (asignaturas, especializaciones, etc.) y ve apuntando cualquier duda que te surja y pensando en qué opciones te gustan más. Cuando hayas terminado, avísame y buscamos un día y hora para tener una reunión, comentar las opciones y resolver dudas.</p>
+    <p>¡Un saludo!</p>
+  </div>
+</section>
+
+<!-- ===================== RESEARCH VS APPLIED ===================== -->
+<section class="panel" id="panel-rvs">
+  <div class="box">
+    <h2>Research vs Applied Sciences Universities</h2>
+    <p>Como creo que ya te hemos explicado, en la mayoría de países europeos tenemos que diferenciar entre <u>2 tipos de universidades</u>: "<em>Research</em>" y "<em>Applied Sciences</em>". Los dos tipos de universidad comparten muchos puntos muy atractivos, pero para entender bien estos dos sistemas, es interesante fijarse en sus principales diferencias:</p>
+
+    <h3>Metodología teórica vs práctica</h3>
+    <p>Las universidades de <em>Applied Sciences</em> destacan por usar una metodología muy práctica llamada PBL (<em>Project</em>/<em>Problem Based Learning</em>). Se trata de imitar desde el primer año un entorno de trabajo real por proyectos, en los que hay que colaborar con compañeros, investigar para encontrar y evaluar soluciones y consensuar una estrategia que después debe ser implementada en conjunto. Es una metodología súper interesante (la misma que se usa en Dinamarca) y que facilita mucho el aprendizaje y la obtención de habilidades reales que podrás aplicar en cuanto te gradúes. Este tipo de universidades casi siempre incluyen un periodo de prácticas profesionales obligatorio de 1 semestre. Las universidades de <em>Research</em> no tienen este enfoque tan práctico, sino que intentan sentar unas bases profundas de teoría y de habilidades de investigación para que los estudiantes luego elijan un máster en el que especializarse y donde sí adquieran habilidades más reales (más aplicables a su posición laboral). Estas universidades no suelen incluir prácticas dentro del grado.</p>
+
+    <h3>Duración</h3>
+    <p>Las universidades de <em>Applied Sciences</em> duran un año más (4 años, 240 ECTS) porque incluyen prácticas en empresa y porque están pensadas para que accedas directamente al mercado laboral sin pasar por un máster.</p>
+    <p>Las de <em>Research</em> duran solo 3 años (180 ECTS) porque no tienen prácticas y se suelen complementar con un máster de 1 o 2 años.</p>
+
+    <h3>Ranking / Prestigio</h3>
+    <p>El principal motivo por el cual se podría escoger una universidad de <em>Research</em> es por el mayor ranking y prestigio que estas universidades tienen.</p>
+    <p>Las universidades de <em>Applied Sciences</em> (<em>Hogeschools</em> en holandés) a veces son infravaloradas entre los estudiantes por no aparecer en los rankings internacionales (no tienen facultades de investigación que desarrollen estudios ni publicaciones científicas que es lo que más puntúa en los rankings).</p>
+
+    <h3>Acceso a Másteres</h3>
+    <p>Aquí es importante diferenciar si tu máster será en Holanda u otro país. Si es fuera de Holanda, ambos títulos te dan las mismas oportunidades. Si se trata de Holanda, con tu título de universidad de <em>Research</em> podrás acceder a másteres tanto en universidades de <em>Research</em> como <em>Applied Sciences</em>. En cambio, con tu título de <em>Applied Sciences</em> podrás acceder a másteres en universidades de <em>Applied Sciences</em>, pero si quieres acceder a universidades de <em>Research</em>, te pedirán cursar un pre-máster (de 1 semestre o un año de duración).</p>
+
+    <p>Para que tengas más información, te dejo dos enlaces interesantes de 2 fuentes distintas (una universidad de <em>Research</em> y otra de <em>Applied Sciences</em>):</p>
+    <ul>
+      <li><a href="https://www.rug.nl/education/bachelor/international-students/study-choice-and-information/choose-a-study/" target="_blank" rel="noopener">Applied Science vs. Research University</a></li>
+      <li><a href="https://www.inholland.nl/inhollandcom/about-inholland/types-of-universities/" target="_blank" rel="noopener">Types of universities in the Netherlands</a></li>
+    </ul>
+    <p>Ahora sí, habiendo comentado estos detalles, te paso las opciones de estudio más interesantes para tu caso particular:</p>
+  </div>
+</section>
+
+<!-- ===================== PAÍSES BAJOS ===================== -->
+<section class="panel" id="panel-nl">
+  <div class="box country-intro">
+    <span class="flag flag-nl big"><span></span><span></span><span></span></span>
+    <div>
+      <h2>Países Bajos</h2>
+      <div class="country-meta">
+        <span class="chip">Matrícula: 2.771 €/año</span>
+        <span class="chip">Alojamiento: ~850 €/mes de media</span>
+      </div>
+      <p>Los estudiantes europeos se benefician de una subvención parcial de los <u>estudios</u> universitarios a nivel de grado en Países Bajos, lo cual ubica el coste de matrícula en <span class="hl">2.771 €/año</span>.</p>
+      <p>Cabe destacar que el alojamiento en Paises Bajos suele ser más elevado en comparación a otros países europeos, siendo la media 850 euros, aunque llegando a marcar una media superior a los 1000 euros en ciudades grandes como Ámsterdam, Rotterdam, La Haya o Eindhoven.</p>
+    </div>
+  </div>
+
+  <div class="section-sep">UNIVERSITIES OF APPLIED SCIENCES</div>
+
+  <!-- Fontys -->
+  <article class="card" id="fontys-chem">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://www.fontys.nl/en/Programmes/Applied-Science-Chemistry-Chemical-Engineering-bachelor-full-time.htm" target="_blank" rel="noopener">Chemistry and Chemical Engineering<span class="click">🖱️</span></a></h3>
+        <div class="uni">Fontys University of Applied Sciences · Eindhoven</div>
+      </div>
+      <span class="diff diff-green">Dificultad: Baja</span>
+    </div>
+    <div class="lang-box"><span class="lang-tag">EN</span><span><strong>Idioma de impartición:</strong> este grado se imparte en inglés.</span></div>
+    <div class="rank-label">Ranking de la universidad:</div>
+    <div class="ranks"><span class="rank none">No aparece en el ranking de Shanghái</span></div>
+    <div class="meta-grid">
+      <div class="meta"><span class="k">Ciudad</span><span class="v">Eindhoven (250.000 habitantes)</span><button class="map-btn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div>
+      <div class="meta"><span class="k">Duración</span><span class="v">4 años (240 ECTS)</span></div>
+      <div class="meta"><span class="k">Coste</span><span class="v">2.771 €</span></div>
+      <div class="meta"><span class="k">Idioma de impartición</span><span class="v">Inglés</span></div>
+      <div class="meta"><span class="k">Fecha límite</span><span class="v">May 1st</span></div>
+    </div>
+    <div class="desc"><p>En Ciencias Aplicadas, explorarán la química y la tecnología mediante la experimentación, la colaboración y el aprendizaje, tanto teórico como práctico. Mediante trabajo de laboratorio, proyectos innovadores y tareas en grupo, desarrollarás las habilidades necesarias para resolver problemas del mundo real.</p></div>
+    <details>
+      <summary>Ver perfil de la ciudad</summary>
+      <div class="inner"><p>Eindhoven es una ciudad de aproximadamente 250.000 habitantes, moderna, dinámica y con un marcado carácter tecnológico e innovador. Su ambiente universitario gira en torno a instituciones como Eindhoven University of Technology (TU/e) y Fontys, que atraen a estudiantes de numerosos países. Cerca del 20% de los estudiantes universitarios son internacionales, lo que favorece un entorno multicultural y el uso habitual del inglés. La bicicleta es el medio de transporte más característico y práctico para desplazarse, complementado por autobuses urbanos y trenes. No es necesario disponer de coche para vivir y estudiar en la ciudad. Su oferta cultural incluye el Van Abbemuseum, el barrio creativo Strijp-S y eventos internacionales como Dutch Design Week y el festival de luces GLOW. <strong>Dato curioso:</strong> Eindhoven es conocida como la «Ciudad de la Luz» por su vinculación histórica con Philips, fundada allí en 1891. Además, su aeropuerto está conectado con el centro mediante autobús, facilitando los desplazamientos de estudiantes y familiares.</p></div>
+    </details>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="inner">
+        <h4>Requisitos académicos</h4>
+        <ul><li>Título de bachillerato aprobado<ul><li><em>Incluyendo notas satisfactorias en Matemáticas y Química</em></li></ul></li></ul>
+        <h4>Inglés</h4>
+        <ul><li>Tu certificado de C1 en suficiente</li></ul>
+        <h4>Fechas</h4>
+        <ul>
+          <li><strong>Fecha de inicio:</strong> 31 de agosto</li>
+          <li><strong>Apertura de proceso de aplicación:</strong> October 1st</li>
+          <li><strong>Fecha de resolución:</strong> 4 – 6 semanas después de enviar aplicación</li>
+        </ul>
+        <div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> May 1st</div>
+        <h4>Proceso de selección</h4>
+        <p>No hay proceso de selección. Cumplir los requisitos de</p>
+      </div>
+    </details>
+  </article>
+
+  <div class="section-sep">RESEARCH UNIVERSITIES</div>
+
+  <!-- Groningen Chemical Engineering -->
+  <article class="card" id="rug-chemeng">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://www.rug.nl/bachelors/chemical-engineering/?lang=en" target="_blank" rel="noopener">Chemical Engineering<span class="click">🖱️</span></a></h3>
+        <div class="uni">University of Groningen · Groningen</div>
+      </div>
+      <span class="diff diff-green">Dificultad: Baja</span>
+    </div>
+    <div class="lang-box"><span class="lang-tag">EN</span><span><strong>Idioma de impartición:</strong> este grado se imparte en inglés.</span></div>
+    <div class="rank-label">Ranking de la universidad:</div>
+    <div class="ranks"><span class="rank gold">#84 del mundo (Shanghái)</span><span class="rank">#301-400 en Ingeniería Química (Shanghái)</span></div>
+    <div class="meta-grid">
+      <div class="meta"><span class="k">Ciudad</span><span class="v">Groningen (245.000 habitantes)</span><button class="map-btn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div>
+      <div class="meta"><span class="k">Duración</span><span class="v">3 años (180 ECTS)</span></div>
+      <div class="meta"><span class="k">Coste</span><span class="v">2.771 €</span></div>
+      <div class="meta"><span class="k">Idioma de impartición</span><span class="v">Inglés</span></div>
+      <div class="meta"><span class="k">Fecha límite</span><span class="v">1 de mayo</span></div>
+    </div>
+    <div class="desc">
+      <p>En este grado explorarás cómo diseñar procesos químicos sostenibles a gran escala: desde desarrollar nuevos productos y catalizadores hasta garantizar que las fábricas operen de forma limpia, segura y eficiente. Empezarás dominando las bases de la química y la ingeniería, y avanzarás hacia proyectos reales, donde aprenderás a crear biocombustibles o materiales innovadores con un enfoque crítico y práctico.</p>
+      <p>Además, estudiarás en un entorno único donde puedes elegir entre Ingeniería Química y Química tras el primer año, sin necesidad de decidir de inmediato. Esto te ofrece flexibilidad para explorar lo que más se adapta a ti. La universidad está entre las más prestigiosas de Europa y te permite colaborar desde el principio con empresas reales en proyectos que generan un impacto real.</p>
+    </div>
+    <details>
+      <summary>Ver perfil de la ciudad</summary>
+      <div class="inner"><p>Groningen es una de las ciudades universitarias más importantes de Países Bajos, con aproximadamente 245.000 habitantes y unos 60.000 estudiantes. Su ambiente es muy joven, dinámico e internacional, gracias especialmente a la University of Groningen y Hanze University of Applied Sciences. Conviven estudiantes de más de 120 nacionalidades, y el inglés está muy extendido. La bicicleta es el medio de transporte predominante: alrededor del 60% de los desplazamientos se realizan pedaleando. También dispone de autobuses y buenas conexiones ferroviarias; no es necesario tener coche. Su oferta cultural incluye el Groninger Museum, conciertos, teatros y festivales internacionales como Eurosonic y Noorderzon. <strong>Dato curioso:</strong> hay aproximadamente 1,4 bicicletas por habitante y el centro histórico está prácticamente cerrado al tráfico de coches. Además, Groningen está conectada con Ámsterdam por tren en unas dos horas y cuarto, facilitando los viajes y visitas familiares.</p></div>
+    </details>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="inner">
+        <h4>Requisitos académicos</h4>
+        <ul><li>Bachillerato Modalidad Ciencias<ul><li><em>Incluyendo Matematicas II y Fisica y Quimica en <span class="red">I y II</span></em></li></ul></li></ul>
+        <h4>Requisitos de inglés</h4>
+        <ul><li>Tu C1 es suficiente</li></ul>
+        <h4>Fechas</h4>
+        <ul>
+          <li><strong>Fecha de inicio:</strong> 6 de septiembre</li>
+          <li><strong>Apertura de proceso de aplicación:</strong> 1 de octubre</li>
+          <li><strong>Fecha de resolución:</strong> 4 – 6 semanas después de enviar aplicación completa</li>
+        </ul>
+        <div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 1 de mayo</div>
+        <h4>Proceso de selección</h4>
+        <p>No hay proceso de selección, si cumples requisitos consigues plaza</p>
+      </div>
+    </details>
+  </article>
+
+  <!-- Groningen LST -->
+  <article class="card" id="rug-lst">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://www.rug.nl/bachelors/life-science-and-technology/?lang=en" target="_blank" rel="noopener">Life Science &amp; Technology<span class="click">🖱️</span></a></h3>
+        <div class="uni">University of Groningen · Groningen</div>
+      </div>
+      <span class="diff diff-green">Dificultad: Baja-Media</span>
+    </div>
+    <div class="lang-box"><span class="lang-tag">EN</span><span><strong>Idioma de impartición:</strong> este grado se imparte en inglés.</span></div>
+    <div class="rank-label">Ranking de la universidad:</div>
+    <div class="ranks"><span class="rank gold">#84 del mundo (Shanghái)</span><span class="rank">#51-75 en Ciencias Biológicas (Shanghái)</span></div>
+    <div class="meta-grid">
+      <div class="meta"><span class="k">Ciudad</span><span class="v">Groningen (245.000 habitantes)</span><button class="map-btn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div>
+      <div class="meta"><span class="k">Duración</span><span class="v">3 años (180 ECTS)</span></div>
+      <div class="meta"><span class="k">Coste</span><span class="v">2.771 €</span></div>
+      <div class="meta"><span class="k">Idioma de impartición</span><span class="v">Inglés</span></div>
+      <div class="meta"><span class="k">Fecha límite</span><span class="v">1 de mayo</span></div>
+    </div>
+    <div class="desc"><p>El programa internacional de grado en <strong>Ciencias de la Vida y Tecnología (Life Science and Technology)</strong> reúne diversas disciplinas científicas para explorar los mecanismos moleculares de la vida. Estudiarás cómo funcionan los sistemas vivos. Desde el ADN y las proteínas hasta las neuronas y las nanomáquinas, aprenderás a aplicar estos conocimientos en la investigación biomédica, el desarrollo de medicamentos y las tecnologías de diagnóstico. Tanto si te apasiona comprender el funcionamiento del sistema nervioso como desarrollar nuevas terapias o utilizar técnicas avanzadas de microscopía para explorar las células vivas, este programa te proporcionará las herramientas necesarias para profundizar en estos campos. Al finalizar el grado, podrás elegir entre una amplia variedad de programas de máster, como Ciencias Biomoleculares (Biomolecular Sciences) o Ciencias Médico-Farmacéuticas (Medical Pharmaceutical Sciences). Aunque muchos graduados deciden continuar su formación realizando un doctorado (PhD), también podrás incorporarte al mundo laboral en la industria, trabajar como responsable de políticas públicas, ejercer la docencia o desarrollar tu carrera profesional en organismos gubernamentales.</p></div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="inner">
+        <h4>Requisitos académicos</h4>
+        <ul><li>Bachillerato Modalidad Ciencias (including Mathematics in year II; Physics and <span class="red">Chemistry in year I and II</span>)</li></ul>
+        <h4>Requisitos de inglés</h4>
+        <ul>
+          <li>Como has estudiado y vas a seguir estudiando la asignatura de inglés hasta el último año de tu formación secundaria en España, cumples automáticamente con los requisitos de inglés, y no necesitas entregar un certificado oficial de inglés.</li>
+          <li>Tu C1 es suficiente</li>
+        </ul>
+        <h4>Fechas</h4>
+        <ul>
+          <li><strong>Fecha de inicio:</strong> 6 de septiembre</li>
+          <li><strong>Apertura de proceso de aplicación:</strong> 1 de octubre</li>
+          <li><strong>Fecha de resolución:</strong> 4 – 6 semanas después de enviar aplicación completa</li>
+        </ul>
+        <div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 1 de mayo</div>
+        <h4>Proceso de selección</h4>
+        <p>No hay proceso de selección, si cumples requisitos consigues plaza</p>
+      </div>
+    </details>
+  </article>
+
+  <!-- Maastricht -->
+  <article class="card" id="um-circular">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://www.maastrichtuniversity.nl/education/bachelor/programmes/circular-engineering" target="_blank" rel="noopener">Circular Engineering<span class="click">🖱️</span></a></h3>
+        <div class="uni">Maastricht University · Maastricht</div>
+      </div>
+      <span class="diff diff-orange">Dificultad: Media - Alta</span>
+    </div>
+    <div class="lang-box"><span class="lang-tag">EN</span><span><strong>Idioma de impartición:</strong> este grado se imparte en inglés.</span></div>
+    <div class="rank-label">Ranking de la universidad:</div>
+    <div class="ranks"><span class="rank gold">#301-400 del mundo (Shanghái)</span><span class="rank">#201-301 en Biomedical Engineering (Shanghái)</span></div>
+    <div class="meta-grid">
+      <div class="meta"><span class="k">Ciudad</span><span class="v">Maastricht (125.666 habitantes)</span><button class="map-btn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div>
+      <div class="meta"><span class="k">Duración</span><span class="v">3 años (180 ECTS)</span></div>
+      <div class="meta"><span class="k">Coste</span><span class="v">2.771 €</span></div>
+      <div class="meta"><span class="k">Idioma de impartición</span><span class="v">Inglés</span></div>
+      <div class="meta"><span class="k">Fecha límite</span><span class="v">1 de mayo</span></div>
+    </div>
+    <div class="desc">
+      <p>En este innovador programa, te formarás como la ingeniera del futuro, diseñando soluciones que cierran ciclos, reducen residuos y crean sistemas alineados con nuestro planeta, no en su contra. Tendrás la oportunidad de especializarte en áreas como Ingeniería Química Circular, Biotecnología Sostenible o Física de Ingeniería para la Manufactura, orientadas a una economía circular. Además, trabajarás con desafíos reales —como rediseñar envases de plástico u optimizar procesos en el sector químico— y colaborarás con empresas e instituciones en los campus Brightlands, creando un impacto directo desde tus primeros pasos académicos.</p>
+      <p>La metodología de aprendizaje se basa en el Problem-Based Learning (PBL) y el Research-Based Learning (RBL), trabajando en grupos reducidos para resolver casos prácticos y desarrollar tu capacidad científica y de diseño sostenible. Esto te permite adquirir habilidades técnicas y de pensamiento crítico esenciales para actuar como puente entre disciplinas y liderar la transición hacia industrias responsables y sostenibles</p>
+    </div>
+    <details>
+      <summary>Ver perfil de la ciudad</summary>
+      <div class="inner"><p>Maastricht es una ciudad universitaria de tamaño medio (unos 123.000 habitantes), con un ambiente joven, acogedor y muy internacional. Más del 60% de los estudiantes de Maastricht University son internacionales, procedentes de más de 120 nacionalidades. Su ambiente académico destaca por el aprendizaje basado en problemas y el trabajo en pequeños grupos. La bicicleta y los desplazamientos a pie son habituales, ya que la ciudad es compacta. También dispone de autobuses y buenas conexiones ferroviarias; no es necesario tener coche. Su oferta cultural incluye museos, teatros, conciertos, festivales y una animada vida de cafeterías. <strong>Dato curioso:</strong> Maastricht está situada en el corazón de la región fronteriza entre Países Bajos, Bélgica y Alemania. Es posible desplazarse en bicicleta a otros países, y Bruselas y Ámsterdam son accesibles en tren, lo que facilita las visitas familiares</p></div>
+    </details>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="inner">
+        <h4>Requisitos académicos</h4>
+        <ul><li>Bachillerato español (sin requisito específico de asignaturas) y una nota media superior a 7,0 en el último curso + la Selectividad con calificación de APTO. Asignaturas obligatorias: Matemáticas, Física, <span class="red">Biología o Química.</span></li></ul>
+        <h4>Requisitos de inglés</h4>
+        <ul><li>Como has estudiado y vas a seguir estudiando la asignatura de inglés hasta el último año de tu formación secundaria en España, cumples automáticamente con los requisitos de inglés, y no necesitas entregar un certificado oficial de inglés.</li></ul>
+        <h4>Fechas</h4>
+        <ul>
+          <li><strong>Fecha de inicio:</strong> 1 de septiembre</li>
+          <li><strong>Apertura de proceso de aplicación:</strong> 1 de octubre</li>
+          <li><strong>Fecha de resolución:</strong> 4 – 6 semanas después de enviar aplicación completa</li>
+        </ul>
+        <div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 1 de mayo</div>
+        <h4>Proceso de selección</h4>
+        <p>No hay proceso de selección</p>
+      </div>
+    </details>
+  </article>
+
+  <!-- Twente -->
+  <article class="card" id="ut-cse">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://www.utwente.nl/en/education/bachelor/programmes/chemical-science-engineering/" target="_blank" rel="noopener">Chemical Science &amp; Engineering<span class="click">🖱️</span></a></h3>
+        <div class="uni">University of Twente · Enschede</div>
+      </div>
+      <span class="diff diff-orange">Dificultad: Media - Alta</span>
+    </div>
+    <div class="lang-box"><span class="lang-tag">EN</span><span><strong>Idioma de impartición:</strong> este grado se imparte en inglés.</span></div>
+    <div class="rank-label">Ranking de la universidad:</div>
+    <div class="ranks"><span class="rank gold">#501-600 del mundo (Shanghái)</span><span class="rank">#301-400 en Química (Shanghái)</span></div>
+    <div class="meta-grid">
+      <div class="meta"><span class="k">Ciudad</span><span class="v">Enschede (163.000 habitantes)</span><button class="map-btn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div>
+      <div class="meta"><span class="k">Duración</span><span class="v">3 años (180 ECTS)</span></div>
+      <div class="meta"><span class="k">Coste</span><span class="v">2.771 €</span></div>
+      <div class="meta"><span class="k">Idioma de impartición</span><span class="v">Inglés</span></div>
+      <div class="meta"><span class="k">Fecha límite</span><span class="v">1 de julio</span></div>
+    </div>
+    <div class="desc"><p>¿Cuál es la forma más eficiente de almacenar energía eléctrica? ¿Qué tipo de filtro sería necesario para separar la mayor cantidad posible de hidrógeno puro de una mezcla de gases? ¿Qué composición tendría un material superconductor capaz de funcionar a temperaturas relativamente elevadas y cómo podría fabricarse? Si este tipo de preguntas despierta tu curiosidad, el grado en <strong>Ciencias e Ingeniería Química (Chemical Science &amp; Engineering)</strong> de la University of Twente es la elección adecuada para ti. En este programa de grado, el enfoque se centra en las aplicaciones tecnológicas de la química. Te convertirás en un experto en ingeniería, diseño y desarrollo de nuevos procesos y materiales (sostenibles), utilizando la química como punto de partida.</p></div>
+    <details>
+      <summary>Ver perfil de la ciudad</summary>
+      <div class="inner"><p>Enschede es una ciudad universitaria de aproximadamente 163.000 habitantes, con unos 30.000 estudiantes. Su ambiente es joven, cercano y dinámico, gracias principalmente a la University of Twente y Saxion University. Destaca por su orientación internacional, con residentes de más de 150 nacionalidades y una importante comunidad de estudiantes extranjeros. La bicicleta es el medio de transporte más habitual para desplazarse entre el centro y la universidad. También dispone de autobuses y conexiones ferroviarias; no es necesario tener coche. Su oferta cultural incluye museos, teatros, conciertos, festivales musicales y una animada vida de cafeterías y restaurantes, especialmente en la plaza Oude Markt. <strong>Dato curioso:</strong> la University of Twente cuenta con un campus residencial que funciona prácticamente como una pequeña ciudad, con alojamiento, instalaciones deportivas, supermercados y espacios culturales. Además, Enschede está junto a la frontera alemana, lo que permite realizar escapadas internacionales fácilmente. <strong>Consejo para la familia:</strong> Enschede suele ofrecer alojamiento más asequible que otras ciudades universitarias neerlandesas, aunque conviene reservarlo con bastante antelación</p></div>
+    </details>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="inner">
+        <h4>Requisitos académicos</h4>
+        <ul>
+          <li>Bachillerato español + Selectividad/EBAU/EvAU</li>
+          <li>5 asignaturas en la fase general (incluyendo Valenciano en tu caso) con una nota media superior a 7,0 en el último curso.</li>
+          <li>Asignaturas obligatorias: Matemáticas (Bachillerato y Selectividad), Física, <span class="red">Química.</span></li>
+        </ul>
+        <h4>Requisitos de inglés</h4>
+        <ul><li>C1 con un puntaje de 169 (Mínimo 162 en los subcomponentes)</li></ul>
+        <h4>Fechas</h4>
+        <ul>
+          <li><strong>Fecha de inicio:</strong> 1 de septiembre</li>
+          <li><strong>Apertura de proceso de aplicación:</strong> 1 de octubre</li>
+          <li><strong>Fecha de resolución:</strong> 4 – 6 semanas después de enviar aplicación completa</li>
+        </ul>
+        <div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 1 de julio</div>
+        <h4>Proceso de selección</h4>
+        <p>No hay proceso de selección</p>
+      </div>
+    </details>
+  </article>
+
+  <div class="box map-wrap" id="map-nl">
+    <h2>Mapa de universidades en Países Bajos</h2>
+    <div class="map" id="leaflet-nl"></div>
+  </div>
+</section>
+
+<!-- ===================== DINAMARCA ===================== -->
+<section class="panel" id="panel-dk">
+  <div class="box country-intro">
+    <span class="flag flag-dk big"><span></span><span></span></span>
+    <div>
+      <h2>Dinamarca</h2>
+      <div class="country-meta">
+        <span class="chip">Matrícula: 0 €/año</span>
+        <span class="chip">Alojamiento: ~600 €/mes</span>
+      </div>
+      <p>Los estudiantes europeos tenemos los <u>estudios</u> subvencionados en Dinamarca, siendo el coste anual que tenemos que pagar de <span class="hl">0€ / año</span>. Adicionalmente, el coste medio del <u>alojamiento</u> en Dinamarca es de aproximadamente 600 € / mes.</p>
+    </div>
+  </div>
+
+  <div class="section-sep">RESEARCH UNIVERSITIES</div>
+
+  <!-- DTU -->
+  <article class="card" id="dtu-geneng">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://www.dtu.dk/english/education/undergraduate/general-engineering" target="_blank" rel="noopener">General Engineering<span class="click">🖱️</span></a></h3>
+        <div class="uni">Technical University of Denmark (DTU) · Lyngby</div>
+      </div>
+      <span class="diff diff-green">Dificultad: Media</span>
+    </div>
+    <div class="lang-box"><span class="lang-tag">EN</span><span><strong>Idioma de impartición:</strong> este grado se imparte en inglés.</span></div>
+    <div class="rank-label">Ranking de la universidad:</div>
+    <div class="ranks"><span class="rank gold">#101-150 del mundo (Shanghái)</span></div>
+    <div class="meta-grid">
+      <div class="meta"><span class="k">Ciudad</span><span class="v">Lyngby (59.000 habitantes)</span><button class="map-btn" onclick="scrollToMap('dk','map-dk')">🗺️ Ver mapa</button></div>
+      <div class="meta"><span class="k">Duración</span><span class="v">3 años (180 ECTS)</span></div>
+      <div class="meta"><span class="k">Coste</span><span class="v">0 €</span></div>
+      <div class="meta"><span class="k">Idioma de impartición</span><span class="v">Inglés</span></div>
+      <div class="meta"><span class="k">Fecha límite</span><span class="v">15 de marzo</span></div>
+    </div>
+    <div class="desc"><p>Como estudiante del Grado en Ingeniería General aprenderás a combinar distintas disciplinas para impulsar el cambio. A lo largo de los tres años de formación te formarás en matemáticas, física, química y biotecnología, adquiriendo una base sólida. Además de comprender la teoría, aplicarás lo aprendido en proyectos prácticos de diseño y construcción, trabajando en equipo y con un enfoque interdisciplinar. Al avanzar en tus estudios podrás especializarte. Una de las opciones más emocionantes para ti es la de <strong>Future Energy</strong>. Con esta especialidad contribuirás a crear un mundo más sostenible desarrollando tecnologías energéticas basadas en la energía eólica o solar, la electrólisis y la química aplicada, e incluso podrás dar rienda suelta a tu espíritu emprendedor. Si te apasiona la idea de innovar en energías limpias y ser parte activa de la transición energética, esta es tu vía ideal.</p></div>
+    <details>
+      <summary>Ver perfil de la ciudad</summary>
+      <div class="inner">
+        <p>Lyngby es una localidad de aproximadamente 59.000 habitantes, situada 15 km al norte de Copenhague. Su ambiente es tranquilo, seguro y académico, con una importante presencia universitaria gracias a la <strong>Technical University of Denmark (DTU)</strong>. El campus cuenta con más de 13.000 estudiantes y una comunidad internacional con más de 100 nacionalidades. La bicicleta es habitual, aunque también dispone de una buena red de autobuses y trenes. No es necesario tener coche: el centro de Copenhague está a unos 20-40 minutos en transporte público, según el trayecto.</p>
+        <p>La oferta cultural incluye cine, conciertos, actividades deportivas, cafeterías y espacios comerciales. Además, está rodeada de bosques, lagos y zonas verdes. <strong>Dato curioso:</strong> el campus de DTU ocupa aproximadamente un kilómetro cuadrado y funciona como una pequeña ciudad universitaria, con residencias, instalaciones deportivas, laboratorios y numerosas actividades estudiantiles.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="inner">
+        <h4>Requisitos académicos</h4>
+        <p>Bachillerato español habiendo cursado un mínimo de horas en determinadas asignaturas durante los tres últimos años académicos (4º de ESO, 1º y 2º de Bachillerato). Los requisitos específicos son los siguientes:</p>
+        <ul>
+          <li><strong>Inglés</strong>: mínimo 210 horas (equivalente al nivel B del sistema danés).</li>
+          <li><strong>Matemáticas</strong>: mínimo 375 horas (equivalente al nivel A danés).</li>
+          <li>Además, se debe cumplir con la siguiente combinación de asignaturas científicas:
+            <ul><li>Physics B (190 horas)</li><li><span class="red">Chemistry B (190 horas)</span></li><li>English B (210 horas)</li></ul>
+          </li>
+        </ul>
+        <h4>Requisitos de inglés</h4>
+        <ul><li>C1 (Puntaje mínimo 180)</li></ul>
+        <h4>Fechas</h4>
+        <ul>
+          <li><strong>Fecha de inicio:</strong> 1 de septiembre</li>
+          <li><strong>Apertura de proceso de aplicación:</strong> 1 de febrero</li>
+          <li><strong>Fecha de resolución:</strong> 28 de julio</li>
+        </ul>
+        <div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 15 de marzo</div>
+        <h4>Proceso de selección</h4>
+        <p><strong>Si. Proceso interno basado en una evaluación holística (Quota 2)</strong></p>
+      </div>
+    </details>
+  </article>
+
+  <!-- Aalborg -->
+  <article class="card" id="aau-chembio">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://www.en.aau.dk/education/bachelor/chemicalengineering-biotechnology" target="_blank" rel="noopener">Chemical Engineering and Biotechnology<span class="click">🖱️</span></a></h3>
+        <div class="uni">Aalborg University · Esbjerg</div>
+      </div>
+      <span class="diff diff-orange">Dificultad: Media - Alta</span>
+    </div>
+    <div class="lang-box"><span class="lang-tag">EN</span><span><strong>Idioma de impartición:</strong> este grado se imparte en inglés.</span></div>
+    <div class="rank-label">Ranking de la universidad:</div>
+    <div class="ranks"><span class="rank gold">#301-400 del mundo (Shanghái)</span><span class="rank">#201-300 en Ingeniería Química (Shanghái)</span></div>
+    <div class="meta-grid">
+      <div class="meta"><span class="k">Ciudad</span><span class="v">Esbjerg (72.000 habitantes)</span><button class="map-btn" onclick="scrollToMap('dk','map-dk')">🗺️ Ver mapa</button></div>
+      <div class="meta"><span class="k">Duración</span><span class="v">3 años (180 ECTS)</span></div>
+      <div class="meta"><span class="k">Coste</span><span class="v">0 €</span></div>
+      <div class="meta"><span class="k">Idioma de impartición</span><span class="v">Inglés</span></div>
+      <div class="meta"><span class="k">Fecha límite</span><span class="v">15 de marzo</span></div>
+    </div>
+    <div class="desc"><p>El Grado en Ingeniería Química y Biotecnología de la Universidad de Aalborg combina estas áreas para afrontar retos globales en sostenibilidad, energía y bioprocesos industriales. Los estudiantes aprenden a desarrollar y optimizar procesos en sectores como la producción farmacéutica, biocombustibles y tratamiento de aguas, apoyándose en laboratorios modernos y una enseñanza basada en investigación y en resolver problemas reales junto a empresas. Las asignaturas principales incluyen química industrial, biotecnología, termodinámica, ciencia de materiales y control de procesos. En los últimos cursos pueden especializarse en bioprocesos, ingeniería de refinería o desarrollo de materiales. El programa mantiene una estrecha relación con la industria, facilitando la participación en proyectos reales. Las salidas profesionales incluyen la industria farmacéutica, energía y medio ambiente, alimentación, nanotecnología e investigación avanzada.</p></div>
+    <details>
+      <summary>Ver perfil de la ciudad</summary>
+      <div class="inner">
+        <p>Esbjerg es una ciudad costera de aproximadamente 72.000 habitantes, situada en el suroeste de Dinamarca. Cuenta con un ambiente universitario cercano y multicultural, impulsado por instituciones como <strong>Aalborg University – Esbjerg</strong> y <strong>University of Southern Denmark (SDU)</strong>. Su comunidad académica reúne varios miles de estudiantes, con una presencia internacional especialmente destacada en determinados programas. La bicicleta y los desplazamientos a pie son habituales, complementados por autobuses urbanos. No suele ser necesario disponer de coche. Su oferta cultural incluye conciertos, festivales, museos, instalaciones deportivas y actividades junto al mar.</p>
+        <p><strong>Dato curioso:</strong> Esbjerg es uno de los principales centros europeos de la industria eólica marina y las energías renovables. Además, cuenta con una garantía de alojamiento para estudiantes internacionales de SDU, una ventaja importante para las familias que planifican su traslado</p>
+      </div>
+    </details>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="inner">
+        <h4>Requisitos académicos</h4>
+        <p>Bachillerato español habiendo cursado un mínimo de horas en determinadas asignaturas durante los tres últimos años académicos (4º de ESO, 1º y 2º de Bachillerato). Los requisitos específicos son los siguientes:</p>
+        <ul>
+          <li><strong>Inglés</strong>: mínimo 210 horas (equivalente al nivel B del sistema danés).</li>
+          <li><strong>Matemáticas</strong>: mínimo 375 horas (equivalente al nivel A danés).
+            <ul><li>Además, se debe cumplir con la siguiente combinación de asignaturas científicas:
+              <ul><li>Physics B (190 horas) and <span class="red">Chemistry B (190 horas)</span></li></ul></li></ul>
+          </li>
+        </ul>
+        <h4>Requisitos de inglés</h4>
+        <ul><li>mínimo 210 horas (equivalente al nivel B del sistema danés) con una nota mínima de 6</li></ul>
+        <h4>Fechas</h4>
+        <ul>
+          <li><strong>Fecha de inicio:</strong> 1 de septiembre</li>
+          <li><strong>Apertura de proceso de aplicación:</strong> 1 de febrero</li>
+          <li><strong>Fecha de resolución:</strong> 28 de julio</li>
+        </ul>
+        <div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 15 de marzo</div>
+        <h4>Proceso de selección</h4>
+        <p>El programa tiene plazas de admisión limitadas. Por tanto, no todos los solicitantes que presenten su solicitud dentro del plazo establecido y cumplan los requisitos de acceso tienen garantizada la admisión.</p>
+        <ul>
+          <li><strong>Cuota 1 (Quota 1)</strong>
+            <ul>
+              <li>Si tienes un título de educación secundaria no danés que pueda convertirse al sistema danés de calificación media (GPA), tu solicitud también será evaluada dentro de la Cuota 1.</li>
+              <li>En esta modalidad, únicamente se tiene en cuenta la nota media del expediente académico de educación secundaria. La admisión se realiza mediante un proceso competitivo basado en dicha nota: los candidatos con las calificaciones más altas obtienen plaza primero, y así sucesivamente hasta completar todas las plazas disponibles.</li>
+            </ul>
+          </li>
+          <li><strong>Cuota 2 (Quota 2)</strong>
+            <ul>
+              <li>Los candidatos que cumplan los requisitos de acceso y soliciten la admisión a través de la Cuota 2 (que representa el 20 % del total de las plazas disponibles) serán seleccionados mediante una evaluación global que tendrá en cuenta los siguientes aspectos:
+                <ul>
+                  <li>Calificaciones académicas en las asignaturas específicas exigidas como requisito de acceso.</li>
+                  <li>Actividades realizadas durante un periodo máximo de 12 meses, que pueden incluir:</li>
+                  <li>Experiencia laboral profesional relevante.</li>
+                  <li>Formación académica relacionada.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>Cursos complementarios o de especialización.</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <!-- Roskilde -->
+  <article class="card" id="ruc-natsci">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://ruc.dk/en/bachelor/international-bachelor-natural-sciences-int" target="_blank" rel="noopener">International Bachelor in Natural Sciences<span class="click">🖱️</span></a></h3>
+        <div class="uni">Roskilde University · Roskilde</div>
+      </div>
+      <span class="diff diff-green">Dificultad: Baja</span>
+    </div>
+    <div class="lang-box"><span class="lang-tag">EN</span><span><strong>Idioma de impartición:</strong> este grado se imparte en inglés.</span></div>
+    <div class="rank-label">Ranking de la universidad:</div>
+    <div class="ranks"><span class="rank gold">#8 de Dinamarca (Shanghái)</span><span class="rank none pending">Posición mundial: pendiente (no figura en el informe)</span></div>
+    <div class="meta-grid">
+      <div class="meta"><span class="k">Ciudad</span><span class="v">Roskilde (50.000 habitantes)</span><button class="map-btn" onclick="scrollToMap('dk','map-dk')">🗺️ Ver mapa</button></div>
+      <div class="meta"><span class="k">Duración</span><span class="v">3 años (180 ECTS)</span></div>
+      <div class="meta"><span class="k">Coste</span><span class="v">0 €</span></div>
+      <div class="meta"><span class="k">Idioma de impartición</span><span class="v">Inglés</span></div>
+      <div class="meta"><span class="k">Fecha límite</span><span class="v">15 de marzo</span></div>
+    </div>
+    <div class="desc"><p>Este grado ofrece una formación interdisciplinar en ciencias naturales, combinando asignaturas como biología, química, física, matemáticas, biotecnología e informática para abordar retos científicos reales. El programa se basa en el aprendizaje por proyectos (PBL), con un 50 % del tiempo dedicado a investigación práctica en laboratorios avanzados. A partir del segundo año, los estudiantes se especializan en dos áreas, como bioprocesos, biología molecular, química o ciencia de datos. El grado también ofrece oportunidades de intercambio internacional. Las salidas profesionales incluyen investigación, industria farmacéutica, medio ambiente, análisis de datos y estudios de posgrado.</p></div>
+    <details>
+      <summary>Ver perfil de la ciudad</summary>
+      <div class="inner">
+        <p>Roskilde es una ciudad de aproximadamente 50.000 habitantes, situada a unos 30 km de Copenhague. Cuenta con un ambiente universitario joven y relativamente internacional, marcado por <strong>Roskilde University (RUC)</strong>, que reúne alrededor de 7.600 estudiantes, de los cuales aproximadamente uno de cada cuatro es internacional. Su campus destaca por el aprendizaje basado en proyectos y una intensa vida asociativa. La bicicleta, los desplazamientos a pie y el transporte público son habituales. La estación de tren ofrece conexiones frecuentes con Copenhague, a unos 22-25 minutos. No es necesario disponer de coche. Su oferta cultural incluye museos, conciertos, festivales y actividades relacionadas con la historia vikinga. <strong>Dato curioso:</strong> Roskilde acoge el famoso <strong>Roskilde Festival</strong>, uno de los mayores festivales de música de Europa. Además, su catedral está declarada Patrimonio Mundial por la UNESCO.</p>
+        <p><strong>A tener en cuenta:</strong> su proximidad a Copenhague permite acceder a una oferta cultural y de ocio mucho más amplia sin asumir necesariamente el coste de vivir en la capital.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="inner">
+        <h4>Requisitos académicos</h4>
+        <p>Es necesario tener el título de Bachiller y haber cursado un mínimo de horas en determinadas asignaturas durante los tres últimos años académicos (4º de ESO, 1º y 2º de Bachillerato). Los requisitos específicos son los siguientes:</p>
+        <ul>
+          <li><strong>Inglés</strong>: mínimo 210 horas (equivalente al nivel B del sistema danés).</li>
+          <li><strong>Matemáticas</strong>: mínimo 375 horas (equivalente al nivel A danés).</li>
+          <li>Además, se debe cumplir con <strong>una de las siguiente combinación</strong> de asignaturas científicas:
+            <ul><li>Física: mínimo 190 horas (nivel B danés) + <span class="red">Química: mínimo 190 horas (nivel B danés)</span></li></ul>
+          </li>
+        </ul>
+        <h4>Requisitos de inglés</h4>
+        <ul><li>mínimo 210 horas de inglés en los últimos 3 años de estudio (equivalente al nivel B del sistema danés) con una nota de un 6 sobre 10.</li></ul>
+        <h4>Fechas</h4>
+        <ul>
+          <li><strong>Fecha de inicio:</strong> 1 de septiembre</li>
+          <li><strong>Apertura de proceso de aplicación:</strong> 1 de febrero</li>
+          <li><strong>Fecha de resolución:</strong> 28 de julio</li>
+        </ul>
+        <div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 15 de marzo</div>
+        <h4>Proceso de selección</h4>
+        <p>Para 2027, los estudiantes que cumplan con todos los requisitos tendrán admisión garantizada (para 2026 aún no lo han publicado)</p>
+      </div>
+    </details>
+  </article>
+
+  <div class="section-sep">UNIVERSITIES OF APPLIED SCIENCES</div>
+
+  <!-- Absalon -->
+  <article class="card" id="absalon-biotech">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://en.phabsalon.dk/full-degree/bachelor-engineering-biotechnology" target="_blank" rel="noopener">Engineering in Biotechnology<span class="click">🖱️</span></a></h3>
+        <div class="uni">University College Absalon · Kalundborg</div>
+      </div>
+      <span class="diff diff-green">Dificultad: Media</span>
+    </div>
+    <div class="lang-box"><span class="lang-tag">EN</span><span><strong>Idioma de impartición:</strong> este grado se imparte en inglés.</span></div>
+    <div class="rank-label">Ranking de la universidad:</div>
+    <div class="ranks"><span class="rank none">No aparece en el ranking de Shanghái</span></div>
+    <div class="meta-grid">
+      <div class="meta"><span class="k">Ciudad</span><span class="v">Kalundborg (16.000 habitantes)</span><button class="map-btn" onclick="scrollToMap('dk','map-dk')">🗺️ Ver mapa</button></div>
+      <div class="meta"><span class="k">Duración</span><span class="v">3.5 años. Incluye una práctica de 5 meses en el 6to semestre en una compañía de ingeniería.</span></div>
+      <div class="meta"><span class="k">Coste</span><span class="v">0 €</span></div>
+      <div class="meta"><span class="k">Idioma de impartición</span><span class="v">Inglés</span></div>
+      <div class="meta"><span class="k">Fecha límite</span><span class="v">15 de marzo</span></div>
+    </div>
+    <div class="desc">
+      <p>Durante tus estudios, aprenderás a aplicar conocimientos profundos sobre los procesos bioquímicos y biotecnológicos asociados a la producción de fármacos, la industria alimentaria y los desafíos ambientales.</p>
+      <p>Te familiarizarás con los métodos utilizados en el campo de la biotecnología en la producción industrial. También adquirirás conocimientos sobre los principios de ingeniería relevantes para el procesamiento de materiales por microorganismos (como bacterias, hongos, algas, protozoos y virus) o células vegetales y animales para crear productos o procesos industriales útiles.</p>
+      <p>El grado se centra en la biotecnología; por ejemplo, en cómo se utilizan las células como pequeñas fábricas para la producción de medicamentos y alimentos, o en cómo se utilizan en la purificación de aguas residuales o la conversión de residuos en energía (biocombustibles). Adquirirás conocimientos teóricos en biotecnología y trabajarás con las siguientes disciplinas:</p>
+      <ul><li>Célula y microbiología</li><li>Biotecnología y química de proteínas</li><li>Química general y técnica</li><li>Matemáticas y estadística</li></ul>
+      <p>Además, te familiarizarás con una serie de materias técnicas como operaciones unitarias químicas, regulación práctica, fermentación e ingeniería de reacciones químicas.</p>
+      <p>Desde el inicio de tu formación, conectarás la teoría con la práctica, integrando los conocimientos teóricos adquiridos con la práctica profesional. Nuestro programa de Grado en Ingeniería se basa en la estrecha colaboración con empresas locales, líderes del mercado de la biofabricación, como Novo Nordisk, Novozymes, Unibio, Kalundborg Refinery, Kalundborg Utility, etc.</p>
+      <p>El programa mantiene una estrecha colaboración con las empresas biotecnológicas locales de Kalundborg. A lo largo de la formación, trabajarás con problemas reales del entorno de producción de las empresas, realizarás visitas a empresas y, por supuesto, conocerás a las empresas biotecnológicas durante tus prácticas.</p>
+      <p>Durante el último año y medio de tus estudios, realizarás asignaturas optativas, prácticas y el proyecto de fin de grado, donde podrás desarrollar un proceso personalizado con las empresas de Kalundborg y alrededores.</p>
+    </div>
+    <details>
+      <summary>Ver perfil de la ciudad</summary>
+      <div class="inner"><p>Kalundborg es una pequeña ciudad costera de aproximadamente 16.500 habitantes, con un ambiente tranquilo, cercano y en crecimiento como destino educativo. Su comunidad universitaria es todavía reducida (alrededor de 1.000 estudiantes), pero cuenta con una creciente presencia internacional y una estrecha colaboración entre centros educativos y empresas biotecnológicas y farmacéuticas. La bicicleta es práctica para desplazamientos cortos, aunque el coche tiene bastante presencia. También dispone de autobuses y conexión ferroviaria directa con Copenhague, con trenes aproximadamente cada hora. Su oferta cultural incluye museos, conciertos, actividades deportivas y un atractivo casco medieval. Dato curioso: Kalundborg es conocida como <em>Biotech City</em> por su industria farmacéutica y su modelo de colaboración entre empresas que aprovechan los recursos y subproductos de otras. Además, ofrece alojamiento estudiantil relativamente asequible. A tener en cuenta: es una ciudad más pequeña y tranquila que Lyngby o Copenhague, por lo que resulta especialmente adecuada para quienes valoran la cercanía con profesores, empresas y compañeros.</p></div>
+    </details>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="inner">
+        <h4>Requisitos académicos</h4>
+        <ul><li>Título de bachillerato aprobado y haber cursado en los últimos 3 años:
+          <ul><li>Matemáticas "A" = 375 H:</li><li>Física "B" = 190 H</li><li>Química "B" = 190 H</li><li>Inglés "B" = 210 H y 6 de media en bachillerato</li></ul></li></ul>
+        <h4>Nivel de inglés</h4>
+        <ul><li>Ingles 210 H</li></ul>
+        <h4>Fechas</h4>
+        <ul>
+          <li><strong>Fecha de inicio:</strong> 1 de septiembre</li>
+          <li><strong>Apertura de proceso de aplicación:</strong> 1 de febrero</li>
+          <li><strong>Fecha de resolución:</strong> 28 de julio</li>
+        </ul>
+        <div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 15 de marzo</div>
+        <h4>Proceso de selección</h4>
+        <p><strong>Sí hay proceso de selección:</strong> Las solicitudes recibidas antes de la fecha límite (15 de marzo, 12:00 h) se evaluarán según los siguientes criterios:</p>
+        <ul>
+          <li>Vídeo motivacional: encuentra información sobre el vídeo aquí</li>
+          <li>Resultados de los exámenes de bachillerato</li>
+          <li>Experiencia laboral: sube tu CV y la Declaración del Empleador (PDF) a optagelse.dk.</li>
+          <li>Cursos relevantes</li>
+          <li>Otras cualificaciones documentadas relevantes, como deportes de élite, voluntariado, etc.</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <!-- VIA -->
+  <article class="card" id="via-climate">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://en.via.dk/programmes/bachelor/climate-supply-engineering" target="_blank" rel="noopener">Climate and Supply Engineering<span class="click">🖱️</span></a></h3>
+        <div class="uni">VIA University College · Horsens</div>
+      </div>
+      <span class="diff diff-green">Dificultad: Baja</span>
+    </div>
+    <div class="lang-box"><span class="lang-tag">EN</span><span><strong>Idioma de impartición:</strong> este grado se imparte en inglés.</span></div>
+    <div class="rank-label">Ranking de la universidad:</div>
+    <div class="ranks"><span class="rank none">No aparece en el ranking de Shanghái</span></div>
+    <div class="meta-grid">
+      <div class="meta"><span class="k">Ciudad</span><span class="v">Horsens (65.000 habitantes)</span><button class="map-btn" onclick="scrollToMap('dk','map-dk')">🗺️ Ver mapa</button></div>
+      <div class="meta"><span class="k">Duración</span><span class="v">3 años y medio (210 ECTS)</span></div>
+      <div class="meta"><span class="k">Coste</span><span class="v">0 €</span></div>
+      <div class="meta"><span class="k">Idioma de impartición</span><span class="v">Inglés</span></div>
+      <div class="meta"><span class="k">Fecha límite</span><span class="v">15 de marzo</span></div>
+    </div>
+    <div class="desc"><p>Estudiar en VIA significa combinar teoría y práctica desde el primer día. Trabajarás en proyectos reales relacionados con el suministro de agua potable, la gestión de aguas residuales y la adaptación al cambio climático, apoyándote en una sólida formación en matemáticas, física y química. El plan de estudios se reparte en siete semestres: los primeros cuatro abordan desarrollo urbano sostenible, infraestructuras y procesos; el quinto se dedica a prácticas externas; y los dos últimos te permiten especializarte y desarrollar tu proyecto final. Las clases se organizan en pequeños grupos y se basan en proyectos con empresas del sector, de modo que aprenderás resolviendo problemas reales y asumirás progresivamente la gestión de los trabajos. Tendrás acceso a laboratorios bien equipados para analizar agua, estudiar tratamientos y reconocer suelos, y colaborarás estrechamente con compañías de abastecimiento a través de visitas y proyectos. Es un programa a tiempo completo (unas 40 horas semanales), por lo que necesitarás un ordenador con los requisitos recomendados. El campus de Horsens ofrece un entorno internacional con actividades sociales, asociaciones y servicios de orientación, y, al empezar a finales de agosto, disfrutarás de una acogida que te ayudará a integrarte en la universidad y en la ciudad.</p></div>
+    <details>
+      <summary>Ver perfil de la ciudad</summary>
+      <div class="inner"><p>Horsens es una ciudad danesa de tamaño medio, con aproximadamente 65.000 habitantes en el núcleo urbano y cerca de 98.000 en el municipio. Su ambiente es tranquilo, seguro y cada vez más internacional, gracias especialmente a VIA University College, cuyo campus reúne alrededor de 2.300 estudiantes, de los cuales casi la mitad son internacionales. La bicicleta es habitual para los desplazamientos cotidianos. También cuenta con autobuses y estación de tren, por lo que no es imprescindible disponer de coche. Su oferta cultural incluye conciertos internacionales, museos, festivales y actividades deportivas. <strong>Dato curioso:</strong> FÆNGSLET, una antigua prisión reconvertida en espacio cultural, acoge grandes conciertos y eventos. Además, Aarhus está aproximadamente a 45 minutos en tren, ampliando las posibilidades de ocio y conexiones internacionales. <strong>Consejo para la familia:</strong> es una alternativa interesante para quienes buscan un entorno universitario internacional, pero en una ciudad más pequeña y tranquila que Copenhague o Aarhus</p></div>
+    </details>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="inner">
+        <h4>Requisitos académicos</h4>
+        <p>Título de Bachillerato español y haber cursado las siguientes asignaturas con la carga horaria mínima requerida (suma de horas de los últimos 3 años (4º ESO, 1º y 2º de Bach.):</p>
+        <ul><li>Matemáticas (Nivel A danés) → 375 horas</li><li>Física (Nivel B danés) → 190 horas</li><li>Química (Nivel C danés) → 75 horas</li></ul>
+        <h4>Requisitos de inglés</h4>
+        <ul><li>Aceptan el inglés de Bachiller: 210 horas y un 6 de media en inglés</li></ul>
+        <h4>Fechas</h4>
+        <ul>
+          <li><strong>Fecha de inicio:</strong> 1 de septiembre</li>
+          <li><strong>Apertura de proceso de aplicación:</strong> 1 de febrero</li>
+          <li><strong>Fecha de resolución:</strong> 28 de julio</li>
+        </ul>
+        <div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 15 de marzo</div>
+        <h4>Proceso de selección</h4>
+        <p>Los solicitantes deben presentar un vídeo motivacional (máx. 3 minutos).</p>
+      </div>
+    </details>
+  </article>
+
+  <div class="box map-wrap" id="map-dk">
+    <h2>Mapa de universidades en Dinamarca</h2>
+    <div class="map" id="leaflet-dk"></div>
+  </div>
+</section>
+
+<!-- ===================== BÉLGICA ===================== -->
+<section class="panel" id="panel-be">
+  <div class="box country-intro">
+    <span class="flag flag-be big"><span></span><span></span><span></span></span>
+    <div>
+      <h2>Bélgica</h2>
+      <div class="country-meta">
+        <span class="chip">Matrícula: 1.181 €/año</span>
+        <span class="chip">Alojamiento: ~600 €/mes</span>
+      </div>
+      <p>Los estudiantes europeos tenemos los <u>estudios</u> parcialmente subvencionados en Bélgica, siendo el coste anual que tenemos que pagar de <span class="hl"><u>1.181€/año.</u></span> El precio medio del <u>alojamiento</u> en Bélgica es de aproximadamente unos 600€ / mes.</p>
+    </div>
+  </div>
+
+  <div class="section-sep">RESEARCH UNIVERSITIES</div>
+
+  <!-- KU Leuven -->
+  <article class="card" id="kul-engtech">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://onderwijsaanbod.kuleuven.be/opleidingen/e/SC_55554488/diploma_omschrijving#about-the-programme" target="_blank" rel="noopener">Bachelor of Engineering Technology<span class="click">🖱️</span></a></h3>
+        <div class="uni">KU Leuven · Leuven</div>
+      </div>
+      <span class="diff diff-orange">Dificultad: Media - Alta</span>
+    </div>
+    <div class="lang-box"><span class="lang-tag">EN</span><span><strong>Idioma de impartición:</strong> este grado se imparte en inglés.</span></div>
+    <div class="rank-label">Ranking de la universidad:</div>
+    <div class="ranks"><span class="rank gold">#87 del mundo (Shanghái)</span></div>
+    <div class="meta-grid">
+      <div class="meta"><span class="k">Ciudad</span><span class="v">Leuven (100.000 habitantes)</span><button class="map-btn" onclick="scrollToMap('be','map-be')">🗺️ Ver mapa</button></div>
+      <div class="meta"><span class="k">Duración</span><span class="v">3 años (180 ECTS)</span></div>
+      <div class="meta"><span class="k">Coste</span><span class="v">1.181 €</span></div>
+      <div class="meta"><span class="k">Idioma de impartición</span><span class="v">Inglés</span></div>
+      <div class="meta"><span class="k">Fecha límite</span><span class="v">15 de junio</span></div>
+    </div>
+    <div class="desc">
+      <p>La ingeniería es mucho más que una profesión: es una forma de pensar. Nuestros ingenieros no se limitan a aceptar el mundo tal y como es, sino que lo analizan, diseñan y desarrollan soluciones para mejorarlo. En <strong>KU Leuven</strong>, experimentarás una combinación dinámica de teoría y práctica. Estudiarás los fundamentos de las matemáticas, la física, la química y el pensamiento computacional, al tiempo que aplicarás tus conocimientos en laboratorios, proyectos y retos del mundo real. Aprenderás a pensar de forma crítica, trabajar en equipo y comunicarte eficazmente: habilidades esenciales para cualquier ingeniero en la actualidad.</p>
+      <p>Este programa se estructura en torno a cuatro pilares: <strong>Ingeniería y Ciencia, Ingeniería y Tecnología, Ingeniería y Mundo, y Experiencias de Ingeniería</strong>. Podrás especializarte en el ámbito que elijas, desde la ingeniería química y bioquímica hasta la electromecánica o la electrónica y las tecnologías de la información y la comunicación (TIC). Además, adquirirás las herramientas necesarias para contribuir al futuro de sectores como la energía, la sanidad y la movilidad, entre otros. También desarrollarás una mentalidad emprendedora, aprendiendo a identificar oportunidades y generar valor en un mundo en constante transformación.</p>
+    </div>
+    <details>
+      <summary>Ver perfil de la ciudad</summary>
+      <div class="inner"><p>Leuven es una de las ciudades universitarias más importantes de Bélgica, con aproximadamente 100.000 habitantes y cerca de 50.000 estudiantes. Su ambiente es muy joven, dinámico e internacional, gracias especialmente a KU Leuven, una de las universidades más prestigiosas de Europa. Alrededor del 25% de sus estudiantes son internacionales, procedentes de numerosos países. La bicicleta y los desplazamientos a pie son los medios de transporte más habituales. También dispone de autobuses y excelentes conexiones ferroviarias. No es necesario tener coche. Su oferta cultural incluye museos, teatros, conciertos, festivales y una animada vida social, especialmente en la plaza Oude Markt, conocida por sus numerosos cafés y bares. <strong>Dato curioso:</strong> KU Leuven fue fundada en 1425 y celebró su 600 aniversario en 2025. Además, Bruselas y su aeropuerto internacional están a unos 25 km, facilitando los viajes y las visitas familiares. <strong>Consejo para la familia:</strong> Leuven ofrece una experiencia universitaria muy completa en una ciudad compacta, aunque conviene buscar alojamiento con antelación debido a la elevada demanda estudiantil.</p></div>
+    </details>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="inner">
+        <h4>Requisitos académicos</h4>
+        <ul>
+          <li>Título de Bachillerato español + (EBAU / EvAU / PAU)</li>
+          <li>Examen OMPT-G
+            <ul>
+              <li>Puntaje mínimo 60%</li>
+              <li>Debe ser tomado con la antelación necesaria para cumplir con los plazos limite</li>
+              <li><a href="https://www.omptest.org/" target="_blank" rel="noopener">Enlace del examen OMPT</a></li>
+            </ul>
+          </li>
+        </ul>
+        <h4>Inglés</h4>
+        <ul><li>C1 con un puntaje mínimo de 176</li></ul>
+        <h4>Fechas</h4>
+        <ul>
+          <li><strong>Fecha de inicio:</strong> 27 de septiembre</li>
+          <li><strong>Apertura proceso de aplicación:</strong> 1 de octubre</li>
+        </ul>
+        <div class="deadline"><strong>Fecha límite para presentar la matrícula:</strong> 15 de junio</div>
+        <h4>Proceso de selección</h4>
+        <p>4 – 12 semanas después de enviar aplicación completa</p>
+      </div>
+    </details>
+  </article>
+
+  <div class="box map-wrap" id="map-be">
+    <h2>Mapa de universidades en Bélgica</h2>
+    <div class="map" id="leaflet-be"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="flogo">
+    <svg viewBox="0 0 406.8 219.7" xmlns="http://www.w3.org/2000/svg" role="img"><title>educoWay</title><g><path fill="#1C57A5" d="M46.6,75.7c-2,1.7-4.3,2.5-7,2.5c-2.3,0-4.3-0.5-6-1.6L63.3,60c-0.9-4.2-2.7-8-5.3-11.6c-2.6-3.5-5.8-6.4-9.7-8.6c-3.9-2.2-8.2-3.2-13-3.2c-5.2,0-9.9,1.3-13.9,3.9c-4,2.6-7.2,6.1-9.5,10.6c-2.3,4.4-3.4,9.2-3.4,14.4c0,5.7,1.3,10.9,3.8,15.7c2.5,4.8,6.1,8.6,10.9,11.3c4.7,2.8,10.2,4.2,16.5,4.2c3.4,0,6.6-0.6,9.6-1.7c3-1.2,5.7-2.7,8.1-4.7c2.4-2,4.4-4.4,6-7.2L50.9,69.7C50,72,48.6,74,46.6,75.7z M29,59.9c0.6-1.5,1.5-2.7,2.7-3.6c1.2-0.8,2.5-1.3,4-1.3c2.2,0,4.1,0.9,5.6,2.6c0.4,0.4,0.7,0.9,1,1.5l-14.2,7.7c0-0.4-0.1-0.9-0.1-1.3C28,63.3,28.3,61.4,29,59.9z"/><path fill="#1C57A5" d="M108.9,8.8v31.8c-0.1,0-0.1-0.1-0.2-0.1c-3.7-2.6-8.1-3.9-13.4-3.9c-5.3,0-10.1,1.3-14.3,4c-4.2,2.7-7.5,6.3-9.9,10.9c-2.4,4.6-3.5,9.7-3.5,15.2c0,5.5,1.2,10.6,3.5,15.2c2.4,4.6,5.6,8.2,9.9,10.9c4.2,2.7,9,4,14.3,4c5.2,0,9.7-1.3,13.4-3.9c0.1,0,0.1-0.1,0.2-0.1v2.9h20V8.8H108.9z M107.4,74.3c-1,2-2.3,3.5-3.9,4.3c-1.6,0.9-3.4,1.3-5.2,1.3c-2,0-3.8-0.4-5.5-1.3c-1.7-0.9-3-2.3-4-4.3c-1-2-1.6-4.6-1.6-7.7c0-2.8,0.5-5.2,1.6-7.2c1-2,2.4-3.6,4.1-4.6c1.7-1,3.5-1.6,5.4-1.6c1.8,0,3.5,0.5,5.1,1.6c1.7,1,3,2.6,4,4.6c1,2,1.5,4.5,1.5,7.2C108.9,69.7,108.4,72.3,107.4,74.3z"/><path fill="#1C57A5" d="M154.9,37.7V64c0,4.2,0.5,7.5,1.5,9.7c1,2.2,3,3.4,6.1,3.4c3,0,5-1.1,6.1-3.4c1.1-2.3,1.6-5.5,1.6-9.7V37.7h20v31.2c0,9.2-2.5,16.1-7.6,20.6c-5.1,4.6-11.8,7-20.1,7.1c-8.2,0.2-14.9-2.1-20-6.8c-5.1-4.7-7.6-11.7-7.6-20.9V37.7H154.9z"/><path fill="#1C57A5" d="M199.1,50.9c2.7-4.5,6.4-8.1,11.3-10.6c4.9-2.5,10.6-3.8,17.1-3.8c3.6,0,6.7,0.3,9.3,0.8c2.6,0.5,5,1.3,7.2,2.4v20.6c-1.5-1.8-3.5-3.1-6-4c-2.5-0.9-5.2-1.4-8.2-1.4c-2.7,0-5.1,0.5-7.2,1.6c-2.1,1.1-3.8,2.5-5,4.3c-1.2,1.8-1.8,3.7-1.8,5.8c0,2.1,0.6,4,1.8,5.8c1.2,1.8,2.8,3.2,5,4.3c2.1,1.1,4.5,1.6,7.2,1.6c3,0,5.7-0.5,8.2-1.4c2.5-0.9,4.5-2.3,6-4v20.6c-2.2,1.1-4.6,1.9-7.2,2.4c-2.6,0.5-5.7,0.8-9.3,0.8c-6.5,0-12.2-1.3-17.1-3.8c-4.9-2.5-8.7-6-11.3-10.6c-2.7-4.5-4-9.8-4-15.7C195.1,60.6,196.4,55.4,199.1,50.9z"/><path fill="#1C57A5" d="M261.7,93c-4.6-2.5-8.2-6-10.8-10.6c-2.5-4.5-3.8-9.8-3.8-15.7c0-6.2,1.3-11.6,4-16.2c2.7-4.5,6.4-8,11-10.3c4.6-2.4,9.8-3.5,15.5-3.5c5.7,0,10.9,1.2,15.5,3.5c4.6,2.4,8.3,5.8,11,10.3c2.7,4.5,4,9.9,4,16.2c0,5.9-1.3,11.2-3.8,15.7c-2.5,4.5-6.1,8.1-10.8,10.6c-4.6,2.5-9.9,3.8-16,3.8S266.3,95.5,261.7,93z M268.5,72.7c0.8,1.8,1.9,3.4,3.5,4.5s3.4,1.7,5.7,1.7c2.2,0,4.1-0.6,5.7-1.7c1.5-1.2,2.7-2.7,3.5-4.5c0.8-1.9,1.2-3.9,1.2-6c0-2.2-0.4-4.2-1.2-6c-0.8-1.9-1.9-3.4-3.5-4.5c-1.5-1.2-3.4-1.7-5.7-1.7c-2.2,0-4.1,0.6-5.7,1.7s-2.7,2.7-3.5,4.5c-0.8,1.8-1.2,3.9-1.2,6C267.4,68.9,267.7,70.9,268.5,72.7z"/><g><path fill="#1C57A5" d="M207.9,104.2v26.4c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9c-1.2-2.6-1.8-6-1.8-10.3v-26.4H185h-7.3h-6.4v26.4c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9c-1.2-2.6-1.8-6-1.8-10.3v-26.4h-20v28.9c0,9.6,2.3,17,6.8,22.3c4.5,5.3,10.7,7.9,18.6,7.7c5.2-0.1,9.7-1.3,13.4-3.6c3.3-2,5.9-4.9,7.8-8.7c1.9,3.8,4.5,6.8,7.8,8.9c3.7,2.3,8.1,3.5,13.3,3.4c7.9-0.2,14.2-2.8,18.7-8c4.5-5.2,6.8-12.5,6.8-22.1v-28.9H207.9z"/><path fill="#1C57A5" d="M281.2,109.4c-5.4-4.2-13.6-6.4-24.7-6.4c-3.4,0-6.6,0.3-9.5,0.8c-2.9,0.5-5.5,1.2-7.6,2v17.8c2.6-1,5.1-1.8,7.4-2.3c2.3-0.5,4.8-0.8,7.4-0.8c4.5,0,8.4,0.6,11.5,1.9c3.1,1.3,4.7,3.3,4.7,6.1v0.3c-1.1-0.9-2.4-1.7-3.8-2.4c-3.4-1.7-7.4-2.5-11.9-2.5c-5.2,0-9.5,0.8-13.1,2.5c-3.5,1.7-6.2,4-7.9,6.9c-1.7,2.9-2.6,6.3-2.6,10.2c0,3.7,1,7.1,3,10.1c2,3,4.8,5.4,8.4,7.1c3.6,1.7,7.6,2.5,12.2,2.5c4.5,0,8.5-0.9,11.9-2.6c1.4-0.7,2.7-1.5,3.8-2.5v3.9h18.8v-33.4C289.2,120.1,286.5,113.7,281.2,109.4z M269.3,145.6c-0.7,0.8-1.8,1.4-3.2,1.9c-1.4,0.5-3,0.8-4.9,0.8c-2.9,0-5.1-0.5-6.9-1.4c-1.7-0.9-2.6-2-2.6-3.4c0-1.3,0.9-2.4,2.6-3.4c1.7-0.9,4-1.4,6.9-1.4c1.8,0,3.5,0.2,4.9,0.6c1.4,0.4,2.4,1,3.2,1.6c0.7,0.7,1.1,1.3,1.1,2v0.1C270.4,144,270,144.8,269.3,145.6z"/><path fill="#1C57A5" d="M370.9,145L362,155l9.2,9.3h-17.2v-1.8v-38.7v-19.5H334v19.5v8.3c0,7.3-2.3,13.8-9.4,13.8s-9.4-6.5-9.4-13.8v-27.8h-20v31.1c0,15.2,5.4,27.5,20.6,27.5c6.3,0,12.5-1.3,18.1-6.2v8.1c-25.2,0.1-38.8,8.7-38.8,24.8c0,9.5,6.2,21.7,27.6,21.7c13,0,31.1-7.1,31.1-31.4v-0.2l18.3,0.2l-8.4,9l9.8,8.9l24.6-27.6L370.9,145z M322.8,194.7c-5,0-8.6-2.4-8.5-6.7c0-6,8.3-8.5,19.7-8.5C334,186.7,330.3,194.7,322.8,194.7z"/></g></g></svg>
+  </div>
+  Informe preparado por educoWay
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const mapData = {
+  nl: { center:[52.25,5.75], zoom:7, universities:[
+    { id:'fontys-chem', name:'Chemistry and Chemical Engineering', school:'Fontys University of Applied Sciences · Eindhoven', lat:51.4513, lng:5.4818,
+      webUrl:'https://www.fontys.nl/en/Programmes/Applied-Science-Chemistry-Chemical-Engineering-bachelor-full-time.htm',
+      mapsUrl:'https://www.google.com/maps/search/?api=1&query=Fontys+University+of+Applied+Sciences+Rachelsmolen+Eindhoven' },
+    { id:'rug-chemeng', name:'Chemical Engineering', school:'University of Groningen · Groningen', lat:53.2405, lng:6.5355,
+      webUrl:'https://www.rug.nl/bachelors/chemical-engineering/?lang=en',
+      mapsUrl:'https://www.google.com/maps/search/?api=1&query=University+of+Groningen+Zernike+Campus+Groningen' },
+    { id:'rug-lst', name:'Life Science & Technology', school:'University of Groningen · Groningen', lat:53.2195, lng:6.5630,
+      webUrl:'https://www.rug.nl/bachelors/life-science-and-technology/?lang=en',
+      mapsUrl:'https://www.google.com/maps/search/?api=1&query=University+of+Groningen+Groningen' },
+    { id:'um-circular', name:'Circular Engineering', school:'Maastricht University · Maastricht', lat:50.8475, lng:5.6880,
+      webUrl:'https://www.maastrichtuniversity.nl/education/bachelor/programmes/circular-engineering',
+      mapsUrl:'https://www.google.com/maps/search/?api=1&query=Maastricht+University+Maastricht' },
+    { id:'ut-cse', name:'Chemical Science & Engineering', school:'University of Twente · Enschede', lat:52.2394, lng:6.8504,
+      webUrl:'https://www.utwente.nl/en/education/bachelor/programmes/chemical-science-engineering/',
+      mapsUrl:'https://www.google.com/maps/search/?api=1&query=University+of+Twente+Enschede' }
+  ]},
+  dk: { center:[55.75,10.6], zoom:7, universities:[
+    { id:'dtu-geneng', name:'General Engineering', school:'Technical University of Denmark (DTU) · Lyngby', lat:55.7858, lng:12.5214,
+      webUrl:'https://www.dtu.dk/english/education/undergraduate/general-engineering',
+      mapsUrl:'https://www.google.com/maps/search/?api=1&query=Technical+University+of+Denmark+Lyngby' },
+    { id:'aau-chembio', name:'Chemical Engineering and Biotechnology', school:'Aalborg University · Esbjerg', lat:55.4875, lng:8.4464,
+      webUrl:'https://www.en.aau.dk/education/bachelor/chemicalengineering-biotechnology',
+      mapsUrl:'https://www.google.com/maps/search/?api=1&query=Aalborg+University+Esbjerg' },
+    { id:'ruc-natsci', name:'International Bachelor in Natural Sciences', school:'Roskilde University · Roskilde', lat:55.6524, lng:12.1394,
+      webUrl:'https://ruc.dk/en/bachelor/international-bachelor-natural-sciences-int',
+      mapsUrl:'https://www.google.com/maps/search/?api=1&query=Roskilde+University+Roskilde' },
+    { id:'absalon-biotech', name:'Engineering in Biotechnology', school:'University College Absalon · Kalundborg', lat:55.6800, lng:11.0890,
+      webUrl:'https://en.phabsalon.dk/full-degree/bachelor-engineering-biotechnology',
+      mapsUrl:'https://www.google.com/maps/search/?api=1&query=Professionshøjskolen+Absalon+Kalundborg' },
+    { id:'via-climate', name:'Climate and Supply Engineering', school:'VIA University College · Horsens', lat:55.8626, lng:9.8466,
+      webUrl:'https://en.via.dk/programmes/bachelor/climate-supply-engineering',
+      mapsUrl:'https://www.google.com/maps/search/?api=1&query=VIA+University+College+Campus+Horsens' }
+  ]},
+  be: { center:[50.8798,4.7005], zoom:9, universities:[
+    { id:'kul-engtech', name:'Bachelor of Engineering Technology', school:'KU Leuven · Leuven', lat:50.8776, lng:4.7003,
+      webUrl:'https://onderwijsaanbod.kuleuven.be/opleidingen/e/SC_55554488/diploma_omschrijving#about-the-programme',
+      mapsUrl:'https://www.google.com/maps/search/?api=1&query=KU+Leuven+Leuven' }
+  ]}
+};
+
+const maps = {};
+const mapsInitialized = {};
+let currentTab = 'intro';
+
+function showTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('panel-' + id);
+  if (!panel) return;
+  panel.classList.add('active');
+  const b = btn || document.querySelector('.tab-btn[data-tab="' + id + '"]');
+  if (b){ b.classList.add('active'); b.scrollIntoView({block:'nearest', inline:'nearest'}); }
+  currentTab = id;
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+  if (mapData[id]) setTimeout(() => initMap(id), 60);
+}
+
+function scrollToEl(el){
+  if (!el) return;
+  const headerH = document.querySelector('header.site').offsetHeight;
+  const y = el.getBoundingClientRect().top + window.pageYOffset - headerH - 14;
+  window.scrollTo({top:y, behavior:'smooth'});
+}
+
+function flash(el){
+  if (!el || !el.classList.contains('card')) return;
+  el.style.borderColor = 'var(--teal)';
+  el.style.boxShadow = '0 0 0 4px rgba(10,155,170,.25)';
+  setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 1600);
+}
+
+function goTo(tab, anchor){
+  if (currentTab !== tab) showTab(tab);
+  setTimeout(() => { const el = document.getElementById(anchor); scrollToEl(el); flash(el); }, 120);
+}
+
+function scrollToCard(id){
+  const el = document.getElementById(id);
+  if (!el) return;
+  const panel = el.closest('.panel');
+  const tab = panel ? panel.id.replace('panel-','') : currentTab;
+  goTo(tab, id);
+}
+
+function scrollToMap(tab, anchor){
+  if (currentTab !== tab){
+    showTab(tab);
+    setTimeout(() => scrollToEl(document.getElementById(anchor)), 180);
+  } else {
+    scrollToEl(document.getElementById(anchor));
+  }
+}
+
+function initMap(countryId){
+  if (mapsInitialized[countryId] || typeof L === 'undefined') return;
+  const d = mapData[countryId];
+  const m = L.map('leaflet-' + countryId, {scrollWheelZoom:false}).setView(d.center, d.zoom);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom:18, attribution:'&copy; OpenStreetMap contributors'
+  }).addTo(m);
+  const icon = L.divIcon({className:'', html:'<div class="grad-icon">🎓</div>', iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-12]});
+  const bounds = [];
+  d.universities.forEach(u => {
+    const html = '<div class="popup"><h4>' + u.name.replace(/&/g,'&amp;') + '</h4><div class="s">' + u.school + '</div>' +
+      '<div class="btns"><a class="primary" href="' + u.webUrl + '" target="_blank" rel="noopener">Ver grado</a>' +
+      '<button onclick="scrollToCard(\'' + u.id + '\')">Ver ficha</button>' +
+      '<a href="' + u.mapsUrl + '" target="_blank" rel="noopener">Google Maps</a></div></div>';
+    L.marker([u.lat, u.lng], {icon}).addTo(m).bindPopup(html);
+    bounds.push([u.lat, u.lng]);
+  });
+  if (bounds.length > 1) m.fitBounds(bounds, {padding:[40,40]});
+  maps[countryId] = m;
+  mapsInitialized[countryId] = true;
+  setTimeout(() => m.invalidateSize(), 100);
+}
+</script>
+</body>
+</html>
