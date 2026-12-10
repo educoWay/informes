@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe personalizado de opciones de grado · Dario Javier Camacho García de Cáceres · educoWay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--teal:#0a9baa;--teal-dark:#077a87;--teal-light:#e0f5f7;--navy:#0d2b3e;--bg:#f4f8fa;--border:#c8e0e5;--muted:#6b7f8a;--gold:#c9a227;--gold-light:#fbf3d9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--navy);background:var(--bg)}
+h1,h2,h3,.ix-uni{font-family:'Playfair Display',Georgia,serif}
+a{color:var(--teal-dark)}
+.top{position:sticky;top:0;z-index:1000;background:linear-gradient(135deg,var(--navy),#123d56);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.top-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:14px 20px 8px}
+.logo-head{width:96px;height:auto;flex:none}
+.logo-head path{fill:#ffffff}
+.ttl h1{margin:0;font-size:1.45rem;line-height:1.2;font-weight:700}
+.for{font-variant:small-caps;text-transform:uppercase;font-size:.78rem;letter-spacing:.09em;opacity:.85;margin-top:3px}
+.tabs{max-width:1100px;margin:0 auto;display:flex;gap:6px;padding:6px 20px 0;overflow-x:auto;scrollbar-width:thin}
+.tab{background:transparent;border:0;color:#cfe7ec;font:500 .92rem 'DM Sans',sans-serif;padding:9px 14px;border-radius:9px 9px 0 0;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:.2s}
+.tab:hover{background:rgba(255,255,255,.08);color:#fff}
+.tab.active{background:var(--bg);color:var(--navy);font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 40px}
+.panel{display:none}.panel.active{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.box{background:#fff;border:2px solid var(--border);border-radius:12px;padding:24px 28px;margin-bottom:24px}
+.box h2{margin-top:0;color:var(--navy)}
+.hello{font-weight:700;font-size:1.08rem}
+.sec-title{color:var(--navy);margin:30px 0 14px;font-size:1.5rem;scroll-margin-top:150px}
+.index-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:26px}
+.ix-country{background:#fff;border:2px solid var(--border);border-radius:12px;padding:18px 20px}
+.ix-country h3{margin:0 0 8px;display:flex;align-items:center;gap:10px;font-size:1.15rem}
+.ix-sec{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:4px}
+.ix{list-style:none;margin:0;padding:0}
+.ix li{border-top:1px solid #e7f1f3}
+.ix li:first-child{border-top:0}
+.ix a{display:block;padding:9px 8px;text-decoration:none;border-radius:8px;transition:.15s}
+.ix a:hover{background:var(--teal-light)}
+.ix-deg{display:block;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:400;color:var(--navy)}
+.ix-uni{display:block;font-size:11.5px;font-style:italic;color:var(--muted)}
+.next{border-left:6px solid var(--teal)}
+.sub{color:var(--teal-dark);margin:22px 0 6px;font-size:1.15rem}
+.links li{margin:4px 0}
+.country-intro{display:flex;gap:24px;align-items:flex-start;background:#fff;border:2px solid var(--border);border-radius:12px;padding:24px 28px;margin-bottom:10px}
+.country-intro h2{margin:0 0 6px;font-size:1.9rem}
+.cmeta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.cmeta span{background:var(--teal-light);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:.88rem}
+.divider{display:flex;align-items:center;gap:14px;margin:30px 0 16px;color:var(--teal-dark);font-weight:700;letter-spacing:.12em;font-size:.82rem}
+.divider:before,.divider:after{content:"";flex:1;height:2px;background:var(--border)}
+/* flags */
+.flag{display:inline-flex;width:24px;height:16px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18);flex:none;vertical-align:middle}
+.flag>span{flex:1}
+.flag-h{flex-direction:column}.flag-v{flex-direction:row}
+.flag.big{width:96px;height:64px;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+/* cards */
+.card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:22px 26px;margin-bottom:22px;box-shadow:0 1px 4px rgba(13,43,62,.05);transition:border-color .2s,box-shadow .2s;scroll-margin-top:150px}
+.card:hover{border-color:var(--teal);box-shadow:0 8px 26px rgba(10,155,170,.16)}
+.card-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.card h3{margin:0;font-size:1.45rem;line-height:1.25}
+.card h3 a{color:var(--navy);text-decoration:none;transition:color .2s}
+.card h3 a:hover{color:var(--teal)}
+.click{display:inline-block;font-size:.95rem;transition:transform .2s}
+.card h3 a:hover .click{transform:scale(1.35)}
+.spec{font-size:.9rem;color:var(--muted);font-style:italic;margin-top:2px}
+.uni{color:var(--teal);font-weight:700;margin-top:4px}
+.badge{display:inline-block;padding:4px 11px;border-radius:20px;font-size:.8rem;font-weight:700;border:1.5px solid}
+.diff{white-space:nowrap}
+.diff.red{background:#fdecec;color:#b42318;border-color:#d92d20}
+.diff.orange{background:#fff3e5;color:#b54708;border-color:#f79009}
+.diff.green{background:#e9f8ef;color:#067647;border-color:#17b26a}
+.rank{margin:14px 0 4px}
+.rank-l{font-size:.78rem;color:var(--muted)}
+.rankb{background:var(--teal-light);color:var(--teal-dark);border-color:var(--border)}
+.rankb.gold{background:var(--gold-light);color:#8a6d0b;border-color:var(--gold)}
+.rank-note{font-size:.8rem;color:var(--muted);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.meta{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.meta-l{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.meta-v{font-size:.93rem;font-weight:500}
+.muted{color:var(--muted);font-weight:400}
+.pending{display:inline-block;background:#f2f4f7;color:#667085;border:1px dashed #98a2b3;border-radius:6px;padding:0 8px;font-size:.82rem;font-style:italic}
+.mapbtn{margin-top:6px;background:var(--teal-light);border:1.5px solid var(--teal);color:var(--teal-dark);font:700 .74rem 'DM Sans',sans-serif;border-radius:6px;padding:3px 9px;cursor:pointer;transition:.15s}
+.mapbtn:hover{background:var(--teal);color:#fff}
+.desc{background:#f3f9fb;border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:14px 20px;margin:14px 0}
+.desc-l{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-dark);font-weight:700}
+.desc p{margin:.6em 0}
+details{border:1.5px solid var(--border);border-radius:10px;margin-top:12px;overflow:hidden}
+summary{cursor:pointer;padding:11px 16px;font-weight:700;color:var(--teal-dark);background:var(--teal-light);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸ ";transition:.2s}
+details[open] summary:before{content:"▾ "}
+.det{padding:6px 20px 16px}
+.det h4{margin:14px 0 4px;color:var(--navy)}
+.det ul{margin:0;padding-left:20px}
+.deadline{background:#fff8d6;border:1.5px solid #f0c929;border-radius:8px;padding:10px 14px;margin:14px 0 8px}
+.small{font-size:.88rem}
+.map{height:440px;border-radius:12px;border:2px solid var(--border);overflow:hidden}
+.pop h4{margin:0 0 2px;font-family:'DM Sans',sans-serif;font-size:.95rem}
+.pop .s{font-family:'Playfair Display',serif;font-style:italic;color:var(--muted);font-size:.85rem;margin-bottom:8px}
+.pop .btns{display:flex;flex-wrap:wrap;gap:5px}
+.pop .btns a,.pop .btns button{font:700 .74rem 'DM Sans',sans-serif;padding:5px 9px;border-radius:6px;border:1.5px solid var(--teal);background:var(--teal-light);color:var(--teal-dark);text-decoration:none;cursor:pointer}
+.pop .btns a:hover,.pop .btns button:hover{background:var(--teal);color:#fff}
+.uni-marker{font-size:24px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+footer{text-align:center;padding:30px 20px 40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border)}
+.logo-foot{width:110px;height:auto;opacity:.55;display:block;margin:0 auto 8px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.top-inner{gap:12px}.logo-head{width:66px}.ttl h1{font-size:1.05rem}.card-head{flex-direction:column}.country-intro{flex-direction:column}.box,.card,.country-intro{padding:18px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <svg class="logo logo-head" aria-label="educoWay" version="1.1" baseProfile="tiny" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+	 x="0px" y="0px" viewBox="0 0 406.8 219.7" overflow="visible" xml:space="preserve">
+<g>
+	<path fill="#1C57A5" d="M46.6,75.7c-2,1.7-4.3,2.5-7,2.5c-2.3,0-4.3-0.5-6-1.6L63.3,60c-0.9-4.2-2.7-8-5.3-11.6
+		c-2.6-3.5-5.8-6.4-9.7-8.6c-3.9-2.2-8.2-3.2-13-3.2c-5.2,0-9.9,1.3-13.9,3.9c-4,2.6-7.2,6.1-9.5,10.6c-2.3,4.4-3.4,9.2-3.4,14.4
+		c0,5.7,1.3,10.9,3.8,15.7c2.5,4.8,6.1,8.6,10.9,11.3c4.7,2.8,10.2,4.2,16.5,4.2c3.4,0,6.6-0.6,9.6-1.7c3-1.2,5.7-2.7,8.1-4.7
+		c2.4-2,4.4-4.4,6-7.2L50.9,69.7C50,72,48.6,74,46.6,75.7z M29,59.9c0.6-1.5,1.5-2.7,2.7-3.6c1.2-0.8,2.5-1.3,4-1.3
+		c2.2,0,4.1,0.9,5.6,2.6c0.4,0.4,0.7,0.9,1,1.5l-14.2,7.7c0-0.4-0.1-0.9-0.1-1.3C28,63.3,28.3,61.4,29,59.9z"/>
+	<path fill="#1C57A5" d="M108.9,8.8v31.8c-0.1,0-0.1-0.1-0.2-0.1c-3.7-2.6-8.1-3.9-13.4-3.9c-5.3,0-10.1,1.3-14.3,4
+		c-4.2,2.7-7.5,6.3-9.9,10.9c-2.4,4.6-3.5,9.7-3.5,15.2c0,5.5,1.2,10.6,3.5,15.2c2.4,4.6,5.6,8.2,9.9,10.9c4.2,2.7,9,4,14.3,4
+		c5.2,0,9.7-1.3,13.4-3.9c0.1,0,0.1-0.1,0.2-0.1v2.9h20V8.8H108.9z M107.4,74.3c-1,2-2.3,3.5-3.9,4.3c-1.6,0.9-3.4,1.3-5.2,1.3
+		c-2,0-3.8-0.4-5.5-1.3c-1.7-0.9-3-2.3-4-4.3c-1-2-1.6-4.6-1.6-7.7c0-2.8,0.5-5.2,1.6-7.2c1-2,2.4-3.6,4.1-4.6
+		c1.7-1,3.5-1.6,5.4-1.6c1.8,0,3.5,0.5,5.1,1.6c1.7,1,3,2.6,4,4.6c1,2,1.5,4.5,1.5,7.2C108.9,69.7,108.4,72.3,107.4,74.3z"/>
+	<path fill="#1C57A5" d="M154.9,37.7V64c0,4.2,0.5,7.5,1.5,9.7c1,2.2,3,3.4,6.1,3.4c3,0,5-1.1,6.1-3.4c1.1-2.3,1.6-5.5,1.6-9.7V37.7
+		h20v31.2c0,9.2-2.5,16.1-7.6,20.6c-5.1,4.6-11.8,7-20.1,7.1c-8.2,0.2-14.9-2.1-20-6.8c-5.1-4.7-7.6-11.7-7.6-20.9V37.7H154.9z"/>
+	<path fill="#1C57A5" d="M199.1,50.9c2.7-4.5,6.4-8.1,11.3-10.6c4.9-2.5,10.6-3.8,17.1-3.8c3.6,0,6.7,0.3,9.3,0.8
+		c2.6,0.5,5,1.3,7.2,2.4v20.6c-1.5-1.8-3.5-3.1-6-4c-2.5-0.9-5.2-1.4-8.2-1.4c-2.7,0-5.1,0.5-7.2,1.6c-2.1,1.1-3.8,2.5-5,4.3
+		c-1.2,1.8-1.8,3.7-1.8,5.8c0,2.1,0.6,4,1.8,5.8c1.2,1.8,2.8,3.2,5,4.3c2.1,1.1,4.5,1.6,7.2,1.6c3,0,5.7-0.5,8.2-1.4
+		c2.5-0.9,4.5-2.3,6-4v20.6c-2.2,1.1-4.6,1.9-7.2,2.4c-2.6,0.5-5.7,0.8-9.3,0.8c-6.5,0-12.2-1.3-17.1-3.8c-4.9-2.5-8.7-6-11.3-10.6
+		c-2.7-4.5-4-9.8-4-15.7C195.1,60.6,196.4,55.4,199.1,50.9z"/>
+	<path fill="#1C57A5" d="M261.7,93c-4.6-2.5-8.2-6-10.8-10.6c-2.5-4.5-3.8-9.8-3.8-15.7c0-6.2,1.3-11.6,4-16.2
+		c2.7-4.5,6.4-8,11-10.3c4.6-2.4,9.8-3.5,15.5-3.5c5.7,0,10.9,1.2,15.5,3.5c4.6,2.4,8.3,5.8,11,10.3c2.7,4.5,4,9.9,4,16.2
+		c0,5.9-1.3,11.2-3.8,15.7c-2.5,4.5-6.1,8.1-10.8,10.6c-4.6,2.5-9.9,3.8-16,3.8S266.3,95.5,261.7,93z M268.5,72.7
+		c0.8,1.8,1.9,3.4,3.5,4.5s3.4,1.7,5.7,1.7c2.2,0,4.1-0.6,5.7-1.7c1.5-1.2,2.7-2.7,3.5-4.5c0.8-1.9,1.2-3.9,1.2-6
+		c0-2.2-0.4-4.2-1.2-6c-0.8-1.9-1.9-3.4-3.5-4.5c-1.5-1.2-3.4-1.7-5.7-1.7c-2.2,0-4.1,0.6-5.7,1.7s-2.7,2.7-3.5,4.5
+		c-0.8,1.8-1.2,3.9-1.2,6C267.4,68.9,267.7,70.9,268.5,72.7z"/>
+	<g>
+		<path fill="#1C57A5" d="M207.9,104.2v26.4c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9
+			c-1.2-2.6-1.8-6-1.8-10.3v-26.4H185h-7.3h-6.4v26.4c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9
+			c-1.2-2.6-1.8-6-1.8-10.3v-26.4h-20v28.9c0,9.6,2.3,17,6.8,22.3c4.5,5.3,10.7,7.9,18.6,7.7c5.2-0.1,9.7-1.3,13.4-3.6
+			c3.3-2,5.9-4.9,7.8-8.7c1.9,3.8,4.5,6.8,7.8,8.9c3.7,2.3,8.1,3.5,13.3,3.4c7.9-0.2,14.2-2.8,18.7-8c4.5-5.2,6.8-12.5,6.8-22.1
+			v-28.9H207.9z"/>
+		<path fill="#1C57A5" d="M281.2,109.4c-5.4-4.2-13.6-6.4-24.7-6.4c-3.4,0-6.6,0.3-9.5,0.8c-2.9,0.5-5.5,1.2-7.6,2v17.8
+			c2.6-1,5.1-1.8,7.4-2.3c2.3-0.5,4.8-0.8,7.4-0.8c4.5,0,8.4,0.6,11.5,1.9c3.1,1.3,4.7,3.3,4.7,6.1v0.3c-1.1-0.9-2.4-1.7-3.8-2.4
+			c-3.4-1.7-7.4-2.5-11.9-2.5c-5.2,0-9.5,0.8-13.1,2.5c-3.5,1.7-6.2,4-7.9,6.9c-1.7,2.9-2.6,6.3-2.6,10.2c0,3.7,1,7.1,3,10.1
+			c2,3,4.8,5.4,8.4,7.1c3.6,1.7,7.6,2.5,12.2,2.5c4.5,0,8.5-0.9,11.9-2.6c1.4-0.7,2.7-1.5,3.8-2.5v3.9h18.8v-33.4
+			C289.2,120.1,286.5,113.7,281.2,109.4z M269.3,145.6c-0.7,0.8-1.8,1.4-3.2,1.9c-1.4,0.5-3,0.8-4.9,0.8c-2.9,0-5.1-0.5-6.9-1.4
+			c-1.7-0.9-2.6-2-2.6-3.4c0-1.3,0.9-2.4,2.6-3.4c1.7-0.9,4-1.4,6.9-1.4c1.8,0,3.5,0.2,4.9,0.6c1.4,0.4,2.4,1,3.2,1.6
+			c0.7,0.7,1.1,1.3,1.1,2v0.1C270.4,144,270,144.8,269.3,145.6z"/>
+		<path fill="#1C57A5" d="M370.9,145L362,155l9.2,9.3h-17.2v-1.8v-38.7v-19.5H334v19.5v8.3c0,7.3-2.3,13.8-9.4,13.8
+			s-9.4-6.5-9.4-13.8v-27.8h-20v31.1c0,15.2,5.4,27.5,20.6,27.5c6.3,0,12.5-1.3,18.1-6.2v8.1c-25.2,0.1-38.8,8.7-38.8,24.8
+			c0,9.5,6.2,21.7,27.6,21.7c13,0,31.1-7.1,31.1-31.4v-0.2l18.3,0.2l-8.4,9l9.8,8.9l24.6-27.6L370.9,145z M322.8,194.7
+			c-5,0-8.6-2.4-8.5-6.7c0-6,8.3-8.5,19.7-8.5C334,186.7,330.3,194.7,322.8,194.7z"/>
+	</g>
+</g>
+</svg>
+
+    <div class="ttl"><h1>Informe personalizado de opciones de grado</h1><div class="for">Preparado para Dario Javier Camacho García de Cáceres</div></div>
+  </div>
+  <nav class="tabs"><button class="tab active" data-tab="intro" onclick="showTab('intro',this)">Introducción</button><button class="tab" data-tab="rvas" onclick="showTab('rvas',this)">Research vs Applied Sciences</button><button class="tab" data-tab="nl" onclick="showTab('nl',this)"><span class="flag flag-h "><span style="background:#AE1C28"></span><span style="background:#fff"></span><span style="background:#21468B"></span></span> Países Bajos</button><button class="tab" data-tab="be" onclick="showTab('be',this)"><span class="flag flag-v "><span style="background:#000"></span><span style="background:#FDDA24"></span><span style="background:#EF3340"></span></span> Bélgica</button></nav>
+</header>
+<main>
+
+<section class="panel active" id="tab-intro">
+  <div class="box">
+    <p class="hello">Hola, Dario:</p>
+    <p>Enhorabuena de nuevo por tu valentía y gracias por haber confiado en nosotros para acompañarte en este gran paso. Estoy convencido de que estás tomando una decisión súper acertada, de la que te alegrarás y acordarás toda la vida.</p><p>Te dejo primero un índice para que te ayude a localizar las opciones en el listado, y a continuación el listado completo con todos los detalles relevantes, junto con unas indicaciones finales:</p>
+  </div>
+  <h2 class="sec-title">Índice de opciones</h2>
+  <div class="index-wrap">
+    <div class="ix-country"><h3>📘 Información general</h3><ul class="ix"><li><a href="javascript:void(0)" onclick="showTab('rvas', document.querySelector('[data-tab=rvas]'))"><span class="ix-deg">Universidades de “Research” vs “Applied Sciences”</span></a></li></ul></div>
+    <div class="ix-country"><h3><span class="flag flag-h "><span style="background:#AE1C28"></span><span style="background:#fff"></span><span style="background:#21468B"></span></span> Países Bajos</h3><div class="ix-sec">Applied Sciences Universities</div><ul class="ix"><li><a href="javascript:void(0)" onclick="goTo('nl','fontys')"><span class="ix-deg">Logistics Management</span><span class="ix-uni">Fontys University of Applied Sciences</span></a></li><li><a href="javascript:void(0)" onclick="goTo('nl','breda')"><span class="ix-deg">Logistics Management</span><span class="ix-uni">Breda University of Applied Sciences</span></a></li><li><a href="javascript:void(0)" onclick="goTo('nl','han')"><span class="ix-deg">International Business (Supply Chain Management specialisation from year 2)</span><span class="ix-uni">HAN University of Applied Sciences</span></a></li><li><a href="javascript:void(0)" onclick="goTo('nl','hanze')"><span class="ix-deg">International Business (with Supply Chain Management subjects)</span><span class="ix-uni">Hanze University of Applied Sciences</span></a></li><li><a href="javascript:void(0)" onclick="goTo('nl','rotterdam')"><span class="ix-deg">International Business (specialization en Supply Chain Management)</span><span class="ix-uni">Rotterdam University of Applied Sciences</span></a></li></ul></div><div class="ix-country"><h3><span class="flag flag-v "><span style="background:#000"></span><span style="background:#FDDA24"></span><span style="background:#EF3340"></span></span> Bélgica</h3><div class="ix-sec">Applied Science Universities</div><ul class="ix"><li><a href="javascript:void(0)" onclick="goTo('be','tm-gscm')"><span class="ix-deg">International Business Management (Global Supply Chain Management)</span><span class="ix-uni">Thomas More University of Applied Sciences</span></a></li><li><a href="javascript:void(0)" onclick="goTo('be','tm-ibt')"><span class="ix-deg">International Business and Trade</span><span class="ix-uni">Thomas More University of Applied Sciences</span></a></li></ul></div>
+  </div>
+  <div class="box next" id="que-hacer">
+    <h2>¿Qué tienes que hacer ahora?</h2>
+    <p>Echa un vistazo a todas las opciones, mira los videos, lee el contenido de las webs (asignaturas, especializaciones, etc.) y ve apuntando cualquier duda que te surja y pensando en qué opciones te gustan más. Cuando hayas terminado, avísame y buscamos un día y hora para tener una reunión, comentar las opciones y resolver dudas.</p>
+    <p>¡Un saludo!</p>
+  </div>
+</section>
+
+<section class="panel" id="tab-rvas">
+  <div class="box">
+    <h2>Universidades de “Research” vs “Applied Sciences”</h2>
+    <p>Como creo que ya te hemos explicado, en la mayoría de países europeos tenemos que diferenciar entre 2 tipos de universidades: &quot;<em>Research</em>&quot; y &quot;<em>Applied Sciences</em>&quot;. Los dos tipos de universidad comparten muchos puntos muy atractivos, pero para entender bien estos dos sistemas, es interesante fijarse en sus principales diferencias:</p>
+    <h3 class="sub">Metodología teórica vs práctica</h3><p>Las universidades de <em>Applied Sciences</em> destacan por usar una metodología muy práctica llamada PBL (<em>Project</em>/<em>Problem Based Learning</em>). Se trata de imitar desde el primer año un entorno de trabajo real por proyectos, en los que hay que colaborar con compañeros, investigar para encontrar y evaluar soluciones y consensuar una estrategia que después debe ser implementada en conjunto. Es una metodología súper interesante (la misma que se usa en Dinamarca) y que facilita mucho el aprendizaje y la obtención de habilidades reales que podrás aplicar en cuanto te gradúes. Este tipo de universidades casi siempre incluyen un periodo de prácticas profesionales obligatorio de 1 semestre. Las universidades de <em>Research</em> no tienen este enfoque tan práctico, sino que intentan sentar unas bases profundas de teoría y de habilidades de investigación para que los estudiantes luego elijan un máster en el que especializarse y donde sí adquieran habilidades más reales (más aplicables a su posición laboral). Estas universidades no suelen incluir prácticas dentro del grado.</p>
+    <h3 class="sub">Duración</h3><p>Las universidades de <em>Applied Sciences</em> duran un año más (4 años, 240 ECTS) porque incluyen prácticas en empresa y porque están pensadas para que accedas directamente al mercado laboral sin pasar por un máster.</p><p>Las de <em>Research</em> duran solo 3 años (180 ECTS) porque no tienen prácticas y se suelen complementar con un máster de 1 o 2 años.</p>
+    <h3 class="sub">Ranking / Prestigio</h3><p>El principal motivo por el cual se podría escoger una universidad de <em>Research</em> es por el mayor ranking y prestigio que estas universidades tienen.</p><p>Las universidades de <em>Applied Sciences</em> (<em>Hogeschools</em> en holandés) a veces son infravaloradas entre los estudiantes por no aparecer en los rankings internacionales (no tienen facultades de investigación que desarrollen estudios ni publicaciones científicas que es lo que más puntúa en los rankings).</p>
+    <h3 class="sub">Acceso a Másteres</h3><p>Aquí es importante diferenciar si tu máster será en Holanda u otro país. Si es fuera de Holanda, ambos títulos te dan las mismas oportunidades. Si se trata de Holanda, con tu título de universidad de <em>Research</em> podrás acceder a másteres tanto en universidades de <em>Research</em> como <em>Applied Sciences</em>. En cambio, con tu título de <em>Applied Sciences</em> podrás acceder a másteres en universidades de <em>Applied Sciences</em>, pero si quieres acceder a universidades de <em>Research</em>, te pedirán cursar un pre-máster (de 1 semestre o un año de duración).</p>
+    <p>Para que tengas más información, te dejo dos enlaces interesantes de 2 fuentes distintas (una universidad de <em>Research</em> y otra de <em>Applied Sciences</em>):</p>
+    <ul class="links">
+      <li><a href="https://www.rug.nl/education/bachelor/international-students/study-choice-and-information/choose-a-study/" target="_blank" rel="noopener">Applied Science vs. Research University</a></li>
+      <li><a href="https://www.inholland.nl/inhollandcom/about-inholland/types-of-universities/" target="_blank" rel="noopener">Types of universities in the Netherlands</a></li>
+    </ul>
+    <p>Ahora sí, habiendo comentado estos detalles, te paso las opciones de estudio más interesantes para tu caso particular:</p>
+  </div>
+</section>
+
+<section class="panel" id="tab-nl">
+  <div class="country-intro">
+    <span class="flag flag-h big"><span style="background:#AE1C28"></span><span style="background:#fff"></span><span style="background:#21468B"></span></span>
+    <div>
+      <h2>Países Bajos</h2>
+      <div class="cmeta"><span>🎓 Matrícula: <strong>2.771 € / año</strong></span><span>🏠 Alojamiento: <strong>≈ 850 € / mes</strong></span></div>
+      <p>Los estudiantes europeos podemos beneficiarnos de una subvención parcial de los estudios en los Países Bajos, por lo que la matrícula universitaria asciende a 2.771 € anuales.</p><p>Por otro lado, el coste del alojamiento varía según la ciudad y el tipo de vivienda, aunque se estima un gasto medio de aproximadamente 850 € al mes.</p>
+    </div>
+  </div>
+  <div class="divider"><span>APPLIED SCIENCES UNIVERSITIES</span></div>
+<article class="card" id="fontys">
+  <div class="card-head">
+    <div class="card-title">
+      <h3><a href="https://www.fontys.nl/en/Programmes/Logistics-Management-bachelor-full-time.htm" target="_blank" rel="noopener">Logistics Management <span class="click">🖱️</span></a></h3>
+      
+      <div class="uni">Fontys University of Applied Sciences · Venlo</div>
+    </div>
+    <div class="card-diff"><span class="badge diff green">Dificultad de admisión: Baja</span></div>
+  </div>
+  <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rankb">No aparece en el ranking de Shanghái</span>
+    <div class="rank-note"><em>Las universidades de Applied Science no entran en el ranking de Shanghái por su metodología de estudio.</em></div></div>
+  <div class="grid"><div class="meta"><div class="meta-l">Ciudad</div><div class="meta-v">Venlo, Países Bajos <span class="muted">(140.000 habitantes)</span><br><button class="mapbtn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="meta-l">Duración</div><div class="meta-v">4 años (240 ECTS)</div></div><div class="meta"><div class="meta-l">Coste</div><div class="meta-v">2.771 euros <span class="muted">/ año</span></div></div><div class="meta"><div class="meta-l">Idioma de impartición</div><div class="meta-v">Inglés</div></div><div class="meta"><div class="meta-l">Fecha límite</div><div class="meta-v">1 de mayo</div></div><div class="meta"><div class="meta-l">Resolución de la admisión</div><div class="meta-v">4-6 semanas</div></div></div>
+  <div class="desc"><div class="desc-l">Descripción del programa</div><p>El grado en Logistics Management de Fontys University of Applied Sciences ofrece una formación especializada en la gestión y coordinación de cadenas de suministro, operaciones logísticas y procesos de distribución desde una perspectiva empresarial e internacional. El programa está diseñado para preparar a los estudiantes para asumir puestos de responsabilidad en empresas del sector logístico, compañías multinacionales y organizaciones que gestionan operaciones comerciales a escala global.</p><p>Uno de los principales aspectos diferenciales del programa es su ubicación en Venlo, una de las zonas logísticas más importantes de Países Bajos y un punto estratégico para el transporte y la distribución de mercancías en Europa. Esta localización permite a los estudiantes estar en contacto directo con empresas internacionales del sector y conocer de primera mano el funcionamiento de los principales centros logísticos europeos.</p><p>Durante el primer año, los estudiantes adquieren una formación empresarial general que incluye conocimientos de logística, marketing, finanzas, economía y negocios internacionales. Posteriormente, profundizan en el ámbito de Logistics Management, centrándose en la gestión de procesos logísticos, producción, almacenamiento, transporte y coordinación de cadenas de suministro. También se trabajan aspectos relacionados con el liderazgo, la sostenibilidad, la ética empresarial, la gestión del cambio y la mejora continua de los procesos organizativos.</p><p>El programa destaca especialmente por su metodología práctica, característica de las universidades de Applied Sciences. Desde el comienzo, los estudiantes participan en proyectos empresariales reales, visitas a compañías, conferencias impartidas por profesionales del sector y actividades orientadas a identificar y resolver problemas relacionados con la gestión logística. Además, el grado incluye dos periodos de prácticas profesionales (internships), que permiten adquirir experiencia laboral y aplicar los conocimientos desarrollados durante la formación académica.</p><p>Otro aspecto relevante es su orientación internacional. Durante el tercer año, los estudiantes tienen la posibilidad de realizar prácticas profesionales en el extranjero y/o cursar una especialización (minor) fuera de Países Bajos. Fontys cuenta con una red de aproximadamente 125 universidades asociadas y empresas colaboradoras, lo que facilita el desarrollo de experiencias académicas y profesionales internacionales.</p><p>Asimismo, el programa se desarrolla en un entorno multicultural, con estudiantes procedentes de más de 50 nacionalidades. La universidad ofrece grupos reducidos, acompañamiento académico personalizado y tutorías individuales, favoreciendo el desarrollo de competencias profesionales, comunicativas y de liderazgo.</p><p>En cuanto a las salidas profesionales, el grado permite desarrollar una carrera en empresas de transporte, distribución, comercio internacional, consultoría y gestión de operaciones. Entre los perfiles profesionales destacan: Logistics Manager, Supply Chain Manager, Operations Manager, Warehouse Manager, Procurement Manager, Distribution Planner, Logistics Consultant, Inbound Logistics Coordinator y Sustainability Advisor.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det">
+      <h4>Requisitos académicos</h4><ul><li>Titulo de bachiller</li></ul>
+      <h4>Requisitos de inglés</h4><ul><li>Cambridge English B2 First: Overall score: minimo 169 y cada parte (listening, reading, speaking and writing): minimo 169</li><li>IELTS Academic: Overall minimo 6.0 y cada parte (listening, reading, speaking and writing): at least 6.0</li><li>LanguageCert Academic: Total score, minimo 65 y cada parte (listening, reading, speaking and writing) minimo 65</li><li>Pearson PTE Academic: minimo 61, Cada apartado (listening, reading, speaking and writing): minimo 61</li><li>TOEFL IBT (Traditional or Paper Edition), minimo 4.5 cada apartado (listening, reading, speaking and writing): minimo 4.5</li></ul>
+      <h4>Proceso de selección</h4><p>Revisión y validación de la documentación académica y de competencia lingüística por parte del comité de admisiones de la universidad.</p>
+      <div class="deadline">📅 <strong>Fecha límite de admisión:</strong> 1 de mayo</div>
+      <p class="small"><strong>Resolución de la admisión:</strong> 4-6 semanas · <strong>Dificultad de admisión:</strong> BAJA</p>
+    </div>
+  </details>
+</article>
+<article class="card" id="breda">
+  <div class="card-head">
+    <div class="card-title">
+      <h3><a href="https://www.buas.nl/en/programmes/logistics-management?utm_source=hovi&amp;utm_campaign=hovi-LM&amp;utm_medium=referral&amp;utm_content=studiekiezers" target="_blank" rel="noopener">Logistics Management <span class="click">🖱️</span></a></h3>
+      
+      <div class="uni">Breda University of Applied Sciences · Breda</div>
+    </div>
+    <div class="card-diff"><span class="badge diff green">Dificultad de admisión: Baja</span></div>
+  </div>
+  <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rankb">No aparece en el ranking de Shanghái</span>
+    <div class="rank-note"><em>Las universidades de Applied Science no entran en el ranking de Shanghái por su metodología de estudio.</em></div></div>
+  <div class="grid"><div class="meta"><div class="meta-l">Ciudad</div><div class="meta-v">Breda, Países Bajos <span class="muted">(190.200 habitantes)</span><br><button class="mapbtn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="meta-l">Duración</div><div class="meta-v">4 años (240 ECTS)</div></div><div class="meta"><div class="meta-l">Coste</div><div class="meta-v">2.771 euros <span class="muted">/ año</span></div></div><div class="meta"><div class="meta-l">Idioma de impartición</div><div class="meta-v">Inglés</div></div><div class="meta"><div class="meta-l">Fecha límite</div><div class="meta-v">31 de agosto</div></div><div class="meta"><div class="meta-l">Resolución de la admisión</div><div class="meta-v">4-6 semanas</div></div></div>
+  <div class="desc"><div class="desc-l">Descripción del programa</div><p>El grado en Logistics Management de Breda University of Applied Sciences ofrece una formación especializada en la planificación, organización y gestión de cadenas de suministro y operaciones logísticas desde una perspectiva empresarial, económica e internacional. El programa está orientado a preparar a los estudiantes para gestionar los flujos de mercancías, información y personas de forma eficiente, sostenible y rentable, teniendo en cuenta las necesidades de empresas y organizaciones que operan en mercados globales.</p><p>Durante el primer año, los estudiantes adquieren una base sólida en los fundamentos de la gestión logística y Supply Chain Management. Se trabajan aspectos como la planificación de operaciones, la logística de materiales, la distribución, el almacenamiento y la gestión de servicios. Asimismo, se desarrollan competencias relacionadas con la modelización y planificación de procesos, la innovación, el trabajo en equipo y el desarrollo profesional.</p><p>A partir del segundo año, los estudiantes profundizan en áreas como Operations Management, Cross-Border Supply Chains, gestión de operaciones en entornos de producción y rediseño de cadenas de suministro (Supply Chain Redesign). También se abordan cuestiones relacionadas con la sostenibilidad empresarial, el emprendimiento y la mejora de los procesos logísticos. Uno de los aspectos diferenciales del programa es que permite conocer distintos ámbitos de aplicación de la logística, incluyendo transporte, producción, distribución, organización de eventos y logística sanitaria.</p><p>El programa destaca por su metodología práctica, característica de las universidades de Applied Sciences. Los estudiantes trabajan en proyectos reales, casos empresariales y actividades de investigación aplicada, desarrollando soluciones para problemas relacionados con la organización y optimización de cadenas de suministro. Además, la universidad mantiene una estrecha relación con empresas del sector, lo que facilita el contacto con profesionales y el conocimiento de las necesidades reales del mercado laboral.</p><p>Durante el tercer año, los estudiantes realizan prácticas profesionales (internship) y pueden profundizar en diferentes áreas de especialización. Asimismo, tienen la posibilidad de realizar una estancia internacional o participar en programas de intercambio académico. En el último año, desarrollan proyectos avanzados y un trabajo de investigación y graduación que les permite demostrar las competencias adquiridas durante el grado.</p><p>Otro aspecto relevante es la posibilidad de continuar la formación académica después de finalizar el bachelor. BUas ofrece un máster profesional en Supply Chain Management, lo que permite a los graduados seguir especializándose en la gestión estratégica de cadenas de suministro y operaciones internacionales.</p><p>En cuanto a las salidas profesionales, el grado permite desarrollar una carrera en empresas de transporte, producción, distribución, comercio internacional, consultoría y gestión de operaciones. Entre los perfiles profesionales destacan: Supply Chain Manager, Transport Planner, Production Planner, Logistics Consultant, Logistics Analyst, Operations Manager, Events Logistics Manager, Warehouse Manager y Healthcare Logistics Specialist.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det">
+      <h4>Requisitos académicos</h4><ul><li>Titulo de bachiller</li></ul>
+      <h4>Requisitos de inglés</h4><ul><li>Cambridge English Qualification results (B2 First, C1 Advanced or C2 Proficiency): minimum total score 169, and minimum sub score of 169 for speaking</li><li>IELTS academic test: minimum overall band score of 6.0, and minimum sub score of 6.0 for speaking</li><li>TOEFL iBT test: minimum overall score of 4,5 internet-based, and minimum sub score of 4 for speaking (old scoring system 80/20)</li><li>Pearson PTE academic test: minimum overall score of 61, and a minimum sub score of 61 for speaking</li><li>LanguageCert academic test: minimum total score of 65, and a minimum sub score of 65 for speaking</li></ul>
+      <h4>Proceso de selección</h4><p>Revisión y validación de la documentación académica y de competencia lingüística por parte del comité de admisiones de la universidad.</p>
+      <div class="deadline">📅 <strong>Fecha límite de admisión:</strong> 31 de agosto</div>
+      <p class="small"><strong>Resolución de la admisión:</strong> 4-6 semanas · <strong>Dificultad de admisión:</strong> BAJA</p>
+    </div>
+  </details>
+</article>
+<article class="card" id="han">
+  <div class="card-head">
+    <div class="card-title">
+      <h3><a href="https://www.hanuniversity.com/en/programs/bachelor/international-business/fulltime/" target="_blank" rel="noopener">International Business <span class="click">🖱️</span></a></h3>
+      <div class="spec">Supply Chain Management specialisation from year 2</div>
+      <div class="uni">HAN University of Applied Sciences · Arnhem</div>
+    </div>
+    <div class="card-diff"><span class="badge diff green">Dificultad de admisión: Baja</span></div>
+  </div>
+  <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rankb">No aparece en el ranking de Shanghái</span>
+    <div class="rank-note"><em>Las universidades de Applied Science no entran en el ranking de Shanghái por su metodología de estudio.</em></div></div>
+  <div class="grid"><div class="meta"><div class="meta-l">Ciudad</div><div class="meta-v">Arnhem, Países Bajos <span class="muted">(172.000 habitantes)</span><br><button class="mapbtn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="meta-l">Duración</div><div class="meta-v">4 años (240 ECTS)</div></div><div class="meta"><div class="meta-l">Coste</div><div class="meta-v">2.771 euros <span class="muted">/ año</span></div></div><div class="meta"><div class="meta-l">Idioma de impartición</div><div class="meta-v">Inglés</div></div><div class="meta"><div class="meta-l">Fecha límite</div><div class="meta-v">15 de agosto</div></div><div class="meta"><div class="meta-l">Resolución de la admisión</div><div class="meta-v">4-6 semanas</div></div></div>
+  <div class="desc"><div class="desc-l">Descripción del programa</div><p>El grado en International Business de HAN University of Applied Sciences ofrece una formación empresarial con una perspectiva internacional, orientada a preparar a los estudiantes para desarrollar su carrera profesional en empresas y organizaciones que operan en mercados globales. El programa se imparte íntegramente en inglés y combina conocimientos de gestión empresarial, finanzas, marketing, organización y logística, proporcionando una visión global del funcionamiento de las empresas internacionales.</p><p>Durante el primer año, los estudiantes adquieren una base general en las principales áreas de negocio, incluyendo finanzas, marketing, gestión y supply chain management. A partir del segundo año, pueden elegir una especialización en cuatro ámbitos: Finance, Marketing &amp; Sales, Organization &amp; Change o Supply Chain Management. Esta última permite profundizar en la gestión y coordinación de cadenas de suministro internacionales, abordando aspectos como compras y aprovisionamiento (sourcing), producción, distribución, atención al cliente, marketing y gestión financiera.</p><p>El programa destaca por su metodología práctica, característica de las universidades de Applied Sciences. Los estudiantes trabajan en proyectos en equipo, resuelven problemas empresariales y aplican los conocimientos adquiridos a situaciones reales del entorno profesional. Asimismo, tienen la oportunidad de realizar una estancia internacional en alguna de las más de 120 universidades asociadas de HAN, durante un periodo de entre seis meses y un año y medio.</p><p>Otro aspecto relevante es su orientación internacional: más de la mitad de los compañeros son estudiantes internacionales procedentes de más de 60 países. Esto permite desarrollar competencias interculturales, habilidades de comunicación y capacidad para trabajar en equipos multiculturales. Además, el programa cuenta con acreditaciones de EFMD y FIBAA, que respaldan su calidad académica y orientación empresarial.</p><p>En cuanto a salidas profesionales: destination manager, marketing turístico, product manager, event manager, consultor turístico, account manager, hospitality manager, travel manager, gestor de proyectos turísticos.</p><p>En cuanto a las salidas profesionales, el grado permite desarrollar una carrera en empresas multinacionales, consultoras y organizaciones de distintos sectores. Entre los perfiles profesionales destacan: Supply Chain Manager, Logistics Manager, Procurement Manager, Purchasing Manager, Operations Manager, Supply Chain Analyst, International Business Developer, Business Consultant, International Account Manager y Project Manager.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det">
+      <h4>Requisitos académicos</h4><ul><li>Titulo de Bachiller aprobado</li></ul>
+      <h4>Requisitos de inglés</h4><ul><li>IELTS (academic) score of 6.0 or higher with no sub-scores below 5.0, speaking 6.0. One Skill Retakes are accepted.</li><li>TOEFL iBT score of 4.5 or higher (exams taken before 21 January 2026: 80)</li><li>Cambridge: FCE (score of 169 or higher) / CAE / CPE</li><li>LanguageCert (academic) score of 65</li><li>Pearson PTE (academic) score of 61</li><li>TOEIC score of 865 for listening and reading and 335 for speaking and writing</li></ul>
+      <h4>Proceso de selección</h4><p>Revisión y validación de la documentación académica y de competencia lingüística por parte del comité de admisiones de la universidad. Además, los candidatos deben participar en el proceso de Matching, que incluye un formulario de reflexión personal y actividades para comprobar que el programa se ajusta a sus intereses y expectativas. La solicitud se realiza a través de Studielink y posteriormente se entregan los documentos requeridos a la universidad.</p>
+      <div class="deadline">📅 <strong>Fecha límite de admisión:</strong> 15 de agosto</div>
+      <p class="small"><strong>Resolución de la admisión:</strong> 4-6 semanas · <strong>Dificultad de admisión:</strong> BAJA</p>
+    </div>
+  </details>
+</article>
+<article class="card" id="hanze">
+  <div class="card-head">
+    <div class="card-title">
+      <h3><a href="https://www.hanze.nl/en/programmes/full-time/bachelor/international-business-4-year" target="_blank" rel="noopener">International Business <span class="click">🖱️</span></a></h3>
+      <div class="spec">with Supply Chain Management subjects</div>
+      <div class="uni">Hanze University of Applied Sciences · Groningen</div>
+    </div>
+    <div class="card-diff"><span class="badge diff green">Dificultad de admisión: Baja</span></div>
+  </div>
+  <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rankb">No aparece en el ranking de Shanghái</span>
+    <div class="rank-note"><em>Las universidades de Applied Science no entran en el ranking de Shanghái por su metodología de estudio.</em></div></div>
+  <div class="grid"><div class="meta"><div class="meta-l">Ciudad</div><div class="meta-v">Groningen, Países Bajos <span class="muted">(244.800 habitantes)</span><br><button class="mapbtn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="meta-l">Duración</div><div class="meta-v">4 años (240 ECTS)</div></div><div class="meta"><div class="meta-l">Coste</div><div class="meta-v">2.771 euros <span class="muted">/ año</span></div></div><div class="meta"><div class="meta-l">Idioma de impartición</div><div class="meta-v">Inglés</div></div><div class="meta"><div class="meta-l">Fecha límite</div><div class="meta-v">15 de agosto</div></div><div class="meta"><div class="meta-l">Resolución de la admisión</div><div class="meta-v">4-6 semanas</div></div></div>
+  <div class="desc"><div class="desc-l">Descripción del programa</div><p>El grado en International Business de Hanze University of Applied Sciences ofrece una formación empresarial con una marcada orientación internacional, diseñada para preparar a los estudiantes para desarrollar su carrera profesional en empresas multinacionales y organizaciones que operan en mercados globales. El programa se imparte íntegramente en inglés y proporciona una visión global de las principales áreas de gestión empresarial, incluyendo marketing, finanzas, recursos humanos, economía, logística y gestión de cadenas de suministro (Supply Chain Management).</p><p>Durante el primer año, los estudiantes adquieren una base general en las principales áreas de negocio, trabajando contenidos como estrategia empresarial, economía, finanzas, marketing y gestión de organizaciones. La formación combina conocimientos teóricos con proyectos prácticos, simulaciones empresariales y actividades en las que los alumnos deben resolver problemas reales. También se desarrollan competencias profesionales relacionadas con la comunicación empresarial, el trabajo en equipo y la sensibilidad intercultural.</p><p>En el segundo año, los estudiantes profundizan en áreas como finanzas y contabilidad, operaciones y logística (Operations &amp; Logistics), recursos humanos y marketing internacional. Cada bloque formativo incorpora proyectos empresariales que permiten aplicar los conocimientos adquiridos a situaciones reales. Por ejemplo, los alumnos pueden desarrollar una estrategia de entrada en un nuevo mercado para una empresa internacional. Además, durante los dos primeros años estudian un segundo idioma extranjero, pudiendo elegir entre español, francés, alemán, neerlandés o chino mandarín.</p><p>Uno de los aspectos más destacados del programa es su tercer año, denominado Year Abroad, que ofrece una experiencia internacional especialmente completa. Durante un semestre, los estudiantes realizan un intercambio académico en una de las más de 120 universidades asociadas de Hanze, distribuidas por diferentes países. Durante el otro semestre, realizan prácticas profesionales (international placement) en una empresa u organización con actividad internacional fuera de su país de origen. Esta combinación permite adquirir experiencia académica y laboral en distintos entornos culturales y empresariales.</p><p>En el cuarto y último año, los estudiantes trabajan como consultores empresariales, colaborando con compañías para identificar problemas y desarrollar soluciones a retos reales de negocio. También participan en simulaciones empresariales multidisciplinares y pueden orientar parte de su formación hacia áreas de interés mediante la elección de dos asignaturas optativas relacionadas con marketing, finanzas o recursos humanos. El programa finaliza con un proyecto de graduación (Graduation Project), en el que el estudiante investiga y propone soluciones a un problema empresarial de una organización externa.</p><p>Otro aspecto relevante es su marcado carácter internacional. La universidad fomenta el trabajo en equipos multiculturales y el desarrollo de competencias interculturales, lingüísticas y de comunicación, fundamentales para trabajar en organizaciones con presencia internacional. Además, el programa cuenta con el reconocimiento CeQuInt por la calidad de su internacionalización, lo que refuerza su orientación global.</p><p>En cuanto a las salidas profesionales, el grado permite desarrollar una carrera en empresas multinacionales, consultoras, compañías de comercio internacional y organizaciones de diferentes sectores. Entre los perfiles profesionales destacan: International Business Consultant, Business Development Manager, Marketing &amp; Sales Manager, Finance &amp; Accounting Manager, Project Manager, International Account Manager, Entrepreneur y Supply Chain Coordinator. También ofrece una base para continuar estudios de posgrado, como el MBA in International Business and Management o el MSc in Interdisciplinary Business Professional de la propia universidad.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det">
+      <h4>Requisitos académicos</h4><ul><li>Titulo de Bachiller aprobado</li></ul>
+      <h4>Requisitos de inglés</h4><ul><li>IELTS (Academic) (not online): 6.0</li><li>TOEFL Internet (Home Edition not allowed) For exams taken before January 21, 2026: We require a minimum TOEFL iBT score of 80 (with no sub score below 17) For exams taken on or after January 21, 2026: We require a minimum TOEFL iBT score of 4.5 (with no sub score below 4.5)</li><li>Cambridge : 169-175</li><li>Pearson PTE Academic - 61</li></ul>
+      <h4>Proceso de selección</h4><p>Revisión y validación de la documentación académica y de competencia lingüística por parte del comité de admisiones de la universidad. La universidad también dispone de un procedimiento de orientación denominado Study Choice Check, que permite evaluar si el perfil y las expectativas del candidato encajan con el programa. Si la solicitud se presenta después del 1 de mayo, la participación en este procedimiento es obligatoria.</p>
+      <div class="deadline">📅 <strong>Fecha límite de admisión:</strong> 15 de agosto</div>
+      <p class="small"><strong>Resolución de la admisión:</strong> 4-6 semanas · <strong>Dificultad de admisión:</strong> BAJA</p>
+    </div>
+  </details>
+</article>
+<article class="card" id="rotterdam">
+  <div class="card-head">
+    <div class="card-title">
+      <h3><a href="https://www.rotterdamuas.com/programmes/bachelor/international-business" target="_blank" rel="noopener">International Business <span class="click">🖱️</span></a></h3>
+      <div class="spec">specialization en Supply Chain Management</div>
+      <div class="uni">Rotterdam University of Applied Sciences · Rotterdam</div>
+    </div>
+    <div class="card-diff"><span class="badge diff green">Dificultad de admisión: Baja</span></div>
+  </div>
+  <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rankb">No aparece en el ranking de Shanghái</span>
+    <div class="rank-note"><em>Las universidades de Applied Science no entran en el ranking de Shanghái por su metodología de estudio.</em></div></div>
+  <div class="grid"><div class="meta"><div class="meta-l">Ciudad</div><div class="meta-v">Rotterdam, Países Bajos <span class="muted">(673.800 habitantes)</span><br><button class="mapbtn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="meta-l">Duración</div><div class="meta-v">4 años (240 ECTS). Existe también una modalidad acelerada (Fast Track) de 3 años (180 ECTS), dirigida a estudiantes que cumplen requisitos académicos específicos.</div></div><div class="meta"><div class="meta-l">Coste</div><div class="meta-v">2.771 euros <span class="muted">/ año</span></div></div><div class="meta"><div class="meta-l">Idioma de impartición</div><div class="meta-v">Inglés</div></div><div class="meta"><div class="meta-l">Fecha límite</div><div class="meta-v">31 de julio</div></div><div class="meta"><div class="meta-l">Resolución de la admisión</div><div class="meta-v">4-6 semanas</div></div></div>
+  <div class="desc"><div class="desc-l">Descripción del programa</div><p>El grado en International Business de Rotterdam University of Applied Sciences ofrece una formación empresarial con un marcado enfoque internacional, orientada a preparar a los estudiantes para desarrollar su carrera profesional en empresas multinacionales y organizaciones que operan en mercados globales. El programa se imparte íntegramente en inglés y combina conocimientos de gestión empresarial, marketing, finanzas, economía, logística y organización, proporcionando una visión integral del funcionamiento de los negocios internacionales.</p><p>Durante el primer año, los estudiantes adquieren una base general en las principales áreas de negocio, desarrollando competencias en marketing y ventas, finanzas y contabilidad, economía, gestión de personas y logística. También trabajan habilidades profesionales y académicas, como comunicación empresarial, pensamiento crítico, innovación y competencias interculturales. Además, el programa incorpora el aprendizaje de idiomas extranjeros, permitiendo elegir entre diferentes opciones como español, francés, alemán, mandarín, coreano o japonés, así como neerlandés.</p><p>A partir del segundo año, los estudiantes pueden especializarse en una de las cuatro áreas que ofrece el programa: Marketing, Commerce, Supply Chain u Organisation &amp; Change. La especialización en Supply Chain Management resulta especialmente interesante para aquellos alumnos que quieran orientar su carrera hacia la logística y la gestión de cadenas de suministro internacionales, profundizando en la coordinación de operaciones, los procesos comerciales, la distribución y la gestión de los flujos de bienes y servicios.</p><p>El programa destaca por su metodología práctica, característica de las universidades de Applied Sciences. Los estudiantes trabajan en proyectos empresariales, actividades en grupo y casos prácticos que les permiten aplicar los conocimientos adquiridos a situaciones reales. Esta combinación de teoría y práctica favorece el desarrollo de habilidades de resolución de problemas, trabajo en equipo, comunicación y toma de decisiones en entornos empresariales internacionales.</p><p>Durante el tercer año, los estudiantes realizan prácticas profesionales (internship) en una empresa, donde pueden aplicar sus conocimientos y adquirir experiencia laboral en un contexto real. Posteriormente, durante el cuarto año, tienen la posibilidad de realizar un intercambio académico en alguna de las aproximadamente 400 universidades asociadas de la institución o cursar una especialización adicional (minor). El programa finaliza con un proyecto de graduación en el que el estudiante debe resolver un reto empresarial real mediante un trabajo de investigación aplicada.</p><p>Otro aspecto relevante es su marcado carácter internacional y multicultural. Los estudiantes trabajan con compañeros de diferentes nacionalidades y desarrollan competencias lingüísticas e interculturales que facilitan su incorporación a empresas con actividad internacional.</p><p>En cuanto a las salidas profesionales, el grado permite desarrollar una carrera en empresas multinacionales, consultoras, compañías logísticas y organizaciones de comercio internacional. Entre los perfiles profesionales destacan: Supply Chain Manager, Logistics Manager, Procurement Manager, Purchasing Manager, Operations Manager, Supply Chain Analyst, International Business Developer, Business Consultant, International Account Manager y Project Manager.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det">
+      <h4>Requisitos académicos</h4><ul><li>Titulo de Bachiller</li></ul>
+      <h4>Requisitos de inglés</h4><ul><li>IELTS Academic 6.0, TOEFL iBT 80 o Cambridge 169.</li></ul>
+      <h4>Proceso de selección</h4><p>Revisión y validación de la documentación académica y de competencia lingüística por parte del comité de admisiones de la universidad. Asimismo, los candidatos deben completar el Study Programme Check, un proceso de orientación para comprobar que el programa se ajusta a sus intereses y expectativas. Los estudiantes que necesiten visado de estudios deberán realizar también una entrevista online.</p>
+      <div class="deadline">📅 <strong>Fecha límite de admisión:</strong> 31 de julio</div>
+      <p class="small"><strong>Resolución de la admisión:</strong> 4-6 semanas · <strong>Dificultad de admisión:</strong> BAJA</p>
+    </div>
+  </details>
+</article>
+  <h2 class="sec-title" id="map-nl">Mapa de universidades</h2>
+  <div class="map" id="leaflet-nl"></div>
+</section>
+<section class="panel" id="tab-be">
+  <div class="country-intro">
+    <span class="flag flag-v big"><span style="background:#000"></span><span style="background:#FDDA24"></span><span style="background:#EF3340"></span></span>
+    <div>
+      <h2>Bélgica</h2>
+      <div class="cmeta"><span>🎓 Matrícula: <strong>1.180 € / año</strong></span><span>🏠 Alojamiento: <strong>≈ 650 € / mes</strong></span></div>
+      <p>Los estudiantes europeos contamos con estudios parcialmente subvencionados en Bélgica, por lo que el coste anual de matrícula que debemos asumir es de 1.180 €.</p><p>En cuanto al alojamiento, el precio varía en función de la ciudad, aunque el coste medio se sitúa aproximadamente en 650 € al mes.</p>
+    </div>
+  </div>
+  <div class="divider"><span>APPLIED SCIENCE UNIVERSITIES</span></div>
+<article class="card" id="tm-gscm">
+  <div class="card-head">
+    <div class="card-title">
+      <h3><a href="https://thomasmore.be/en/educations/degree-students/international-business-management/global-supply-chain-management/mechelen/full-programme" target="_blank" rel="noopener">International Business Management <span class="click">🖱️</span></a></h3>
+      <div class="spec">Global Supply Chain Management</div>
+      <div class="uni">Thomas More University of Applied Sciences · Mechelen</div>
+    </div>
+    <div class="card-diff"><span class="badge diff green">Dificultad de admisión: Baja</span></div>
+  </div>
+  <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rankb">No aparece en el ranking de Shanghái</span>
+    <div class="rank-note"><em>Las universidades de Applied Science no entran en el ranking de Shanghái por su metodología de estudio.</em></div></div>
+  <div class="grid"><div class="meta"><div class="meta-l">Ciudad</div><div class="meta-v">Mechelen, Bélgica <span class="muted">(90.400 habitantes)</span><br><button class="mapbtn" onclick="scrollToMap('be','map-be')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="meta-l">Duración</div><div class="meta-v">3 años (180 ECTS)</div></div><div class="meta"><div class="meta-l">Coste</div><div class="meta-v">1.180 euros <span class="muted">/ año</span></div></div><div class="meta"><div class="meta-l">Idioma de impartición</div><div class="meta-v">Inglés</div></div><div class="meta"><div class="meta-l">Fecha límite</div><div class="meta-v">rolling admision</div></div><div class="meta"><div class="meta-l">Resolución de la admisión</div><div class="meta-v">4-6 semanas</div></div></div>
+  <div class="desc"><div class="desc-l">Descripción del programa</div><p>El grado en International Business Management, con especialización en Global Supply Chain Management de Thomas More University of Applied Sciences, ofrece una formación especializada en la gestión de cadenas de suministro internacionales, logística y comercio global. El programa está diseñado para preparar a los estudiantes para coordinar los flujos internacionales de mercancías, optimizar procesos logísticos y gestionar operaciones comerciales en empresas que desarrollan su actividad en mercados internacionales.</p><p>A lo largo de los tres años, los estudiantes adquieren conocimientos sobre economía y negocios internacionales, comercio exterior, logística, transporte y gestión de cadenas de suministro. Se estudian las diferencias culturales y su impacto en las operaciones comerciales, así como los principales retos que afrontan las empresas en la organización de sus redes de distribución internacionales.</p><p>Uno de los aspectos diferenciales del programa es su enfoque en los distintos medios de transporte y distribución de mercancías, incluyendo transporte aéreo, marítimo, ferroviario y por carretera. También se profundiza en áreas como el diseño de cadenas de suministro (Supply Chain Design), logística sostenible (Green Logistics), logística urbana y gestión de residuos. Además, se analizan las relaciones entre innovación, tecnología, automatización y gestión logística, así como las particularidades de sectores especializados como el sanitario, farmacéutico, químico y comercio electrónico.</p><p>El programa destaca por su metodología práctica, característica de las universidades de Applied Sciences. Los estudiantes participan en proyectos empresariales, visitas a compañías, conferencias impartidas por profesionales y actividades formativas en colaboración con empresas del sector. Un elemento especialmente interesante es el programa Courses @Work, que permite realizar actividades formativas directamente en instalaciones profesionales como puertos, aeropuertos y centros de almacenamiento, facilitando el contacto con el funcionamiento real de las operaciones logísticas.</p><p>Durante el último año, los estudiantes realizan un proyecto de prácticas profesionales de 12 semanas de duración, que puede desarrollarse en Bélgica, en otro país europeo o en cualquier otro destino internacional. Esta experiencia permite aplicar los conocimientos adquiridos durante el grado y desarrollar competencias profesionales en un entorno empresarial real.</p><p>Otro aspecto relevante es su orientación internacional. El programa se imparte en inglés y permite desarrollar competencias comerciales, digitales, analíticas y de comunicación en diferentes idiomas. Además, la universidad fomenta el conocimiento de los mercados internacionales y las diferencias culturales, aspectos fundamentales para trabajar en empresas con cadenas de suministro globales.</p><p>En cuanto a las salidas profesionales, el grado permite desarrollar una carrera en empresas de transporte, logística, distribución, comercio internacional, consultoría y gestión de operaciones. Entre los perfiles profesionales destacan: Global Supply Chain Manager, Logistics Manager, Transport Planner, Procurement Manager, Purchasing Manager, Supply Chain Analyst, Logistics Consultant, Distribution Manager y Operations Manager.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det">
+      <h4>Requisitos académicos</h4><ul><li>Titulo de bachiller aprobado</li></ul>
+      <h4>Requisitos de inglés</h4><ul><li>Cambridge Assessment English (min 169)</li><li>IELTS Academic (min overall score 6.0)</li><li>TOEFL IBT (min 79 or 4.5)</li><li>Duolingo (min overall score 110)</li></ul>
+      <h4>Proceso de selección</h4><p>Revisión y validación de la documentación académica y de competencia lingüística por parte del comité de admisiones de la universidad.</p>
+      <div class="deadline">📅 <strong>Fecha límite de admisión:</strong> rolling admision</div>
+      <p class="small"><strong>Resolución de la admisión:</strong> 4-6 semanas · <strong>Dificultad de admisión:</strong> BAJA</p>
+    </div>
+  </details>
+</article>
+<article class="card" id="tm-ibt">
+  <div class="card-head">
+    <div class="card-title">
+      <h3><a href="https://thomasmore.be/en/educations/degree-students/international-business-management/global-supply-chain-management/mechelen/full-programme" target="_blank" rel="noopener">International Business and Trade <span class="click">🖱️</span></a></h3>
+      
+      <div class="uni">Thomas More University of Applied Sciences · Mechelen</div>
+    </div>
+    <div class="card-diff"><span class="badge diff green">Dificultad de admisión: Baja</span></div>
+  </div>
+  <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rankb">No aparece en el ranking de Shanghái</span>
+    <div class="rank-note"><em>Las universidades de Applied Science no entran en el ranking de Shanghái por su metodología de estudio.</em></div></div>
+  <div class="grid"><div class="meta"><div class="meta-l">Ciudad</div><div class="meta-v">Mechelen, Bélgica <span class="muted">(90.400 habitantes)</span><br><button class="mapbtn" onclick="scrollToMap('be','map-be')">🗺️ Ver mapa</button></div></div><div class="meta"><div class="meta-l">Duración</div><div class="meta-v">3 años (180 ECTS)</div></div><div class="meta"><div class="meta-l">Coste</div><div class="meta-v">1.180 euros <span class="muted">/ año</span></div></div><div class="meta"><div class="meta-l">Idioma de impartición</div><div class="meta-v">Inglés</div></div><div class="meta"><div class="meta-l">Fecha límite</div><div class="meta-v">rolling admision</div></div><div class="meta"><div class="meta-l">Resolución de la admisión</div><div class="meta-v">4-6 semanas</div></div></div>
+  <div class="desc"><div class="desc-l">Descripción del programa</div><p>El grado en International Business Management, con especialización en International Business and Trade de Thomas More University of Applied Sciences, ofrece una formación empresarial orientada al comercio internacional, la gestión de negocios globales y el desarrollo de oportunidades comerciales en mercados extranjeros. El programa está diseñado para preparar a los estudiantes para trabajar en empresas multinacionales y organizaciones que desarrollan actividades de importación, exportación y expansión internacional.</p><p>Durante el primer año, los estudiantes adquieren una base sólida en las principales áreas de gestión empresarial, incluyendo economía, marketing, emprendimiento, gestión financiera, ventas, gestión de proyectos y digitalización. También se introducen en el ámbito del comercio internacional y las cadenas de suministro, mediante asignaturas como Procurement &amp; Supply Chain. Además, desarrollan competencias digitales, analíticas y de comunicación empresarial, fundamentales para desenvolverse en entornos profesionales internacionales.</p><p>Durante el segundo año, la formación se orienta hacia una mayor especialización en comercio y negocios internacionales. Se estudian cuestiones relacionadas con la globalización, el marketing internacional, el derecho empresarial internacional, la innovación y las particularidades económicas de diferentes regiones del mundo, como Asia, África, Latinoamérica, Norteamérica y la Unión Europea. Asimismo, se trabajan áreas como la gestión de ventas, la logística y los procesos de las cadenas de suministro (Supply Chain Processes), el transporte internacional y la gestión financiera.</p><p>Uno de los aspectos diferenciales del programa es su enfoque multicultural y su atención a las diferencias culturales en el comercio internacional. Los estudiantes participan en proyectos empresariales reales y actividades de investigación aplicada, en las que deben analizar mercados extranjeros, identificar oportunidades de negocio y desarrollar estrategias de internacionalización. También tienen la posibilidad de realizar un intercambio académico internacional durante el segundo año, ampliando su experiencia en otros sistemas educativos y entornos culturales.</p><p>Durante el tercer y último año, los estudiantes profundizan en áreas como el comercio internacional, el aprovisionamiento global (Global Sourcing), la gestión empresarial y la responsabilidad social corporativa. Además, realizan prácticas profesionales internacionales (International Internship), con una carga de 21 ECTS, que permiten aplicar los conocimientos adquiridos en una empresa u organización con actividad internacional. El programa finaliza con un proyecto integrado en el que los alumnos deben demostrar sus competencias empresariales, analíticas y profesionales.</p><p>Otro aspecto relevante es la formación lingüística. Los estudiantes pueden elegir entre diferentes idiomas extranjeros, como chino, alemán, español, francés o neerlandés, lo que favorece el desarrollo de competencias comunicativas e interculturales y mejora su preparación para trabajar en empresas con presencia internacional.</p><p>En cuanto a las salidas profesionales, el grado permite desarrollar una carrera en empresas multinacionales, compañías de importación y exportación, consultoras y organizaciones dedicadas al comercio internacional. Entre los perfiles profesionales destacan: International Business Developer, Export Manager, Import Manager, International Sales Manager, International Account Manager, Business Development Manager, International Marketing Manager, Procurement Officer, Global Sourcing Specialist y International Trade Consultant.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="det">
+      <h4>Requisitos académicos</h4><ul><li>Titulo de bachiller aprobado</li></ul>
+      <h4>Requisitos de inglés</h4><ul><li>Cambridge Assessment English (min 169)</li><li>IELTS Academic (min overall score 6.0)</li><li>TOEFL IBT (min 79 or 4.5)</li><li>Duolingo (min overall score 110)</li></ul>
+      <h4>Proceso de selección</h4><p>Revisión y validación de la documentación académica y de competencia lingüística por parte del comité de admisiones de la universidad.</p>
+      <div class="deadline">📅 <strong>Fecha límite de admisión:</strong> rolling admision</div>
+      <p class="small"><strong>Resolución de la admisión:</strong> 4-6 semanas · <strong>Dificultad de admisión:</strong> BAJA</p>
+    </div>
+  </details>
+</article>
+  <h2 class="sec-title" id="map-be">Mapa de universidades</h2>
+  <div class="map" id="leaflet-be"></div>
+</section>
+</main>
+<footer><svg class="logo logo-foot" aria-label="educoWay" version="1.1" baseProfile="tiny" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+	 x="0px" y="0px" viewBox="0 0 406.8 219.7" overflow="visible" xml:space="preserve">
+<g>
+	<path fill="#1C57A5" d="M46.6,75.7c-2,1.7-4.3,2.5-7,2.5c-2.3,0-4.3-0.5-6-1.6L63.3,60c-0.9-4.2-2.7-8-5.3-11.6
+		c-2.6-3.5-5.8-6.4-9.7-8.6c-3.9-2.2-8.2-3.2-13-3.2c-5.2,0-9.9,1.3-13.9,3.9c-4,2.6-7.2,6.1-9.5,10.6c-2.3,4.4-3.4,9.2-3.4,14.4
+		c0,5.7,1.3,10.9,3.8,15.7c2.5,4.8,6.1,8.6,10.9,11.3c4.7,2.8,10.2,4.2,16.5,4.2c3.4,0,6.6-0.6,9.6-1.7c3-1.2,5.7-2.7,8.1-4.7
+		c2.4-2,4.4-4.4,6-7.2L50.9,69.7C50,72,48.6,74,46.6,75.7z M29,59.9c0.6-1.5,1.5-2.7,2.7-3.6c1.2-0.8,2.5-1.3,4-1.3
+		c2.2,0,4.1,0.9,5.6,2.6c0.4,0.4,0.7,0.9,1,1.5l-14.2,7.7c0-0.4-0.1-0.9-0.1-1.3C28,63.3,28.3,61.4,29,59.9z"/>
+	<path fill="#1C57A5" d="M108.9,8.8v31.8c-0.1,0-0.1-0.1-0.2-0.1c-3.7-2.6-8.1-3.9-13.4-3.9c-5.3,0-10.1,1.3-14.3,4
+		c-4.2,2.7-7.5,6.3-9.9,10.9c-2.4,4.6-3.5,9.7-3.5,15.2c0,5.5,1.2,10.6,3.5,15.2c2.4,4.6,5.6,8.2,9.9,10.9c4.2,2.7,9,4,14.3,4
+		c5.2,0,9.7-1.3,13.4-3.9c0.1,0,0.1-0.1,0.2-0.1v2.9h20V8.8H108.9z M107.4,74.3c-1,2-2.3,3.5-3.9,4.3c-1.6,0.9-3.4,1.3-5.2,1.3
+		c-2,0-3.8-0.4-5.5-1.3c-1.7-0.9-3-2.3-4-4.3c-1-2-1.6-4.6-1.6-7.7c0-2.8,0.5-5.2,1.6-7.2c1-2,2.4-3.6,4.1-4.6
+		c1.7-1,3.5-1.6,5.4-1.6c1.8,0,3.5,0.5,5.1,1.6c1.7,1,3,2.6,4,4.6c1,2,1.5,4.5,1.5,7.2C108.9,69.7,108.4,72.3,107.4,74.3z"/>
+	<path fill="#1C57A5" d="M154.9,37.7V64c0,4.2,0.5,7.5,1.5,9.7c1,2.2,3,3.4,6.1,3.4c3,0,5-1.1,6.1-3.4c1.1-2.3,1.6-5.5,1.6-9.7V37.7
+		h20v31.2c0,9.2-2.5,16.1-7.6,20.6c-5.1,4.6-11.8,7-20.1,7.1c-8.2,0.2-14.9-2.1-20-6.8c-5.1-4.7-7.6-11.7-7.6-20.9V37.7H154.9z"/>
+	<path fill="#1C57A5" d="M199.1,50.9c2.7-4.5,6.4-8.1,11.3-10.6c4.9-2.5,10.6-3.8,17.1-3.8c3.6,0,6.7,0.3,9.3,0.8
+		c2.6,0.5,5,1.3,7.2,2.4v20.6c-1.5-1.8-3.5-3.1-6-4c-2.5-0.9-5.2-1.4-8.2-1.4c-2.7,0-5.1,0.5-7.2,1.6c-2.1,1.1-3.8,2.5-5,4.3
+		c-1.2,1.8-1.8,3.7-1.8,5.8c0,2.1,0.6,4,1.8,5.8c1.2,1.8,2.8,3.2,5,4.3c2.1,1.1,4.5,1.6,7.2,1.6c3,0,5.7-0.5,8.2-1.4
+		c2.5-0.9,4.5-2.3,6-4v20.6c-2.2,1.1-4.6,1.9-7.2,2.4c-2.6,0.5-5.7,0.8-9.3,0.8c-6.5,0-12.2-1.3-17.1-3.8c-4.9-2.5-8.7-6-11.3-10.6
+		c-2.7-4.5-4-9.8-4-15.7C195.1,60.6,196.4,55.4,199.1,50.9z"/>
+	<path fill="#1C57A5" d="M261.7,93c-4.6-2.5-8.2-6-10.8-10.6c-2.5-4.5-3.8-9.8-3.8-15.7c0-6.2,1.3-11.6,4-16.2
+		c2.7-4.5,6.4-8,11-10.3c4.6-2.4,9.8-3.5,15.5-3.5c5.7,0,10.9,1.2,15.5,3.5c4.6,2.4,8.3,5.8,11,10.3c2.7,4.5,4,9.9,4,16.2
+		c0,5.9-1.3,11.2-3.8,15.7c-2.5,4.5-6.1,8.1-10.8,10.6c-4.6,2.5-9.9,3.8-16,3.8S266.3,95.5,261.7,93z M268.5,72.7
+		c0.8,1.8,1.9,3.4,3.5,4.5s3.4,1.7,5.7,1.7c2.2,0,4.1-0.6,5.7-1.7c1.5-1.2,2.7-2.7,3.5-4.5c0.8-1.9,1.2-3.9,1.2-6
+		c0-2.2-0.4-4.2-1.2-6c-0.8-1.9-1.9-3.4-3.5-4.5c-1.5-1.2-3.4-1.7-5.7-1.7c-2.2,0-4.1,0.6-5.7,1.7s-2.7,2.7-3.5,4.5
+		c-0.8,1.8-1.2,3.9-1.2,6C267.4,68.9,267.7,70.9,268.5,72.7z"/>
+	<g>
+		<path fill="#1C57A5" d="M207.9,104.2v26.4c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9
+			c-1.2-2.6-1.8-6-1.8-10.3v-26.4H185h-7.3h-6.4v26.4c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9
+			c-1.2-2.6-1.8-6-1.8-10.3v-26.4h-20v28.9c0,9.6,2.3,17,6.8,22.3c4.5,5.3,10.7,7.9,18.6,7.7c5.2-0.1,9.7-1.3,13.4-3.6
+			c3.3-2,5.9-4.9,7.8-8.7c1.9,3.8,4.5,6.8,7.8,8.9c3.7,2.3,8.1,3.5,13.3,3.4c7.9-0.2,14.2-2.8,18.7-8c4.5-5.2,6.8-12.5,6.8-22.1
+			v-28.9H207.9z"/>
+		<path fill="#1C57A5" d="M281.2,109.4c-5.4-4.2-13.6-6.4-24.7-6.4c-3.4,0-6.6,0.3-9.5,0.8c-2.9,0.5-5.5,1.2-7.6,2v17.8
+			c2.6-1,5.1-1.8,7.4-2.3c2.3-0.5,4.8-0.8,7.4-0.8c4.5,0,8.4,0.6,11.5,1.9c3.1,1.3,4.7,3.3,4.7,6.1v0.3c-1.1-0.9-2.4-1.7-3.8-2.4
+			c-3.4-1.7-7.4-2.5-11.9-2.5c-5.2,0-9.5,0.8-13.1,2.5c-3.5,1.7-6.2,4-7.9,6.9c-1.7,2.9-2.6,6.3-2.6,10.2c0,3.7,1,7.1,3,10.1
+			c2,3,4.8,5.4,8.4,7.1c3.6,1.7,7.6,2.5,12.2,2.5c4.5,0,8.5-0.9,11.9-2.6c1.4-0.7,2.7-1.5,3.8-2.5v3.9h18.8v-33.4
+			C289.2,120.1,286.5,113.7,281.2,109.4z M269.3,145.6c-0.7,0.8-1.8,1.4-3.2,1.9c-1.4,0.5-3,0.8-4.9,0.8c-2.9,0-5.1-0.5-6.9-1.4
+			c-1.7-0.9-2.6-2-2.6-3.4c0-1.3,0.9-2.4,2.6-3.4c1.7-0.9,4-1.4,6.9-1.4c1.8,0,3.5,0.2,4.9,0.6c1.4,0.4,2.4,1,3.2,1.6
+			c0.7,0.7,1.1,1.3,1.1,2v0.1C270.4,144,270,144.8,269.3,145.6z"/>
+		<path fill="#1C57A5" d="M370.9,145L362,155l9.2,9.3h-17.2v-1.8v-38.7v-19.5H334v19.5v8.3c0,7.3-2.3,13.8-9.4,13.8
+			s-9.4-6.5-9.4-13.8v-27.8h-20v31.1c0,15.2,5.4,27.5,20.6,27.5c6.3,0,12.5-1.3,18.1-6.2v8.1c-25.2,0.1-38.8,8.7-38.8,24.8
+			c0,9.5,6.2,21.7,27.6,21.7c13,0,31.1-7.1,31.1-31.4v-0.2l18.3,0.2l-8.4,9l9.8,8.9l24.6-27.6L370.9,145z M322.8,194.7
+			c-5,0-8.6-2.4-8.5-6.7c0-6,8.3-8.5,19.7-8.5C334,186.7,330.3,194.7,322.8,194.7z"/>
+	</g>
+</g>
+</svg>
+<div>Informe preparado por educoWay · Orientación universitaria en el extranjero</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>const mapData = {
+ "nl": {
+  "center": [
+   52.2,
+   5.6
+  ],
+  "zoom": 7,
+  "unis": [
+   {
+    "id": "fontys",
+    "name": "Logistics Management",
+    "school": "Fontys University of Applied Sciences",
+    "lat": 51.3704,
+    "lng": 6.1724,
+    "webUrl": "https://www.fontys.nl/en/Programmes/Logistics-Management-bachelor-full-time.htm",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Fontys+University+of+Applied+Sciences+Venlo"
+   },
+   {
+    "id": "breda",
+    "name": "Logistics Management",
+    "school": "Breda University of Applied Sciences",
+    "lat": 51.5719,
+    "lng": 4.7683,
+    "webUrl": "https://www.buas.nl/en/programmes/logistics-management?utm_source=hovi&utm_campaign=hovi-LM&utm_medium=referral&utm_content=studiekiezers",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Breda+University+of+Applied+Sciences+Breda"
+   },
+   {
+    "id": "han",
+    "name": "International Business (Supply Chain Management specialisation from year 2)",
+    "school": "HAN University of Applied Sciences",
+    "lat": 51.9851,
+    "lng": 5.8987,
+    "webUrl": "https://www.hanuniversity.com/en/programs/bachelor/international-business/fulltime/",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=HAN+University+of+Applied+Sciences+Arnhem"
+   },
+   {
+    "id": "hanze",
+    "name": "International Business (with Supply Chain Management subjects)",
+    "school": "Hanze University of Applied Sciences",
+    "lat": 53.2194,
+    "lng": 6.5665,
+    "webUrl": "https://www.hanze.nl/en/programmes/full-time/bachelor/international-business-4-year",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hanze+University+of+Applied+Sciences+Groningen"
+   },
+   {
+    "id": "rotterdam",
+    "name": "International Business (specialization en Supply Chain Management)",
+    "school": "Rotterdam University of Applied Sciences",
+    "lat": 51.9244,
+    "lng": 4.4777,
+    "webUrl": "https://www.rotterdamuas.com/programmes/bachelor/international-business",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Rotterdam+University+of+Applied+Sciences+Rotterdam"
+   }
+  ]
+ },
+ "be": {
+  "center": [
+   51.0265,
+   4.4775
+  ],
+  "zoom": 13,
+  "unis": [
+   {
+    "id": "tm-gscm",
+    "name": "International Business Management (Global Supply Chain Management)",
+    "school": "Thomas More University of Applied Sciences",
+    "lat": 51.0285,
+    "lng": 4.479,
+    "webUrl": "https://thomasmore.be/en/educations/degree-students/international-business-management/global-supply-chain-management/mechelen/full-programme",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Thomas+More+University+of+Applied+Sciences+Mechelen"
+   },
+   {
+    "id": "tm-ibt",
+    "name": "International Business and Trade",
+    "school": "Thomas More University of Applied Sciences",
+    "lat": 51.0245,
+    "lng": 4.476,
+    "webUrl": "https://thomasmore.be/en/educations/degree-students/international-business-management/global-supply-chain-management/mechelen/full-programme",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Thomas+More+University+of+Applied+Sciences+Mechelen"
+   }
+  ]
+ }
+};
+const mapsInitialized = {};
+const maps = {};
+
+function headerOffset(){ return document.querySelector('.top').offsetHeight + 12; }
+function scrollToEl(el){
+  if(!el) return;
+  const y = el.getBoundingClientRect().top + window.pageYOffset - headerOffset();
+  window.scrollTo({top:y, behavior:'smooth'});
+}
+function showTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  (btn || document.querySelector('.tab[data-tab="' + id + '"]')).classList.add('active');
+  window.scrollTo({top:0, behavior:'auto'});
+  if (mapData[id]) setTimeout(() => initMap(id), 60);
+}
+function currentTab(){ const p = document.querySelector('.panel.active'); return p ? p.id.replace('tab-','') : null; }
+function goTo(tab, anchor){
+  if (currentTab() !== tab) showTab(tab);
+  setTimeout(() => { const el = document.getElementById(anchor); scrollToEl(el); flash(el); }, 120);
+}
+function scrollToCard(id){ const el = document.getElementById(id); scrollToEl(el); flash(el); }
+function scrollToMap(tab, anchor){
+  if (currentTab() !== tab){ showTab(tab); setTimeout(() => scrollToEl(document.getElementById(anchor)), 150); }
+  else scrollToEl(document.getElementById(anchor));
+}
+function flash(el){
+  if(!el || !el.classList.contains('card')) return;
+  el.style.borderColor = 'var(--teal)'; el.style.boxShadow = '0 0 0 4px rgba(10,155,170,.25)';
+  setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 1600);
+}
+function initMap(countryId){
+  const d = mapData[countryId];
+  if (!d || mapsInitialized[countryId] || typeof L === 'undefined') { if (maps[countryId]) maps[countryId].invalidateSize(); return; }
+  mapsInitialized[countryId] = true;
+  const m = L.map('leaflet-' + countryId, {scrollWheelZoom:false}).setView(d.center, d.zoom);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'&copy; OpenStreetMap contributors'}).addTo(m);
+  const icon = L.divIcon({className:'', html:'<div class="uni-marker">🎓</div>', iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-12]});
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  d.unis.forEach(u => {
+    L.marker([u.lat, u.lng], {icon}).addTo(m).bindPopup(
+      '<div class="pop"><h4>' + esc(u.name) + '</h4><div class="s">' + esc(u.school) + '</div><div class="btns">' +
+      '<a href="' + esc(u.webUrl) + '" target="_blank" rel="noopener">Ver grado</a>' +
+      '<button onclick="scrollToCard(\'' + u.id + '\')">Ver ficha</button>' +
+      '<a href="' + esc(u.mapsUrl) + '" target="_blank" rel="noopener">Google Maps</a></div></div>');
+  });
+  maps[countryId] = m;
+  setTimeout(() => m.invalidateSize(), 100);
+}
+</script>
+</body>
+</html>
