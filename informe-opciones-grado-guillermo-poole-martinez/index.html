@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe personalizado de opciones de grado · Guillermo Poole Martínez · educoWay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --teal:#0a9baa; --teal-dark:#077a87; --teal-light:#e0f5f7; --navy:#0d2b3e;
+  --bg:#f4f8fa; --border:#c8e0e5; --muted:#6b7f8a; --text:#1f2d36;
+  --red:#ee0000; --green:#2e7d32; --brown:#843c0b;
+  --header-h:170px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--text);background:var(--bg)}
+a{color:var(--teal-dark)}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif}
+
+/* ---------- Header ---------- */
+header.site{position:sticky;top:0;z-index:1000;background:var(--navy);color:#fff;box-shadow:0 4px 18px rgba(13,43,62,.25)}
+.head-inner{max-width:1100px;margin:0 auto;padding:14px 24px 10px;display:flex;align-items:center;gap:22px}
+.logo-white{width:92px;height:auto;flex-shrink:0}
+.logo-white path{fill:#ffffff}
+.head-text h1{margin:0;font-size:24px;line-height:1.2;font-weight:700}
+.head-text .for{margin-top:4px;font-variant:small-caps;text-transform:lowercase;letter-spacing:.08em;font-size:15px;color:#bfe9ee}
+.head-text .for b{font-weight:500}
+nav.tabs{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs button{font-family:inherit;font-size:14.5px;font-weight:500;color:#cfe3ea;background:transparent;border:none;border-bottom:3px solid transparent;padding:10px 14px 9px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:color .2s,border-color .2s,background .2s;border-radius:6px 6px 0 0}
+nav.tabs button:hover{color:#fff;background:rgba(255,255,255,.06)}
+nav.tabs button.active{color:#fff;border-bottom-color:var(--teal);background:rgba(10,155,170,.15)}
+
+/* ---------- Flags (pure CSS) ---------- */
+.flag{display:inline-flex;width:24px;height:16px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18);flex-shrink:0}
+.flag.big{width:72px;height:48px;border-radius:5px}
+.flag.h{flex-direction:column}
+.flag>span{flex:1;display:block}
+.nl .s1{background:#ae1c28}.nl .s2{background:#fff}.nl .s3{background:#21468b}
+.flag.dk{position:relative;background:#c8102e;display:inline-block}
+.flag.dk .dkh{position:absolute;left:0;right:0;top:42.86%;height:14.28%;background:#fff}
+.flag.dk .dkv{position:absolute;top:0;bottom:0;left:32.43%;width:10.81%;background:#fff}
+.notice{display:flex;gap:12px;align-items:flex-start;background:#fff4e5;border:2px solid #f0a443;border-left-width:6px;border-radius:12px;padding:14px 18px;margin-bottom:24px;font-size:15px}
+.notice .ic{font-size:20px;line-height:1.3}
+
+/* ---------- Layout ---------- */
+main{max-width:1100px;margin:0 auto;padding:28px 24px 40px}
+.panel{display:none;animation:fade .3s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.box{background:#fff;border:2px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:24px}
+.box h2{margin:0 0 14px;color:var(--navy);font-size:26px}
+.box h3{color:var(--teal-dark);font-size:19px;margin:22px 0 6px}
+.lead p{margin:0 0 12px}
+.hl{color:var(--teal);font-weight:700}
+u{text-decoration-color:var(--teal);text-underline-offset:3px}
+
+/* ---------- Index ---------- */
+.index-country{display:flex;align-items:center;gap:10px;margin:22px 0 8px;font-weight:700;letter-spacing:.06em;color:var(--navy);font-size:14px;text-transform:uppercase}
+.index-sub{font-size:11.5px;letter-spacing:.12em;color:var(--teal-dark);font-weight:700;margin:12px 0 4px 2px;text-transform:uppercase}
+.index-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.index-list a{display:block;text-decoration:none;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:9px;padding:9px 14px;transition:border-color .2s,background .2s,transform .2s}
+.index-list a:hover{border-color:var(--teal);background:var(--teal-light);transform:translateX(3px)}
+.ix-degree{display:block;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:400;color:var(--navy)}
+.ix-uni{display:block;font-family:'Playfair Display',serif;font-size:11.5px;font-style:italic;color:var(--muted)}
+
+/* ---------- R vs AS ---------- */
+.rvsa-item{border-left:4px solid var(--teal);background:#f8fcfd;border-radius:0 10px 10px 0;padding:14px 20px;margin:16px 0}
+.rvsa-item h3{margin:0 0 8px}
+.rvsa-item p{margin:0 0 10px}
+.rvsa-item p:last-child{margin-bottom:0}
+.links-list{padding-left:20px}
+.links-list a{font-weight:500}
+
+/* ---------- Country intro ---------- */
+.country-intro{display:flex;gap:26px;align-items:flex-start}
+.country-intro h2{margin:0 0 6px;font-size:32px}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.meta-chip{background:var(--teal-light);border:1.5px solid var(--border);border-radius:30px;padding:5px 14px;font-size:14px}
+.meta-chip b{color:var(--teal-dark)}
+.section-sep{display:flex;align-items:center;gap:14px;margin:34px 0 18px;color:var(--teal-dark);font-weight:700;letter-spacing:.14em;font-size:13.5px}
+.section-sep::before,.section-sep::after{content:"";flex:1;height:2px;background:var(--border)}
+
+/* ---------- Cards ---------- */
+.card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:24px 28px;margin-bottom:24px;transition:border-color .25s,box-shadow .25s;scroll-margin-top:calc(var(--header-h) + 16px)}
+.card:hover{border-color:var(--teal);box-shadow:0 10px 28px rgba(10,155,170,.16)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.card-title{margin:0;font-size:23px;line-height:1.25}
+.card-title a{color:var(--navy);text-decoration:none;transition:color .2s}
+.card-title a:hover{color:var(--teal)}
+.card-title .click{display:inline-block;margin-left:6px;font-size:18px;transition:transform .25s}
+.card-title a:hover .click{transform:scale(1.35)}
+.card-uni{color:var(--teal);font-weight:500;margin-top:4px}
+.rank-label{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.ranks{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;align-items:center}
+.rank{font-size:13px;font-weight:500;background:var(--teal-light);color:var(--teal-dark);border-radius:20px;padding:3px 11px;border:1px solid var(--border)}
+.rank.gold{background:#fff4d6;color:#8a6200;border-color:#e8c766}
+.rank.none{background:#eef2f4;color:var(--muted)}
+.rank-src{font-size:12.5px}
+.rank-note{font-size:13px;color:var(--muted);margin-top:4px}
+.diff{flex-shrink:0;font-size:12.5px;font-weight:700;letter-spacing:.03em;padding:6px 12px;border-radius:8px;border:2px solid;text-align:center;white-space:nowrap}
+.diff small{display:block;font-weight:500;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.diff.red{color:#c62828;border-color:#c62828;background:#fdecea}
+.diff.orange{color:#c25e00;border-color:#ef8a17;background:#fff3e3}
+.diff.green{color:#2e7d32;border-color:#43a047;background:#e9f6ea}
+.diff.grey{color:var(--muted);border-color:#b6c4cb;background:#f1f4f6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:18px 0}
+.cell{background:var(--bg);border:1.5px solid var(--border);border-radius:9px;padding:9px 13px}
+.cell .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.cell .v{font-size:14.5px;font-weight:500;color:var(--navy)}
+.map-btn{margin-top:6px;font-family:inherit;font-size:11.5px;font-weight:700;background:var(--teal-light);border:1.5px solid var(--teal);color:var(--teal-dark);border-radius:6px;padding:2px 9px;cursor:pointer;transition:background .2s,color .2s}
+.map-btn:hover{background:var(--teal);color:#fff}
+.desc{background:#f2f8fb;border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:16px 20px;font-size:15px}
+.desc p{margin:0 0 10px}
+.desc h4{margin:14px 0 6px;color:var(--teal-dark);font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.desc ul{margin:0 0 10px;padding-left:20px}
+.desc .year{font-weight:700;color:var(--navy);margin-top:8px}
+details{margin-top:16px;border:1.5px solid var(--border);border-radius:10px;background:#fff}
+summary{cursor:pointer;padding:11px 16px;font-weight:700;color:var(--teal-dark);list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";transition:transform .2s;display:inline-block}
+details[open] summary::before{transform:rotate(90deg)}
+details[open] summary{border-bottom:1.5px solid var(--border)}
+.det-body{padding:14px 20px;font-size:15px}
+.det-body h5{margin:14px 0 4px;font-size:13.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--navy)}
+.det-body h5:first-child{margin-top:0}
+.det-body ul{margin:0 0 8px;padding-left:20px}
+.det-body p{margin:0 0 8px}
+.deadline{background:#fff8d6;border:1.5px solid #f0d35a;border-radius:9px;padding:10px 14px;margin:12px 0}
+.red,.cell .v.red{color:var(--red);font-weight:700}
+.green{color:var(--green);font-weight:700}
+.brown{color:var(--brown);font-weight:700}
+.pending{display:inline-block;font-size:12px;font-weight:700;color:#8a6200;background:#fff4d6;border:1px dashed #d9b44a;border-radius:5px;padding:0 7px}
+
+/* ---------- Map ---------- */
+.map-box{scroll-margin-top:calc(var(--header-h) + 16px)}
+.map{height:430px;border-radius:10px;border:2px solid var(--border);z-index:1}
+.uni-marker{font-size:26px;line-height:1;text-shadow:0 2px 4px rgba(0,0,0,.3)}
+.popup-deg{font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:var(--navy)}
+.popup-uni{color:var(--teal-dark);font-size:13px;margin:2px 0 8px}
+.popup-btns{display:flex;flex-wrap:wrap;gap:5px}
+.popup-btns a,.popup-btns button{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;text-decoration:none;border-radius:6px;padding:4px 9px;cursor:pointer;border:1.5px solid var(--teal);background:var(--teal-light);color:var(--teal-dark)}
+.popup-btns a:hover,.popup-btns button:hover{background:var(--teal);color:#fff}
+
+footer{text-align:center;padding:30px 20px 40px;color:var(--muted);font-size:13px}
+footer svg{width:110px;height:auto;opacity:.55;display:block;margin:0 auto 10px}
+
+@media (max-width:700px){
+  .head-inner{padding:10px 16px 6px;gap:14px}
+  .logo-white{width:64px}
+  .head-text h1{font-size:18px}
+  nav.tabs{padding:0 10px}
+  main{padding:18px 12px 30px}
+  .box,.card{padding:18px}
+  .card-head{flex-direction:column}
+  .country-intro{flex-direction:column;gap:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="site" id="siteHeader">
+  <div class="head-inner">
+    <svg class="logo-white" viewBox="0 0 406.8 219.7" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="educoWay"><g>
+	<path fill="#1C57A5" d="M46.6,75.7c-2,1.7-4.3,2.5-7,2.5c-2.3,0-4.3-0.5-6-1.6L63.3,60c-0.9-4.2-2.7-8-5.3-11.6
+		c-2.6-3.5-5.8-6.4-9.7-8.6c-3.9-2.2-8.2-3.2-13-3.2c-5.2,0-9.9,1.3-13.9,3.9c-4,2.6-7.2,6.1-9.5,10.6c-2.3,4.4-3.4,9.2-3.4,14.4
+		c0,5.7,1.3,10.9,3.8,15.7c2.5,4.8,6.1,8.6,10.9,11.3c4.7,2.8,10.2,4.2,16.5,4.2c3.4,0,6.6-0.6,9.6-1.7c3-1.2,5.7-2.7,8.1-4.7
+		c2.4-2,4.4-4.4,6-7.2L50.9,69.7C50,72,48.6,74,46.6,75.7z M29,59.9c0.6-1.5,1.5-2.7,2.7-3.6c1.2-0.8,2.5-1.3,4-1.3
+		c2.2,0,4.1,0.9,5.6,2.6c0.4,0.4,0.7,0.9,1,1.5l-14.2,7.7c0-0.4-0.1-0.9-0.1-1.3C28,63.3,28.3,61.4,29,59.9z"/>
+	<path fill="#1C57A5" d="M108.9,8.8v31.8c-0.1,0-0.1-0.1-0.2-0.1c-3.7-2.6-8.1-3.9-13.4-3.9c-5.3,0-10.1,1.3-14.3,4
+		c-4.2,2.7-7.5,6.3-9.9,10.9c-2.4,4.6-3.5,9.7-3.5,15.2c0,5.5,1.2,10.6,3.5,15.2c2.4,4.6,5.6,8.2,9.9,10.9c4.2,2.7,9,4,14.3,4
+		c5.2,0,9.7-1.3,13.4-3.9c0.1,0,0.1-0.1,0.2-0.1v2.9h20V8.8H108.9z M107.4,74.3c-1,2-2.3,3.5-3.9,4.3c-1.6,0.9-3.4,1.3-5.2,1.3
+		c-2,0-3.8-0.4-5.5-1.3c-1.7-0.9-3-2.3-4-4.3c-1-2-1.6-4.6-1.6-7.7c0-2.8,0.5-5.2,1.6-7.2c1-2,2.4-3.6,4.1-4.6
+		c1.7-1,3.5-1.6,5.4-1.6c1.8,0,3.5,0.5,5.1,1.6c1.7,1,3,2.6,4,4.6c1,2,1.5,4.5,1.5,7.2C108.9,69.7,108.4,72.3,107.4,74.3z"/>
+	<path fill="#1C57A5" d="M154.9,37.7V64c0,4.2,0.5,7.5,1.5,9.7c1,2.2,3,3.4,6.1,3.4c3,0,5-1.1,6.1-3.4c1.1-2.3,1.6-5.5,1.6-9.7V37.7
+		h20v31.2c0,9.2-2.5,16.1-7.6,20.6c-5.1,4.6-11.8,7-20.1,7.1c-8.2,0.2-14.9-2.1-20-6.8c-5.1-4.7-7.6-11.7-7.6-20.9V37.7H154.9z"/>
+	<path fill="#1C57A5" d="M199.1,50.9c2.7-4.5,6.4-8.1,11.3-10.6c4.9-2.5,10.6-3.8,17.1-3.8c3.6,0,6.7,0.3,9.3,0.8
+		c2.6,0.5,5,1.3,7.2,2.4v20.6c-1.5-1.8-3.5-3.1-6-4c-2.5-0.9-5.2-1.4-8.2-1.4c-2.7,0-5.1,0.5-7.2,1.6c-2.1,1.1-3.8,2.5-5,4.3
+		c-1.2,1.8-1.8,3.7-1.8,5.8c0,2.1,0.6,4,1.8,5.8c1.2,1.8,2.8,3.2,5,4.3c2.1,1.1,4.5,1.6,7.2,1.6c3,0,5.7-0.5,8.2-1.4
+		c2.5-0.9,4.5-2.3,6-4v20.6c-2.2,1.1-4.6,1.9-7.2,2.4c-2.6,0.5-5.7,0.8-9.3,0.8c-6.5,0-12.2-1.3-17.1-3.8c-4.9-2.5-8.7-6-11.3-10.6
+		c-2.7-4.5-4-9.8-4-15.7C195.1,60.6,196.4,55.4,199.1,50.9z"/>
+	<path fill="#1C57A5" d="M261.7,93c-4.6-2.5-8.2-6-10.8-10.6c-2.5-4.5-3.8-9.8-3.8-15.7c0-6.2,1.3-11.6,4-16.2
+		c2.7-4.5,6.4-8,11-10.3c4.6-2.4,9.8-3.5,15.5-3.5c5.7,0,10.9,1.2,15.5,3.5c4.6,2.4,8.3,5.8,11,10.3c2.7,4.5,4,9.9,4,16.2
+		c0,5.9-1.3,11.2-3.8,15.7c-2.5,4.5-6.1,8.1-10.8,10.6c-4.6,2.5-9.9,3.8-16,3.8S266.3,95.5,261.7,93z M268.5,72.7
+		c0.8,1.8,1.9,3.4,3.5,4.5s3.4,1.7,5.7,1.7c2.2,0,4.1-0.6,5.7-1.7c1.5-1.2,2.7-2.7,3.5-4.5c0.8-1.9,1.2-3.9,1.2-6
+		c0-2.2-0.4-4.2-1.2-6c-0.8-1.9-1.9-3.4-3.5-4.5c-1.5-1.2-3.4-1.7-5.7-1.7c-2.2,0-4.1,0.6-5.7,1.7s-2.7,2.7-3.5,4.5
+		c-0.8,1.8-1.2,3.9-1.2,6C267.4,68.9,267.7,70.9,268.5,72.7z"/>
+	<g>
+		<path fill="#1C57A5" d="M207.9,104.2v26.4c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9
+			c-1.2-2.6-1.8-6-1.8-10.3v-26.4H185h-7.3h-6.4v26.4c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9
+			c-1.2-2.6-1.8-6-1.8-10.3v-26.4h-20v28.9c0,9.6,2.3,17,6.8,22.3c4.5,5.3,10.7,7.9,18.6,7.7c5.2-0.1,9.7-1.3,13.4-3.6
+			c3.3-2,5.9-4.9,7.8-8.7c1.9,3.8,4.5,6.8,7.8,8.9c3.7,2.3,8.1,3.5,13.3,3.4c7.9-0.2,14.2-2.8,18.7-8c4.5-5.2,6.8-12.5,6.8-22.1
+			v-28.9H207.9z"/>
+		<path fill="#1C57A5" d="M281.2,109.4c-5.4-4.2-13.6-6.4-24.7-6.4c-3.4,0-6.6,0.3-9.5,0.8c-2.9,0.5-5.5,1.2-7.6,2v17.8
+			c2.6-1,5.1-1.8,7.4-2.3c2.3-0.5,4.8-0.8,7.4-0.8c4.5,0,8.4,0.6,11.5,1.9c3.1,1.3,4.7,3.3,4.7,6.1v0.3c-1.1-0.9-2.4-1.7-3.8-2.4
+			c-3.4-1.7-7.4-2.5-11.9-2.5c-5.2,0-9.5,0.8-13.1,2.5c-3.5,1.7-6.2,4-7.9,6.9c-1.7,2.9-2.6,6.3-2.6,10.2c0,3.7,1,7.1,3,10.1
+			c2,3,4.8,5.4,8.4,7.1c3.6,1.7,7.6,2.5,12.2,2.5c4.5,0,8.5-0.9,11.9-2.6c1.4-0.7,2.7-1.5,3.8-2.5v3.9h18.8v-33.4
+			C289.2,120.1,286.5,113.7,281.2,109.4z M269.3,145.6c-0.7,0.8-1.8,1.4-3.2,1.9c-1.4,0.5-3,0.8-4.9,0.8c-2.9,0-5.1-0.5-6.9-1.4
+			c-1.7-0.9-2.6-2-2.6-3.4c0-1.3,0.9-2.4,2.6-3.4c1.7-0.9,4-1.4,6.9-1.4c1.8,0,3.5,0.2,4.9,0.6c1.4,0.4,2.4,1,3.2,1.6
+			c0.7,0.7,1.1,1.3,1.1,2v0.1C270.4,144,270,144.8,269.3,145.6z"/>
+		<path fill="#1C57A5" d="M370.9,145L362,155l9.2,9.3h-17.2v-1.8v-38.7v-19.5H334v19.5v8.3c0,7.3-2.3,13.8-9.4,13.8
+			s-9.4-6.5-9.4-13.8v-27.8h-20v31.1c0,15.2,5.4,27.5,20.6,27.5c6.3,0,12.5-1.3,18.1-6.2v8.1c-25.2,0.1-38.8,8.7-38.8,24.8
+			c0,9.5,6.2,21.7,27.6,21.7c13,0,31.1-7.1,31.1-31.4v-0.2l18.3,0.2l-8.4,9l9.8,8.9l24.6-27.6L370.9,145z M322.8,194.7
+			c-5,0-8.6-2.4-8.5-6.7c0-6,8.3-8.5,19.7-8.5C334,186.7,330.3,194.7,322.8,194.7z"/>
+	</g>
+</g></svg>
+    <div class="head-text">
+      <h1>Informe personalizado de opciones de grado</h1>
+      <div class="for">Preparado para <b>Guillermo Poole Martínez</b></div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="active" data-tab="intro" onclick="showTab('intro', this)">Introducción</button>
+    <button data-tab="rvsa" onclick="showTab('rvsa', this)">Research vs Applied Sciences</button>
+    <button data-tab="nl" onclick="showTab('nl', this)"><span class="flag h nl"><span class="s1"></span><span class="s2"></span><span class="s3"></span></span>Holanda</button>
+    <button data-tab="dk" onclick="showTab('dk', this)"><span class="flag dk"><span class="dkh"></span><span class="dkv"></span></span>Dinamarca</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ==================== INTRODUCCIÓN ==================== -->
+<section class="panel active" id="panel-intro">
+  <div class="box lead">
+    <p>Hola Guillermo,</p>
+    <p>Enhorabuena de nuevo por tu valentía y gracias por haber confiado en nosotros para acompañarte en este gran paso. Estoy convencida de que estás tomando una decisión súper acertada, de la que te alegrarás y acordarás toda la vida.</p>
+    <p>Estos días he estado trabajando en la búsqueda de los grados solicitados y afines que, según lo que hemos hablado, más podrían interesarte.</p>
+    <p>Te dejo primero un índice para que te ayude a localizar las opciones en el listado, y a continuación el listado completo con todos los detalles relevantes.</p>
+  </div>
+
+  <div class="box">
+    <h2>Contenido</h2>
+
+    <div class="index-country"><span class="flag h nl"><span class="s1"></span><span class="s2"></span><span class="s3"></span></span>Holanda</div>
+    <div class="index-sub">Research Universities</div>
+    <ul class="index-list">
+      <li><a href="#nl-groningen-irio" onclick="goTo('nl','nl-groningen-irio');return false;"><span class="ix-degree">International Relations and International Organization</span><span class="ix-uni">University of Groningen</span></a></li>
+      <li><a href="#nl-leiden-iro" onclick="goTo('nl','nl-leiden-iro');return false;"><span class="ix-degree">International Relations and Organizations</span><span class="ix-uni">Leiden University</span></a></li>
+      <li><a href="#nl-leiden-is" onclick="goTo('nl','nl-leiden-is');return false;"><span class="ix-degree">International Studies</span><span class="ix-uni">Leiden University</span></a></li>
+    </ul>
+
+    <div class="index-country"><span class="flag dk"><span class="dkh"></span><span class="dkv"></span></span>Dinamarca</div>
+    <div class="index-sub">Research Universities</div>
+    <ul class="index-list">
+      <li><a href="#dk-ruc-ss" onclick="goTo('dk','dk-ruc-ss');return false;"><span class="ix-degree">International Bachelor in Social Sciences (specialization International Relations)</span><span class="ix-uni">Roskilde University</span></a></li>
+    </ul>
+  </div>
+
+  <div class="box lead">
+    <h2>¿Qué tienes que hacer ahora?</h2>
+    <p>Echa un vistazo a todas las opciones, mira los videos, lee el contenido de las webs (asignaturas, especializaciones, etc.) y ve apuntando cualquier duda que te surja y pensando en qué opciones te gustan más. Cuando hayas terminado, avísame y buscamos un día y hora para tener una reunión, comentar las opciones y resolver dudas.</p>
+    <p>¡Un saludo!</p>
+  </div>
+</section>
+
+<!-- ==================== RESEARCH VS APPLIED ==================== -->
+<section class="panel" id="panel-rvsa">
+  <div class="box lead">
+    <h2>Research vs Applied Sciences</h2>
+    <p>Como creo que ya te hemos explicado, en la mayoría de países europeos tenemos que diferenciar entre <u>2 tipos de universidades</u>: "<em>Research</em>" y "<em>Applied Sciences</em>". Los dos tipos de universidad comparten muchos puntos muy atractivos, pero para entender bien estos dos sistemas, es interesante fijarse en sus principales diferencias:</p>
+
+    <div class="rvsa-item">
+      <h3>Metodología teórica vs práctica</h3>
+      <p>Las universidades de <em>Applied Sciences</em> destacan por usar una metodología muy práctica llamada PBL (<em>Project</em>/<em>Problem Based Learning</em>). Se trata de imitar desde el primer año un entorno de trabajo real por proyectos, en los que hay que colaborar con compañeros, investigar para encontrar y evaluar soluciones y consensuar una estrategia que después debe ser implementada en conjunto. Es una metodología súper interesante (la misma que se usa en Dinamarca) y que facilita mucho el aprendizaje y la obtención de habilidades reales que podrás aplicar en cuanto te gradúes. Este tipo de universidades casi siempre incluyen un periodo de prácticas profesionales obligatorio de 1 semestre. Las universidades de <em>Research</em> no tienen este enfoque tan práctico, sino que intentan sentar unas bases profundas de teoría y de habilidades de investigación para que los estudiantes luego elijan un máster en el que especializarse y donde sí adquieran habilidades más reales (más aplicables a su posición laboral). Estas universidades no suelen incluir prácticas dentro del grado.</p>
+    </div>
+
+    <div class="rvsa-item">
+      <h3>Duración</h3>
+      <p>Las universidades de <em>Applied Sciences</em> duran un año más (4 años, 240 ECTS) porque incluyen prácticas en empresa y porque están pensadas para que accedas directamente al mercado laboral sin pasar por un máster.</p>
+      <p>Las de <em>Research</em> duran solo 3 años (180 ECTS) porque no tienen prácticas y se suelen complementar con un máster de 1 o 2 años.</p>
+    </div>
+
+    <div class="rvsa-item">
+      <h3>Ranking / Prestigio</h3>
+      <p>El principal motivo por el cual se podría escoger una universidad de <em>Research</em> es por el mayor ranking y prestigio que estas universidades tienen.</p>
+      <p>Las universidades de <em>Applied Sciences</em> (<em>Hogeschools</em> en holandés) a veces son infravaloradas entre los estudiantes por no aparecer en los rankings internacionales (no tienen facultades de investigación que desarrollen estudios ni publicaciones científicas que es lo que más puntúa en los rankings).</p>
+    </div>
+
+    <div class="rvsa-item">
+      <h3>Acceso a Másteres</h3>
+      <p>Aquí es importante diferenciar si tu máster será en Holanda u otro país. Si es fuera de Holanda, ambos títulos te dan las mismas oportunidades. Si se trata de Holanda, con tu título de universidad de <em>Research</em> podrás acceder a másteres tanto en universidades de <em>Research</em> como <em>Applied Sciences</em>. En cambio, con tu título de <em>Applied Sciences</em> podrás acceder a másteres en universidades de <em>Applied Sciences</em>, pero si quieres acceder a universidades de <em>Research,</em> te pedirán cursar un pre-máster (de 1 semestre o un año de duración).</p>
+    </div>
+
+    <p>Para que tengas más información, te dejo dos enlaces interesantes de 2 fuentes distintas (una universidad de <em>Research</em> y otra de <em>Applied Sciences</em>):</p>
+    <ul class="links-list">
+      <li><a href="https://www.rug.nl/education/bachelor/international-students/study-choice-and-information/choose-a-study/" target="_blank" rel="noopener">Applied Science vs. Research University</a></li>
+      <li><a href="https://www.inholland.nl/inhollandcom/about-inholland/types-of-universities/" target="_blank" rel="noopener">Types of universities in the Netherlands</a></li>
+    </ul>
+    <p>Ahora sí, habiendo comentado estos detalles, te paso las opciones de estudio más interesantes para tu caso particular:</p>
+  </div>
+</section>
+
+<!-- ==================== HOLANDA ==================== -->
+<section class="panel" id="panel-nl">
+  <div class="box">
+    <div class="country-intro">
+      <span class="flag big h nl"><span class="s1"></span><span class="s2"></span><span class="s3"></span></span>
+      <div>
+        <h2>Holanda</h2>
+        <div class="meta-row">
+          <span class="meta-chip">Matrícula: <b>2.771 €/año</b></span>
+          <span class="meta-chip">Alojamiento: <b>850-900 €</b> (precio medio)</span>
+        </div>
+        <p style="margin:0 0 10px">Los estudiantes europeos tenemos los <u>estudios</u> parcialmente subvencionados en Holanda, siendo el coste anual que tenemos que pagar de <span class="hl">2.771 €/año</span>. Estas son las tasas académicas para el curso 26/27. Es probable que aumenten ligeramente para el curso 2027/28, aunque normalmente no superan los 100 €. Además, esas tasas se mantendrían fijas durante los tres años de estudio).</p>
+        <p style="margin:0">Cabe destacar que el <u>alojamiento</u> en Holanda no es barato, tiene un precio <u>medio</u> de 850-900€.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-sep">RESEARCH UNIVERSITIES</div>
+
+  <!-- ===== Groningen IRIO ===== -->
+  <article class="card" id="nl-groningen-irio">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://www.rug.nl/bachelors/international-relations-and-international-organization/?lang=en#!requirements" target="_blank" rel="noopener">International Relations and International Organization<span class="click">🖱️</span></a></h3>
+        <div class="card-uni">University of Groningen · Groninga</div>
+        <div class="rank-label">Ranking de la universidad:</div>
+        <div class="ranks">
+          <span class="rank gold">#69 del mundo</span>
+          <span class="rank">#101-150 en Political Sciences</span>
+          <a class="rank-src" href="https://www.shanghairanking.com/universities/university-of-groningen" target="_blank" rel="noopener">Ranking de Shanghái</a>
+        </div>
+      </div>
+      <div class="diff green"><small>Dificultad</small>Baja</div>
+    </div>
+    <div class="grid">
+      <div class="cell"><div class="k">Ciudad</div><div class="v">Groninga (aprox. 235.000 habitantes)</div><button class="map-btn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div>
+      <div class="cell"><div class="k">Duración</div><div class="v">3 años (180 ECTS)</div></div>
+      <div class="cell"><div class="k">Coste</div><div class="v">2.771€</div></div>
+      <div class="cell"><div class="k">Idioma de impartición</div><div class="v"><span class="pending">Pendiente</span></div></div>
+      <div class="cell"><div class="k">Fecha límite</div><div class="v red">1 mayo</div></div>
+    </div>
+    <div class="desc">
+      <p>Este grado multidisciplinar está centrado exclusivamente en relaciones internacionales y organizaciones, no como especialización, sino como el núcleo del plan de estudios. A lo largo del programa se combinan conocimientos en política, economía, historia y derecho internacional, con formación práctica en métodos de investigación, idiomas y pensamiento crítico. Groninga ofrece un ambiente internacional, con estudiantes y profesorado de todo el mundo. Los alumnos también cursan una lengua extranjera durante dos años (español, alemán, francés, sueco, ruso, chino, italiano, holandés o perfeccionamiento de inglés). El grado prepara al estudiante para una trayectoria profesional global y con alta empleabilidad en organismos públicos, diplomacia, medios de comunicación, cooperación internacional o empresas con proyección internacional.</p>
+      <h4>Áreas clave del programa</h4>
+      <ul>
+        <li>Historia de las relaciones internacionales.</li>
+        <li>Derecho internacional y europeo.</li>
+        <li>Economía internacional y relaciones comerciales.</li>
+        <li>Organizaciones internacionales.</li>
+        <li>Lenguas modernas.</li>
+        <li>Teoría y metodología de las relaciones internacionales.</li>
+        <li>Gobernanza y política comparada.</li>
+        <li>Métodos de investigación y estadística aplicada.</li>
+      </ul>
+      <h4>Plan de estudios</h4>
+      <p class="year">Año 1: Fundamentos de la política internacional</p>
+      <p>Introducción a las disciplinas esenciales de las relaciones internacionales (historia, política, economía y derecho). Formación en habilidades académicas y primer nivel de idioma. Asignaturas destacadas: <em>History of International Relations I &amp; II, International Politics, International and European Law, Introduction to Economics, International Organisation I &amp; II, Language Course 1A y 1B, Statistics for IR, Academic Skills.</em></p>
+      <p class="year">Año 2: Profundización teórica y metodológica</p>
+      <p>Se abordan procesos de gobernanza, derecho europeo, economía monetaria internacional y teoría de las relaciones internacionales. Se continúa el estudio de idiomas. Asignaturas destacadas: <em>Theory of International Relations, European Law, IPE of Monetary Relations, Policy and Governance, Methodology and Research Practice, Language Course 2A, 2B, 3A y 3B.</em></p>
+      <p class="year">Año 3: Especialización, movilidad y tesis</p>
+      <p>Posibilidad de cursar un minor en otra disciplina, realizar un intercambio en el extranjero, y culminar el programa con el módulo central y la tesis de grado. Actividades destacadas:</p>
+      <ul>
+        <li><em>Minor (30 ECTS)</em></li>
+        <li><em>IPE of Trade</em></li>
+        <li><em>International Law</em></li>
+        <li><em>Core Module IRIO + Bachelor Thesis (20 ECTS).</em></li>
+      </ul>
+      <h4>Salidas profesionales</h4>
+      <ul>
+        <li>Asesor/a de política internacional en ONGs o gobiernos.</li>
+        <li>Diplomático/a o funcionario en organismos internacionales.</li>
+        <li>Analista de riesgos y consultoría política.</li>
+        <li>Periodista internacional.</li>
+        <li>Investigador/a en think tanks o medios.</li>
+        <li>Coordinador/a de proyectos en cooperación al desarrollo.</li>
+        <li>Estudios de máster en relaciones internacionales, seguridad, derechos humanos.</li>
+      </ul>
+    </div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <h5>Requisitos académicos</h5>
+        <ul><li>Título de Bachiller + EVAU (6.0 media EVAU)</li></ul>
+        <h5>Requisitos de inglés</h5>
+        <ul>
+          <li>TOEFL iBT: mínimo 90 (mínimo 21 por componente).</li>
+          <li>Cambridge: C1 Advanced (CAE) o C2 Proficiency (CPE), con mínimo 180 puntos</li>
+          <li>IELTS: mínimo 6.5 global (mínimo 6.0 por componente).</li>
+        </ul>
+        <div class="deadline"><b>Fecha límite para presentar la matrícula:</b> <span class="red">1 mayo</span><br><b>Resolución de la admisión:</b> <span class="red">junio</span></div>
+        <h5>Dificultad de admisión</h5>
+        <p><span class="green">Baja</span></p>
+        <h5>Proceso de selección</h5>
+        <p>Si cumples con los requisitos académicos, la plaza está prácticamente garantizada.</p>
+      </div>
+    </details>
+  </article>
+
+  <!-- ===== Leiden IRO ===== -->
+  <article class="card" id="nl-leiden-iro">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/political-science/international-relations-and-organisations" target="_blank" rel="noopener">International Relations and Organizations<span class="click">🖱️</span></a></h3>
+        <div class="card-uni">Leiden University · La Haya</div>
+        <div class="rank-label">Ranking de la universidad:</div>
+        <div class="ranks">
+          <span class="rank">#101-150 del mundo</span>
+          <span class="rank gold">#33 en Political Sciences</span>
+          <a class="rank-src" href="https://www.shanghairanking.com/universities/leiden-university" target="_blank" rel="noopener">Ranking de Shanghái</a>
+        </div>
+      </div>
+      <div class="diff orange"><small>Dificultad</small>Alta</div>
+    </div>
+    <div class="grid">
+      <div class="cell"><div class="k">Ciudad</div><div class="v">La Haya (550.000 habitantes)</div><button class="map-btn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div>
+      <div class="cell"><div class="k">Duración</div><div class="v">3 años (180 ECTS)</div></div>
+      <div class="cell"><div class="k">Coste</div><div class="v">2.771 €+ 100€ tasa de matricula</div></div>
+      <div class="cell"><div class="k">Idioma de impartición</div><div class="v">Inglés</div></div>
+      <div class="cell"><div class="k">Fecha límite</div><div class="v red">15 de enero</div></div>
+    </div>
+    <div class="desc">
+      <p>Este grado ofrece una sólida formación en Ciencia Política con un enfoque especializado en relaciones internacionales y organizaciones desde el primer día. Es un programa único y completamente en inglés, que se desarrolla en la ciudad de La Haya, centro internacional de la diplomacia, el derecho y los organismos multilaterales. La metodología combina teoría, práctica, habilidades de investigación, trabajo en grupo y desarrollo profesional desde el primer año. Se imparten asignaturas clave como Historia Global, Política Comparada, Derecho Internacional y Derechos Humanos, junto con métodos cuantitativos y cualitativos. Durante el tercer año, el/la estudiante puede elegir entre prácticas, estudios en el extranjero o cursos optativos, culminando con un seminario y un proyecto de fin de grado (tesis). Leiden University es una de las más prestigiosas de Europa, con más de 400 años de historia. Cuenta con excelentes conexiones con organizaciones internacionales para prácticas, y su enfoque académico y riguroso asegura altas tasas de empleabilidad.</p>
+      <h4>Salidas profesionales</h4>
+      <ul>
+        <li>Funcionario/a en organizaciones internacionales (ONU, UE, ONG, ICC...).</li>
+        <li>Analista político o de relaciones internacionales.</li>
+        <li>Consultoría internacional.</li>
+        <li>Diplomacia o ministerios de asuntos exteriores.</li>
+        <li>Periodismo y comunicación internacional.</li>
+        <li>Investigador/a académico o en think tanks.</li>
+        <li>Máster en Relaciones Internacionales, Estudios Europeos, Seguridad Global.</li>
+      </ul>
+    </div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <h5>Requisitos académicos</h5>
+        <ul><li>Título de Bachiller con una calificación promedio de al menos 7.0 y aprobar los exámenes de la EVAU con una calificación de 6.0 en cada uno de los 4-5 exámenes comunes de la Fase General.</li></ul>
+        <h5>Requisitos de inglés</h5>
+        <ul>
+          <li>TOEFL iBT: mínimo 80 (20 por componente)</li>
+          <li>Cambridge: CAE/C1 o CPE/C2 con mínimo 169 por componente</li>
+          <li>IELTS: mínimo 6.0 global y por componente</li>
+        </ul>
+        <div class="deadline"><b>Fecha límite para presentar la matrícula:</b> <span class="red">15 de enero.</span><br><b>Resolución de admisión:</b> <span class="red">15 de abril</span></div>
+        <h5>Dificultad de admisión</h5>
+        <p><span class="red">Alta</span> (es un programa muy demandado)</p>
+        <h5>Proceso de selección</h5>
+        <p><em>Numerus Fixus</em> con 400 plazas disponibles basado en los siguientes criterios de selección (no se garantiza plaza solo por cumplir requisitos):</p>
+        <ul>
+          <li>30%: Media de notas.</li>
+          <li>70%: Evaluación online:
+            <ul>
+              <li>Participa en la evaluación en línea. Esta consta de preguntas de opción múltiple. Recibirás con antelación el material de estudio y las instrucciones detalladas.</li>
+              <li>Estudia las instrucciones para la evaluación en línea. Las recibirás por correo electrónico el sobre principios de febrero, alrededor de las 18:00 CET.</li>
+              <li>Familiarízate con el material de estudio proporcionado.</li>
+              <li>Realiza la evaluación en línea. Asegúrate de tener a tu disposición un ordenador en buen estado con conexión a internet.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <!-- ===== Leiden IS ===== -->
+  <article class="card" id="nl-leiden-is">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/international-studies" target="_blank" rel="noopener">International Studies<span class="click">🖱️</span></a></h3>
+        <div class="card-uni">Leiden University · La Haya</div>
+        <div class="rank-label">Ranking de la universidad:</div>
+        <div class="ranks">
+          <span class="rank">#101-150 del mundo</span>
+          <span class="rank gold">#33 en Political Sciences</span>
+          <a class="rank-src" href="https://www.shanghairanking.com/universities/leiden-university" target="_blank" rel="noopener">Ranking de Shanghái</a>
+        </div>
+      </div>
+      <div class="diff green"><small>Dificultad</small>Media-Baja</div>
+    </div>
+    <div class="grid">
+      <div class="cell"><div class="k">Ciudad</div><div class="v">La Haya (aprox. 504.000 habitantes)</div><button class="map-btn" onclick="scrollToMap('nl','map-nl')">🗺️ Ver mapa</button></div>
+      <div class="cell"><div class="k">Duración</div><div class="v">3 años</div></div>
+      <div class="cell"><div class="k">Coste</div><div class="v">2.771 € + Tasa de solicitud de 100 €</div></div>
+      <div class="cell"><div class="k">Idioma de impartición</div><div class="v"><span class="pending">Pendiente</span></div></div>
+      <div class="cell"><div class="k">Fecha límite</div><div class="v red">15 de junio</div></div>
+    </div>
+    <div class="desc">
+      <p>La globalización está transformando el mundo y sus dinámicas sociales, políticas y económicas. El grado en Estudios Internacionales de la Universidad de Leiden, ubicada en La Haya, te ofrece una formación multidisciplinar que combina economía, política, historia y cultura para comprender estos cambios desde una perspectiva global. Este programa no solo te proporciona una base teórica sólida, sino que también se enfoca en la aplicación práctica del conocimiento, gracias a su innovador enfoque de enseñanza basado en el análisis de casos reales y colaboración con instituciones internacionales. La universidad se encuentra en el centro político y diplomático de los Países Bajos, sede de numerosas organizaciones globales, lo que permite una interacción directa con profesionales del sector. Desde el primer año, te sumergirás en un entorno académico internacional, con clases en grupos reducidos que favorecen la interacción con profesores y expertos en relaciones internacionales. Además, a lo largo de la carrera, tendrás múltiples oportunidades de networking con organismos multilaterales, empresas y ONG internacionales. El tercer año incluye el programa PRINS (Practising International Studies), un curso de consultoría donde los estudiantes aplican sus conocimientos en proyectos para organizaciones como la ONU, el Ministerio de Asuntos Exteriores de los Países Bajos, Unilever y otras instituciones de prestigio. Si buscas un programa que te prepare para trabajar en un contexto globalizado y te brinde experiencia práctica en el ámbito de las relaciones internacionales, el comercio global o la diplomacia, la Universidad de Leiden es una opción ideal.</p>
+      <h4>Áreas de especialización por región</h4>
+      <p>Al inicio del grado, los estudiantes pueden elegir una de las siguientes regiones como especialización, incluyendo el estudio de un idioma regional:</p>
+      <ul>
+        <li><b>África</b>: Árabe, bereber, francés, portugués, suajili.</li>
+        <li><b>Asia Oriental</b>: Japonés, coreano, chino mandarín.</li>
+        <li><b>Europa</b>: Alemán, francés, portugués, español, neerlandés.</li>
+        <li><b>América Latina</b>: Portugués, español.</li>
+        <li><b>Oriente Medio</b>: Árabe, hebreo moderno*, persa*, turco* (<em>según disponibilidad</em>).</li>
+        <li><b>Norteamérica</b>: Francés, español.</li>
+        <li><b>Rusia y Eurasia</b>: Ruso.</li>
+        <li><b>Asia del Sur y Sudeste Asiático</b>: Hindi, indonesio.</li>
+      </ul>
+      <h4>Salidas profesionales</h4>
+      <ul>
+        <li>Diplomacia y relaciones internacionales (Ministerios de Asuntos Exteriores, embajadas, consulados).</li>
+        <li>Organismos multilaterales (ONU, UE, OCDE, UNESCO).</li>
+        <li>Empresas multinacionales y comercio exterior.</li>
+        <li>Organizaciones no gubernamentales (Amnistía Internacional, Greenpeace, Médicos Sin Fronteras).</li>
+        <li>Medios de comunicación y análisis geopolítico.</li>
+        <li>Investigación académica y consultoría internacional.</li>
+      </ul>
+    </div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <h5>Requisitos académicos</h5>
+        <ul><li>Título de Bachiller con una calificación promedio de al menos 7.0 y aprobar los exámenes de la EVAU con una calificación de 6.0 en cada uno de los 4-5 exámenes comunes de la Fase General.</li></ul>
+        <h5>Requisitos de inglés</h5>
+        <ul>
+          <li>TOEFL iBT nota mínima: 80 (con mínimo de 20 en cada sección).</li>
+          <li>Cambridge CAE (C1) / CPE (C2) (nota mínima de 169 en cada sección).</li>
+          <li>IELTS nota mínima: 6.0 (con un mínimo de 6.0 en cada componente).</li>
+        </ul>
+        <div class="deadline"><b>Fecha límite para presentar la matrícula:</b> <span class="red">15 de junio.</span><br><b>Resolución de la admisión:</b> <span class="red">junio</span></div>
+        <h5>Dificultad de admisión</h5>
+        <p><span class="brown">Media-Baja</span></p>
+        <h5>Proceso de selección</h5>
+        <p>Evaluación de los requisitos académicos y lingüísticos por parte de la universidad.</p>
+      </div>
+    </details>
+  </article>
+
+  <div class="box map-box" id="map-nl">
+    <h2>Mapa de opciones en Holanda</h2>
+    <div class="map" id="leaflet-nl"></div>
+  </div>
+</section>
+
+<!-- ==================== DINAMARCA ==================== -->
+<section class="panel" id="panel-dk">
+  <div class="notice"><span class="ic">⚠️</span><div><b>Aviso importante para Dinamarca:</b> el resultado de las admisiones no se da a conocer hasta el día <span class="red">28 de julio</span>.</div></div>
+  <div class="box">
+    <div class="country-intro">
+      <span class="flag big dk"><span class="dkh"></span><span class="dkv"></span></span>
+      <div>
+        <h2>Dinamarca</h2>
+        <div class="meta-row">
+          <span class="meta-chip">Matrícula: <b>0 €/año</b></span>
+          <span class="meta-chip">Alojamiento: <b>600 €</b> (coste medio)</span>
+        </div>
+        <p style="margin:0 0 10px">Los estudiantes europeos tenemos los <u>estudios</u> 100 % subvencionados en Dinamarca, siendo el coste anual que tenemos que pagar de <span class="hl">0 €/año</span>.</p>
+        <p style="margin:0">En Dinamarca el coste medio del <u>alojamiento</u> es de 600€. El resultado de las admisiones no se da a conocer hasta el día 28 de julio.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-sep">RESEARCH UNIVERSITIES</div>
+
+  <article class="card" id="dk-ruc-ss">
+    <div class="card-head">
+      <div>
+        <h3 class="card-title"><a href="https://ruc.dk/en/bachelor/international-bachelor-social-sciences-int#accordion-International-Studies-(int)" target="_blank" rel="noopener">International Bachelor in Social Sciences (specialization International Relations)<span class="click">🖱️</span></a></h3>
+        <div class="card-uni">Roskilde University · Roskilde</div>
+        <div class="rank-label">Ranking de la universidad:</div>
+        <div class="ranks"><span class="pending">Pendiente</span></div>
+        <div class="rank-note">A pesar de no tener una valoración concreta en el ranking de Shanghái en disciplinas de ingeniería, Roskilde University (RUC) destaca por su innovador modelo de aprendizaje basado en proyectos (PBL), su enfoque interdisciplinario en ciencias naturales y su fuerte vinculación con la industria, lo que garantiza una formación altamente práctica y alineada con las demandas del mercado laboral global.</div>
+      </div>
+      <div class="diff grey"><small>Nota de corte</small>8.7/10<small>Dificultad: pendiente</small></div>
+    </div>
+    <div class="grid">
+      <div class="cell"><div class="k">Ciudad</div><div class="v">Roskilde (<span class="pending">Pendiente</span> habitantes)</div><button class="map-btn" onclick="scrollToMap('dk','map-dk')">🗺️ Ver mapa</button></div>
+      <div class="cell"><div class="k">Duración</div><div class="v">3 años (180 ECTS)</div></div>
+      <div class="cell"><div class="k">Coste</div><div class="v">0 €</div></div>
+      <div class="cell"><div class="k">Idioma de impartición</div><div class="v">Inglés</div></div>
+      <div class="cell"><div class="k">Fecha límite</div><div class="v red">15 marzo</div></div>
+      <div class="cell"><div class="k">Nota de corte</div><div class="v">8.7/10</div></div>
+    </div>
+    <div class="desc">
+      <p>Grado de tres años impartido íntegramente en inglés, que ofrece una formación interdisciplinar en ciencias sociales desde una perspectiva internacional. Estudia las estructuras políticas, económicas y sociales de las sociedades, abordando cuestiones como los conflictos internacionales, la globalización, el cambio climático y las relaciones internacionales.</p>
+      <p>Durante el primer año, los estudiantes adquieren una base en Ciencias Políticas, Sociología, Economía y Planificación. En los dos últimos años pueden especializarse en una o dos disciplinas, entre ellas International Studies, centrada en los conflictos globales, la política internacional, la Unión Europea y el desarrollo internacional.</p>
+      <p>El programa destaca por su metodología práctica basada en proyectos de investigación en equipo, que representan aproximadamente el 50% de los estudios, fomentando el pensamiento crítico, la capacidad analítica y la resolución de problemas reales.</p>
+    </div>
+    <details>
+      <summary>Ver requisitos de admisión y fechas</summary>
+      <div class="det-body">
+        <h5>Requisitos académicos</h5>
+        <p>Es necesario tener el título de Bachiller y haber cursado un mínimo de horas en determinadas asignaturas durante los tres últimos años académicos (4º de ESO, 1º y 2º de Bachillerato). Los requisitos específicos son los siguientes:</p>
+        <ul>
+          <li><b>Inglés</b>: mínimo 210 horas (equivalente al nivel B del sistema danés). Mínimo 5.5/10</li>
+          <li><b>Matemáticas</b>: mínimo 250 horas (equivalente al nivel A danés). Mínimo 5.5/10</li>
+          <li>Además, se debe cumplir con una de las siguientes combinaciones de asignaturas científicas:
+            <p style="margin:6px 0 2px"><b>Opción 1:</b></p>
+            <ul>
+              <li>Historia: mínimo 150 horas (nivel B danés)</li>
+              <li>Ciencias sociales: mínimo 150 horas (nivel B danés)</li>
+            </ul>
+          </li>
+        </ul>
+        <h5>Requisitos de inglés</h5>
+        <p>Mínimo 210 horas de inglés en los últimos 3 años de estudio (equivalente al nivel B del sistema danés) con una nota de un 5.5 sobre 10.</p>
+        <div class="deadline"><b>Fecha límite para presentar la matrícula:</b> <span class="red">15 marzo</span><br><b>Resolución de admisión:</b> <span class="red">28 de julio</span></div>
+        <h5>Dificultad de admisión</h5>
+        <p><span class="pending">Pendiente</span></p>
+        <h5>Proceso de selección</h5>
+        <p>En 2026, se ofrece admisión garantizada al Grado Internacional en Ciencias Sociales con una nota de 8.7/10 a los solicitantes que cumplan los requisitos de admisión.</p>
+      </div>
+    </details>
+  </article>
+
+  <div class="box map-box" id="map-dk">
+    <h2>Mapa de opciones en Dinamarca</h2>
+    <div class="map" id="leaflet-dk"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <svg viewBox="0 0 406.8 219.7" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="educoWay"><g>
+	<path fill="#1C57A5" d="M46.6,75.7c-2,1.7-4.3,2.5-7,2.5c-2.3,0-4.3-0.5-6-1.6L63.3,60c-0.9-4.2-2.7-8-5.3-11.6
+		c-2.6-3.5-5.8-6.4-9.7-8.6c-3.9-2.2-8.2-3.2-13-3.2c-5.2,0-9.9,1.3-13.9,3.9c-4,2.6-7.2,6.1-9.5,10.6c-2.3,4.4-3.4,9.2-3.4,14.4
+		c0,5.7,1.3,10.9,3.8,15.7c2.5,4.8,6.1,8.6,10.9,11.3c4.7,2.8,10.2,4.2,16.5,4.2c3.4,0,6.6-0.6,9.6-1.7c3-1.2,5.7-2.7,8.1-4.7
+		c2.4-2,4.4-4.4,6-7.2L50.9,69.7C50,72,48.6,74,46.6,75.7z M29,59.9c0.6-1.5,1.5-2.7,2.7-3.6c1.2-0.8,2.5-1.3,4-1.3
+		c2.2,0,4.1,0.9,5.6,2.6c0.4,0.4,0.7,0.9,1,1.5l-14.2,7.7c0-0.4-0.1-0.9-0.1-1.3C28,63.3,28.3,61.4,29,59.9z"/>
+	<path fill="#1C57A5" d="M108.9,8.8v31.8c-0.1,0-0.1-0.1-0.2-0.1c-3.7-2.6-8.1-3.9-13.4-3.9c-5.3,0-10.1,1.3-14.3,4
+		c-4.2,2.7-7.5,6.3-9.9,10.9c-2.4,4.6-3.5,9.7-3.5,15.2c0,5.5,1.2,10.6,3.5,15.2c2.4,4.6,5.6,8.2,9.9,10.9c4.2,2.7,9,4,14.3,4
+		c5.2,0,9.7-1.3,13.4-3.9c0.1,0,0.1-0.1,0.2-0.1v2.9h20V8.8H108.9z M107.4,74.3c-1,2-2.3,3.5-3.9,4.3c-1.6,0.9-3.4,1.3-5.2,1.3
+		c-2,0-3.8-0.4-5.5-1.3c-1.7-0.9-3-2.3-4-4.3c-1-2-1.6-4.6-1.6-7.7c0-2.8,0.5-5.2,1.6-7.2c1-2,2.4-3.6,4.1-4.6
+		c1.7-1,3.5-1.6,5.4-1.6c1.8,0,3.5,0.5,5.1,1.6c1.7,1,3,2.6,4,4.6c1,2,1.5,4.5,1.5,7.2C108.9,69.7,108.4,72.3,107.4,74.3z"/>
+	<path fill="#1C57A5" d="M154.9,37.7V64c0,4.2,0.5,7.5,1.5,9.7c1,2.2,3,3.4,6.1,3.4c3,0,5-1.1,6.1-3.4c1.1-2.3,1.6-5.5,1.6-9.7V37.7
+		h20v31.2c0,9.2-2.5,16.1-7.6,20.6c-5.1,4.6-11.8,7-20.1,7.1c-8.2,0.2-14.9-2.1-20-6.8c-5.1-4.7-7.6-11.7-7.6-20.9V37.7H154.9z"/>
+	<path fill="#1C57A5" d="M199.1,50.9c2.7-4.5,6.4-8.1,11.3-10.6c4.9-2.5,10.6-3.8,17.1-3.8c3.6,0,6.7,0.3,9.3,0.8
+		c2.6,0.5,5,1.3,7.2,2.4v20.6c-1.5-1.8-3.5-3.1-6-4c-2.5-0.9-5.2-1.4-8.2-1.4c-2.7,0-5.1,0.5-7.2,1.6c-2.1,1.1-3.8,2.5-5,4.3
+		c-1.2,1.8-1.8,3.7-1.8,5.8c0,2.1,0.6,4,1.8,5.8c1.2,1.8,2.8,3.2,5,4.3c2.1,1.1,4.5,1.6,7.2,1.6c3,0,5.7-0.5,8.2-1.4
+		c2.5-0.9,4.5-2.3,6-4v20.6c-2.2,1.1-4.6,1.9-7.2,2.4c-2.6,0.5-5.7,0.8-9.3,0.8c-6.5,0-12.2-1.3-17.1-3.8c-4.9-2.5-8.7-6-11.3-10.6
+		c-2.7-4.5-4-9.8-4-15.7C195.1,60.6,196.4,55.4,199.1,50.9z"/>
+	<path fill="#1C57A5" d="M261.7,93c-4.6-2.5-8.2-6-10.8-10.6c-2.5-4.5-3.8-9.8-3.8-15.7c0-6.2,1.3-11.6,4-16.2
+		c2.7-4.5,6.4-8,11-10.3c4.6-2.4,9.8-3.5,15.5-3.5c5.7,0,10.9,1.2,15.5,3.5c4.6,2.4,8.3,5.8,11,10.3c2.7,4.5,4,9.9,4,16.2
+		c0,5.9-1.3,11.2-3.8,15.7c-2.5,4.5-6.1,8.1-10.8,10.6c-4.6,2.5-9.9,3.8-16,3.8S266.3,95.5,261.7,93z M268.5,72.7
+		c0.8,1.8,1.9,3.4,3.5,4.5s3.4,1.7,5.7,1.7c2.2,0,4.1-0.6,5.7-1.7c1.5-1.2,2.7-2.7,3.5-4.5c0.8-1.9,1.2-3.9,1.2-6
+		c0-2.2-0.4-4.2-1.2-6c-0.8-1.9-1.9-3.4-3.5-4.5c-1.5-1.2-3.4-1.7-5.7-1.7c-2.2,0-4.1,0.6-5.7,1.7s-2.7,2.7-3.5,4.5
+		c-0.8,1.8-1.2,3.9-1.2,6C267.4,68.9,267.7,70.9,268.5,72.7z"/>
+	<g>
+		<path fill="#1C57A5" d="M207.9,104.2v26.4c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9
+			c-1.2-2.6-1.8-6-1.8-10.3v-26.4H185h-7.3h-6.4v26.4c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9
+			c-1.2-2.6-1.8-6-1.8-10.3v-26.4h-20v28.9c0,9.6,2.3,17,6.8,22.3c4.5,5.3,10.7,7.9,18.6,7.7c5.2-0.1,9.7-1.3,13.4-3.6
+			c3.3-2,5.9-4.9,7.8-8.7c1.9,3.8,4.5,6.8,7.8,8.9c3.7,2.3,8.1,3.5,13.3,3.4c7.9-0.2,14.2-2.8,18.7-8c4.5-5.2,6.8-12.5,6.8-22.1
+			v-28.9H207.9z"/>
+		<path fill="#1C57A5" d="M281.2,109.4c-5.4-4.2-13.6-6.4-24.7-6.4c-3.4,0-6.6,0.3-9.5,0.8c-2.9,0.5-5.5,1.2-7.6,2v17.8
+			c2.6-1,5.1-1.8,7.4-2.3c2.3-0.5,4.8-0.8,7.4-0.8c4.5,0,8.4,0.6,11.5,1.9c3.1,1.3,4.7,3.3,4.7,6.1v0.3c-1.1-0.9-2.4-1.7-3.8-2.4
+			c-3.4-1.7-7.4-2.5-11.9-2.5c-5.2,0-9.5,0.8-13.1,2.5c-3.5,1.7-6.2,4-7.9,6.9c-1.7,2.9-2.6,6.3-2.6,10.2c0,3.7,1,7.1,3,10.1
+			c2,3,4.8,5.4,8.4,7.1c3.6,1.7,7.6,2.5,12.2,2.5c4.5,0,8.5-0.9,11.9-2.6c1.4-0.7,2.7-1.5,3.8-2.5v3.9h18.8v-33.4
+			C289.2,120.1,286.5,113.7,281.2,109.4z M269.3,145.6c-0.7,0.8-1.8,1.4-3.2,1.9c-1.4,0.5-3,0.8-4.9,0.8c-2.9,0-5.1-0.5-6.9-1.4
+			c-1.7-0.9-2.6-2-2.6-3.4c0-1.3,0.9-2.4,2.6-3.4c1.7-0.9,4-1.4,6.9-1.4c1.8,0,3.5,0.2,4.9,0.6c1.4,0.4,2.4,1,3.2,1.6
+			c0.7,0.7,1.1,1.3,1.1,2v0.1C270.4,144,270,144.8,269.3,145.6z"/>
+		<path fill="#1C57A5" d="M370.9,145L362,155l9.2,9.3h-17.2v-1.8v-38.7v-19.5H334v19.5v8.3c0,7.3-2.3,13.8-9.4,13.8
+			s-9.4-6.5-9.4-13.8v-27.8h-20v31.1c0,15.2,5.4,27.5,20.6,27.5c6.3,0,12.5-1.3,18.1-6.2v8.1c-25.2,0.1-38.8,8.7-38.8,24.8
+			c0,9.5,6.2,21.7,27.6,21.7c13,0,31.1-7.1,31.1-31.4v-0.2l18.3,0.2l-8.4,9l9.8,8.9l24.6-27.6L370.9,145z M322.8,194.7
+			c-5,0-8.6-2.4-8.5-6.7c0-6,8.3-8.5,19.7-8.5C334,186.7,330.3,194.7,322.8,194.7z"/>
+	</g>
+</g></svg>
+  Informe preparado por educoWay para Guillermo Poole Martínez
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const mapData = {
+  nl: {
+    center: [52.6, 5.4], zoom: 7,
+    universities: [
+      { id: 'nl-groningen-irio', name: 'International Relations and International Organization', school: 'University of Groningen', lat: 53.2194, lng: 6.5665,
+        webUrl: 'https://www.rug.nl/bachelors/international-relations-and-international-organization/?lang=en#!requirements',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=University+of+Groningen+Groningen' },
+      { id: 'nl-leiden-iro', name: 'International Relations and Organizations', school: 'Leiden University', lat: 52.0767, lng: 4.3240,
+        webUrl: 'https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/political-science/international-relations-and-organisations',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Leiden+University+Campus+The+Hague' },
+      { id: 'nl-leiden-is', name: 'International Studies', school: 'Leiden University', lat: 52.0782, lng: 4.3272,
+        webUrl: 'https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/international-studies',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Leiden+University+Campus+The+Hague' }
+    ]
+  },
+  dk: {
+    center: [55.6528, 12.1403], zoom: 9,
+    universities: [
+      { id: 'dk-ruc-ss', name: 'International Bachelor in Social Sciences (specialization International Relations)', school: 'Roskilde University', lat: 55.6528, lng: 12.1403,
+        webUrl: 'https://ruc.dk/en/bachelor/international-bachelor-social-sciences-int#accordion-International-Studies-(int)',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Roskilde+University+Roskilde' }
+    ]
+  }
+};
+
+const mapsInitialized = {};
+const mapObjects = {};
+
+function setHeaderVar(){
+  const h = document.getElementById('siteHeader').offsetHeight;
+  document.documentElement.style.setProperty('--header-h', h + 'px');
+}
+window.addEventListener('resize', setHeaderVar);
+window.addEventListener('load', setHeaderVar);
+setHeaderVar();
+
+function currentTab(){
+  const p = document.querySelector('.panel.active');
+  return p ? p.id.replace('panel-','') : null;
+}
+
+function activate(id){
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  const btn = document.querySelector('#tabs button[data-tab="' + id + '"]');
+  if (btn) btn.scrollIntoView({block:'nearest', inline:'nearest'});
+  if (mapData[id]) initMap(id);
+}
+
+function showTab(id, btn){
+  activate(id);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function scrollToEl(el){
+  if (!el) return;
+  const y = el.getBoundingClientRect().top + window.pageYOffset - document.getElementById('siteHeader').offsetHeight - 16;
+  window.scrollTo({top:y, behavior:'smooth'});
+}
+
+function goTo(tab, anchor){
+  activate(tab);
+  setTimeout(() => scrollToEl(document.getElementById(anchor)), 60);
+}
+
+function scrollToCard(id){
+  const el = document.getElementById(id);
+  if (!el) return;
+  const tab = el.closest('.panel').id.replace('panel-','');
+  if (currentTab() !== tab) { goTo(tab, id); return; }
+  scrollToEl(el);
+}
+
+function scrollToMap(tab, anchor){
+  if (currentTab() === tab) { scrollToEl(document.getElementById(anchor)); return; }
+  activate(tab);
+  setTimeout(() => scrollToEl(document.getElementById(anchor)), 60);
+}
+
+function initMap(countryId){
+  if (mapsInitialized[countryId]) {
+    setTimeout(() => mapObjects[countryId].invalidateSize(), 50);
+    return;
+  }
+  if (typeof L === 'undefined') return;
+  const d = mapData[countryId];
+  const map = L.map('leaflet-' + countryId, {scrollWheelZoom:false}).setView(d.center, d.zoom);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'
+  }).addTo(map);
+  const icon = L.divIcon({className:'', html:'<div class="uni-marker">🎓</div>', iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-12]});
+  d.universities.forEach(u => {
+    const html = '<div class="popup-deg">' + u.name + '</div>' +
+      '<div class="popup-uni">' + u.school + '</div>' +
+      '<div class="popup-btns">' +
+        '<a href="' + u.webUrl + '" target="_blank" rel="noopener">Ver grado</a>' +
+        '<button onclick="scrollToCard(\'' + u.id + '\')">Ver ficha</button>' +
+        '<a href="' + u.mapsUrl + '" target="_blank" rel="noopener">Google Maps</a>' +
+      '</div>';
+    L.marker([u.lat, u.lng], {icon}).addTo(map).bindPopup(html);
+  });
+  mapObjects[countryId] = map;
+  mapsInitialized[countryId] = true;
+  setTimeout(() => map.invalidateSize(), 80);
+}
+</script>
+</body>
+</html>
