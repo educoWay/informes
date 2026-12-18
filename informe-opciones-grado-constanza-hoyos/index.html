@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe personalizado de opciones de grado · Constanza Hoyos Rodriguez · educoWay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>:root{--teal:#0a9baa;--teal-dark:#077a87;--teal-light:#e0f5f7;--navy:#0d2b3e;--bg:#f4f8fa;--border:#c8e0e5;--muted:#6b7f8a;--text:#1d3442}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--text);background:var(--bg)}
+a{color:var(--teal-dark)}
+h1,h2,h3,.card-title{font-family:'Playfair Display',Georgia,serif}
+/* header */
+.top{position:sticky;top:0;z-index:1000;background:var(--navy);color:#fff;box-shadow:0 3px 14px rgba(13,43,62,.25)}
+.top-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:14px 20px 10px}
+.logo{display:block}
+.logo-white{width:150px;height:auto}
+.logo-white path{fill:#ffffff}
+.titles h1{margin:0;font-size:1.45rem;font-weight:700;line-height:1.2}
+.for{font-variant:small-caps;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;opacity:.85;margin-top:2px}
+.tabs{max-width:1100px;margin:0 auto;display:flex;gap:6px;padding:0 20px 10px;overflow-x:auto;scrollbar-width:thin}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);color:#dcecf0;border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:6px 14px;font:500 .88rem 'DM Sans',sans-serif;cursor:pointer;transition:.2s}
+.tab:hover{background:rgba(10,155,170,.35);color:#fff}
+.tab.active{background:var(--teal);border-color:var(--teal);color:#fff}
+/* flags */
+.flag{display:inline-flex;flex-direction:column;width:22px;height:15px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:0 0 auto;vertical-align:middle}
+.flag.sm{width:20px;height:13px}
+.flag.lg{width:72px;height:48px;border-radius:5px}
+.flag.es span:nth-child(1),.flag.es span:nth-child(3){flex:1;background:#c60b1e}
+.flag.es span:nth-child(2){flex:2;background:#ffc400}
+/* layout */
+main{max-width:1100px;margin:0 auto;padding:28px 20px 40px}
+.panel{display:none}
+.panel.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.prose,.index,.next,.city-intro{background:#fff;border:2px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:22px}
+.prose p:first-child{margin-top:0}
+.index h2,.next h2,.crit h2{margin:0 0 12px;color:var(--navy);font-size:1.5rem}
+.crit h3{color:var(--teal-dark);margin:24px 0 6px;font-size:1.15rem}
+.crit ul{padding-left:0;list-style:none}
+.crit ul li{padding:8px 12px 8px 36px;position:relative;margin-bottom:6px;border-radius:8px}
+.crit ul.out li{background:#fdeeee}
+.crit ul.out li::before{content:'✕';position:absolute;left:13px;color:#c0392b;font-weight:700}
+.crit ul.in li{background:var(--teal-light)}
+.crit ul.in li::before{content:'✓';position:absolute;left:13px;color:var(--teal-dark);font-weight:700}
+.idx-crit{margin:0 0 14px}
+.idx-crit a{font-weight:500;text-decoration:none}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.idx-group h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-dark)}
+.idx-group ul{list-style:none;margin:0;padding:0}
+.idx-group li a{display:block;text-decoration:none;padding:7px 10px;border-left:3px solid var(--border);margin-bottom:4px;border-radius:0 6px 6px 0;transition:.2s}
+.idx-group li a:hover{border-left-color:var(--teal);background:var(--teal-light)}
+.ig{display:block;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:400;color:var(--text);line-height:1.35}
+.iu{display:block;font-family:'Playfair Display',serif;font-size:11.5px;font-style:italic;color:var(--muted)}
+.next{border-left:6px solid var(--teal)}
+/* city */
+.city-head{display:flex;align-items:center;gap:18px;margin-bottom:16px}
+.city-head h2{margin:0;font-size:2rem;color:var(--navy);line-height:1.1}
+.city-sub{color:var(--muted);font-size:.9rem}
+.city-meta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.city-meta>div{background:var(--teal-light);border-radius:10px;padding:8px 14px;min-width:170px}
+.ml{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
+.mv{display:block;font-weight:500;font-size:.93rem}
+.mv.pend,.pend{color:#a66a00;font-style:italic}
+.note{background:#fff8e6;border:1px solid #f1d58a;border-radius:10px;padding:10px 14px;margin-top:10px;font-size:.95rem}
+.sep{display:flex;align-items:center;gap:14px;margin:30px 0 18px;color:var(--teal-dark);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.sep::before,.sep::after{content:'';flex:1;height:2px;background:var(--border)}
+/* cards */
+.card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:22px 26px;margin-bottom:22px;transition:border-color .2s,box-shadow .2s;scroll-margin-top:150px}
+.card:hover{border-color:var(--teal);box-shadow:0 8px 26px rgba(10,155,170,.15)}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 5px rgba(10,155,170,.35)}}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.card-ht{flex:1 1 420px}
+.card-title{margin:0;font-size:1.35rem;line-height:1.3}
+.card-title a{color:var(--navy);text-decoration:none;transition:color .2s}
+.card-title a:hover{color:var(--teal)}
+.card-title .ico{display:inline-block;font-size:.9em;transition:transform .2s}
+.card-title a:hover .ico{transform:scale(1.35)}
+.card-uni{color:var(--teal);font-weight:700;margin-top:2px}
+.rank{margin-top:8px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.rank-l{font-size:.76rem;color:var(--muted)}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:500}
+.rank-b{background:var(--teal-light);color:var(--teal-dark)}
+.diff{border-radius:999px;padding:5px 13px;font-size:.8rem;font-weight:700;border:2px solid;white-space:nowrap}
+.diff.green{color:#1e7d3c;background:#e8f6ec;border-color:#2e9e52}
+.diff.orange{color:#b35a00;background:#fff1e0;border-color:#e88a1a}
+.diff.red{color:#b3261e;background:#fdeaea;border-color:#d93a31}
+.meta{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:18px 0}
+.m{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:8px 12px}
+.m .mv{font-size:.9rem}
+.mapbtn{margin-top:6px;background:var(--teal-light);border:1px solid var(--teal);color:var(--teal-dark);border-radius:6px;padding:2px 9px;font:700 .74rem 'DM Sans',sans-serif;cursor:pointer;transition:.2s}
+.mapbtn:hover{background:var(--teal);color:#fff}
+.desc{background:#f2f8fb;border-left:4px solid var(--teal);border-radius:0 9px 9px 0;padding:14px 18px;font-size:.96rem}
+.desc p{margin:.4em 0}.desc ul{margin:.5em 0;padding-left:20px}
+details{margin-top:14px;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+summary{cursor:pointer;padding:10px 16px;font-weight:700;color:var(--teal-dark);background:var(--teal-light);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'▸ ';display:inline-block;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+.req{padding:6px 20px 16px;font-size:.94rem}
+.req h4{margin:14px 0 4px;color:var(--navy);font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
+.req ul{margin:.3em 0;padding-left:20px}
+.deadline{background:#fff6c7;border:1px solid #e9cf55;border-radius:8px;padding:10px 14px;margin-top:12px}
+.xlink{margin:10px 0 0}
+.weblink{margin:12px 0 0;font-size:.9rem}
+/* map */
+.map-wrap{background:#fff;border:2px solid var(--border);border-radius:12px;padding:18px 20px;scroll-margin-top:150px}
+.map-wrap h3{margin:0 0 12px;color:var(--navy)}
+.map{height:430px;border-radius:9px;z-index:1}
+.gm-ico{font-size:26px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.pop h4{margin:0 0 2px;font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy)}
+.pop .s{color:var(--teal);font-weight:700;font-size:.82rem;margin-bottom:8px}
+.pop .b{display:flex;gap:6px;flex-wrap:wrap}
+.pop .b a,.pop .b button{font:700 .74rem 'DM Sans',sans-serif;padding:4px 9px;border-radius:6px;border:1px solid var(--teal);background:var(--teal-light);color:var(--teal-dark);text-decoration:none;cursor:pointer}
+.pop .b a:hover,.pop .b button:hover{background:var(--teal);color:#fff}
+/* footer */
+.foot{text-align:center;padding:30px 20px 40px;color:var(--muted);font-size:.85rem}
+.logo-color{width:170px;height:auto;margin:0 auto 8px;opacity:.55}
+.logo-color path{fill:#1C57A5}
+@media (max-width:700px){.top-in{flex-direction:column;align-items:flex-start;gap:8px}.logo-white{width:120px}.titles h1{font-size:1.1rem}.prose,.index,.next,.city-intro,.card{padding:18px}.card{scroll-margin-top:210px}.map-wrap{scroll-margin-top:210px}}
+@media print{.top{position:static}.panel{display:block!important}.map-wrap{display:none}details{display:block}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 583.9 153.1" class="logo logo-white" aria-label="educoWay">
+<g>
+	<g>
+		<path d="M46.5,75.5c-2,1.7-4.3,2.5-7,2.5c-2.3,0-4.3-0.6-6-1.6l29.6-16.5c-0.9-4.2-2.7-8-5.2-11.5
+			c-2.6-3.5-5.8-6.4-9.7-8.5c-3.9-2.2-8.2-3.2-13-3.2c-5.2,0-9.9,1.3-13.9,3.9c-4,2.6-7.2,6.1-9.5,10.5c-2.3,4.4-3.4,9.2-3.4,14.4
+			c0,5.7,1.2,10.9,3.7,15.7c2.5,4.8,6.1,8.5,10.8,11.3c4.7,2.8,10.2,4.2,16.4,4.2c3.4,0,6.6-0.6,9.6-1.7c3-1.2,5.7-2.7,8.1-4.7
+			c2.4-2,4.4-4.4,6-7.1L50.8,69.5C49.9,71.8,48.5,73.8,46.5,75.5z M28.9,59.7c0.6-1.5,1.5-2.7,2.7-3.6c1.2-0.8,2.5-1.3,4-1.3
+			c2.2,0,4.1,0.9,5.6,2.6c0.4,0.4,0.6,1,0.9,1.5l-14,7.5c0-0.4-0.1-0.8-0.1-1.3C28,63.1,28.3,61.3,28.9,59.7z"/>
+		<path d="M108.6,8.8v31.7c-0.1,0-0.1-0.1-0.2-0.1c-3.7-2.6-8.1-3.9-13.3-3.9c-5.3,0-10.1,1.3-14.3,4
+			c-4.2,2.7-7.5,6.3-9.9,10.8c-2.3,4.6-3.5,9.6-3.5,15.2s1.2,10.6,3.5,15.2c2.3,4.6,5.6,8.2,9.9,10.8c4.2,2.7,9,4,14.3,4
+			c5.2,0,9.7-1.3,13.3-3.9c0.1,0,0.1-0.1,0.2-0.1v2.9h19.9V8.8H108.6z M107.1,74.1c-1,2-2.3,3.4-3.9,4.3c-1.6,0.9-3.3,1.3-5.2,1.3
+			c-2,0-3.8-0.4-5.5-1.3c-1.7-0.9-3-2.3-4-4.3c-1-2-1.6-4.6-1.6-7.7c0-2.8,0.5-5.2,1.6-7.2c1-2,2.4-3.6,4.1-4.6
+			c1.7-1,3.5-1.6,5.4-1.6c1.8,0,3.5,0.5,5.1,1.6c1.7,1,3,2.6,4,4.6c1,2,1.5,4.4,1.5,7.2C108.6,69.6,108.1,72.2,107.1,74.1z"/>
+		<path d="M154.5,37.6v26.3c0,4.2,0.5,7.5,1.5,9.7c1,2.2,3,3.3,6.1,3.3c3,0,5-1.1,6.1-3.4c1.1-2.3,1.6-5.5,1.6-9.6
+			V37.6h19.9v31.1c0,9.1-2.5,16-7.6,20.6c-5.1,4.6-11.8,6.9-20.1,7.1c-8.2,0.2-14.9-2.1-19.9-6.8c-5.1-4.7-7.6-11.6-7.6-20.9V37.6
+			H154.5z"/>
+		<path d="M198.6,50.7c2.7-4.5,6.4-8.1,11.3-10.5c4.9-2.5,10.5-3.7,17-3.7c3.6,0,6.7,0.3,9.3,0.8
+			c2.6,0.5,5,1.3,7.2,2.4v20.5c-1.5-1.8-3.5-3.1-6-4c-2.5-0.9-5.2-1.4-8.2-1.4c-2.7,0-5.1,0.5-7.2,1.6c-2.1,1.1-3.8,2.5-5,4.3
+			c-1.2,1.8-1.8,3.7-1.8,5.8c0,2.1,0.6,4,1.8,5.8c1.2,1.8,2.8,3.2,5,4.3c2.1,1.1,4.5,1.6,7.2,1.6c3,0,5.7-0.5,8.2-1.4
+			c2.5-0.9,4.5-2.3,6-4v20.5c-2.2,1.1-4.6,1.9-7.2,2.4c-2.6,0.5-5.7,0.8-9.3,0.8c-6.5,0-12.1-1.2-17-3.7c-4.9-2.5-8.6-6-11.3-10.5
+			c-2.7-4.5-4-9.8-4-15.7C194.6,60.5,195.9,55.3,198.6,50.7z"/>
+		<path d="M261,92.8c-4.6-2.5-8.2-6-10.7-10.5c-2.5-4.5-3.8-9.8-3.8-15.7c0-6.2,1.3-11.6,4-16.1
+			c2.7-4.5,6.3-8,11-10.3c4.6-2.3,9.8-3.5,15.4-3.5c5.7,0,10.8,1.2,15.4,3.5c4.6,2.3,8.3,5.8,11,10.3c2.7,4.5,4,9.9,4,16.1
+			c0,5.9-1.3,11.1-3.8,15.7c-2.5,4.5-6.1,8.1-10.7,10.5c-4.6,2.5-9.9,3.7-15.9,3.7C270.9,96.5,265.6,95.3,261,92.8z M267.8,72.5
+			c0.8,1.8,1.9,3.3,3.5,4.5s3.4,1.7,5.6,1.7c2.2,0,4.1-0.6,5.6-1.7c1.5-1.2,2.7-2.7,3.5-4.5c0.8-1.8,1.2-3.8,1.2-6
+			c0-2.2-0.4-4.2-1.2-6c-0.8-1.8-1.9-3.3-3.5-4.5c-1.5-1.2-3.4-1.7-5.6-1.7c-2.2,0-4.1,0.6-5.6,1.7c-1.5,1.2-2.7,2.7-3.5,4.5
+			c-0.8,1.8-1.2,3.8-1.2,6C266.6,68.7,267,70.7,267.8,72.5z"/>
+		<path d="M385.6,37.6v26.3c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9
+			c-1.2-2.6-1.8-6-1.8-10.3V37.6h-6.3h-7.3h-6.3v26.3c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9
+			c-1.2-2.6-1.8-6-1.8-10.3V37.6h-19.9v28.8c0,9.5,2.2,16.9,6.7,22.3c4.5,5.3,10.7,7.9,18.5,7.7c5.2-0.1,9.7-1.3,13.4-3.6
+			c3.3-2.1,5.9-5,7.8-8.8c1.9,3.8,4.5,6.8,7.8,9c3.7,2.3,8.1,3.5,13.3,3.4c7.9-0.2,14.1-2.8,18.6-8c4.5-5.1,6.7-12.5,6.7-22V37.6
+			H385.6z"/>
+		<path d="M458.7,42.8c-5.3-4.2-13.5-6.3-24.6-6.3c-3.4,0-6.5,0.3-9.5,0.7c-2.9,0.5-5.5,1.2-7.6,2V57
+			c2.6-1,5.1-1.8,7.4-2.3c2.3-0.5,4.8-0.8,7.4-0.8c4.5,0,8.4,0.6,11.5,1.9c3.1,1.3,4.7,3.3,4.7,6.1v0.3c-1.1-0.9-2.4-1.7-3.8-2.4
+			c-3.4-1.7-7.3-2.5-11.9-2.5c-5.1,0-9.5,0.8-13,2.5c-3.5,1.7-6.2,4-7.9,6.9c-1.7,2.9-2.6,6.3-2.6,10.1c0,3.7,1,7,3,10
+			c2,3,4.8,5.3,8.4,7c3.6,1.7,7.6,2.5,12.2,2.5c4.5,0,8.5-0.9,11.9-2.6c1.4-0.7,2.7-1.6,3.8-2.5v3.9h18.8V61.9
+			C466.7,53.4,464,47,458.7,42.8z M446.8,78.9c-0.7,0.8-1.8,1.4-3.2,1.9c-1.4,0.5-3,0.7-4.8,0.7c-2.8,0-5.1-0.5-6.9-1.4
+			c-1.7-0.9-2.6-2-2.6-3.3c0-1.3,0.9-2.4,2.6-3.3c1.7-0.9,4-1.4,6.9-1.4c1.8,0,3.5,0.2,4.8,0.6c1.4,0.4,2.4,1,3.2,1.6
+			c0.7,0.7,1.1,1.3,1.1,2v0.1C447.9,77.3,447.5,78.1,446.8,78.9z"/>
+		<path d="M548.2,78.3l-8.9,9.9l9.1,9.2h-17.2v-1.8V57.1V37.6h-19.8v19.5v8.2c0,7.3-2.3,13.7-9.3,13.7
+			s-9.3-6.5-9.3-13.7V37.6h-19.9v31c0,15.2,5.4,27.4,20.6,27.4c6.3,0,12.5-1.3,18-6.2v8.1c-25.1,0.1-38.7,8.6-38.7,24.7
+			c0,9.5,6.2,21.7,27.5,21.7c13,0,31-7,31-31.3v-0.2l18.3,0.2l-8.4,9l9.8,8.9l24.5-27.5L548.2,78.3z M500.2,127.8
+			c-4.9,0-8.6-2.4-8.5-6.7c0-5.9,8.2-8.5,19.7-8.5C511.4,119.9,507.6,127.8,500.2,127.8z"/>
+	</g>
+</g>
+</svg></div>
+    <div class="titles"><h1>Informe personalizado de opciones de grado</h1><div class="for">Preparado para Constanza Hoyos Rodriguez</div></div>
+  </div>
+  <nav class="tabs"><button class="tab active" onclick="showTab('intro',this)" data-tab="intro">Introducción</button><button class="tab" onclick="showTab('criterios',this)" data-tab="criterios">¿Cómo escogimos tus opciones?</button><button class="tab" onclick="showTab('madrid',this)" data-tab="madrid"><span class="flag es sm"><span></span><span></span><span></span></span> Madrid</button><button class="tab" onclick="showTab('valencia',this)" data-tab="valencia"><span class="flag es sm"><span></span><span></span><span></span></span> Valencia</button><button class="tab" onclick="showTab('barcelona',this)" data-tab="barcelona"><span class="flag es sm"><span></span><span></span><span></span></span> Barcelona</button><button class="tab" onclick="showTab('santander',this)" data-tab="santander"><span class="flag es sm"><span></span><span></span><span></span></span> Santander</button><button class="tab" onclick="showTab('murcia',this)" data-tab="murcia"><span class="flag es sm"><span></span><span></span><span></span></span> Murcia</button></nav>
+</header>
+<main>
+
+<section class="panel active" id="tab-intro">
+  <div class="prose">
+    <p>Hola Constanza,</p>
+    <p>Felicitaciones de nuevo por tu valentía y gracias por haber confiado en nosotros para acompañarte en este gran paso. Estoy convencido de que estás tomando una decisión súper acertada, de la que te alegrarás y acordarás toda la vida.</p>
+    <p>Estos días he estado trabajando en la búsqueda de grados en Administración de Empresas y programas afines que, según lo que hemos hablado, podrían interesarte.</p>
+    <p>Te dejo primero un índice para que te ayude a localizar las opciones en el listado, y a continuación el listado completo con todos los detalles relevantes, junto con unas indicaciones finales:</p>
+  </div>
+  <div class="index">
+    <h2>Índice de opciones</h2>
+    <p class="idx-crit"><a href="#" onclick="showTab('criterios',document.querySelector('[data-tab=criterios]'));return false;">→ ¿Cómo escogimos tus opciones?</a></p>
+    <div class="idx-grid"><div class="idx-group"><h4><span class="flag es sm"><span></span><span></span><span></span></span> Madrid</h4><ul><li><a href="#" onclick="goTo('madrid','card-ceu-sp-ade');return false;"><span class="ig">ADE – Administración y Dirección de Empresas</span><span class="iu">CEU Universidad San Pablo</span></a></li><li><a href="#" onclick="goTo('madrid','card-esic-ade');return false;"><span class="ig">ADE – Administración y Dirección de Empresas</span><span class="iu">ESIC University</span></a></li><li><a href="#" onclick="goTo('madrid','card-esic-datos');return false;"><span class="ig">Grado en Datos y Analítica de Negocio</span><span class="iu">ESIC University</span></a></li><li><a href="#" onclick="goTo('madrid','card-uax-ade');return false;"><span class="ig">Administración y Dirección de Empresas</span><span class="iu">Universidad Alfonso X el Sabio</span></a></li><li><a href="#" onclick="goTo('madrid','card-uax-ba');return false;"><span class="ig">Analítica de Negocios (Business Analytics)</span><span class="iu">Universidad Alfonso X el Sabio</span></a></li></ul></div><div class="idx-group"><h4><span class="flag es sm"><span></span><span></span><span></span></span> Valencia</h4><ul><li><a href="#" onclick="goTo('valencia','card-uch-ceu');return false;"><span class="ig">Dirección de Empresas</span><span class="iu">CEU Universidad Cardenal Herrera</span></a></li><li><a href="#" onclick="goTo('valencia','card-ue-ni');return false;"><span class="ig">Negocios Internacionales</span><span class="iu">Universidad Europea de Valencia</span></a></li><li><a href="#" onclick="goTo('valencia','card-ue-ade');return false;"><span class="ig">Administración y Dirección de Empresas</span><span class="iu">Universidad Europea de Valencia</span></a></li><li><a href="#" onclick="goTo('valencia','card-ucv-ade');return false;"><span class="ig">Administración y Dirección de Empresas</span><span class="iu">Universidad Católica de Valencia</span></a></li></ul></div><div class="idx-group"><h4><span class="flag es sm"><span></span><span></span><span></span></span> Barcelona</h4><ul><li><a href="#" onclick="goTo('barcelona','card-uao-ceu');return false;"><span class="ig">Dirección de Empresas (Bilingüe)</span><span class="iu">CEU Universitat Abat Oliba</span></a></li></ul></div><div class="idx-group"><h4><span class="flag es sm"><span></span><span></span><span></span></span> Santander</h4><ul><li><a href="#" onclick="goTo('santander','card-cesine');return false;"><span class="ig">Administración y Dirección de Negocios Internacionales</span><span class="iu">CESINE</span></a></li></ul></div><div class="idx-group"><h4><span class="flag es sm"><span></span><span></span><span></span></span> Murcia</h4><ul><li><a href="#" onclick="goTo('murcia','card-ucam-ade');return false;"><span class="ig">Administración y Dirección de Empresas</span><span class="iu">UCAM Universidad Católica de Murcia</span></a></li></ul></div></div>
+  </div>
+  <div class="next">
+    <h2>¿Qué tienes que hacer ahora?</h2>
+    <p>Echa un vistazo a todas las opciones, explora el perfil de las ciudades, mira los videos, lee el contenido de las webs (asignaturas, especializaciones, etc.) y ve apuntando cualquier duda que te surja y pensando en qué opciones te gustan más. Cuando hayas terminado, avísame y buscamos un día y hora para tener una reunión, comentar las opciones y resolver dudas.</p>
+    <p>¡Un saludo!</p>
+  </div>
+</section>
+
+<section class="panel" id="tab-criterios">
+  <div class="prose crit">
+    <h2>¿Cómo escogimos tus opciones?</h2>
+    <p>Sabemos que elegir universidad no es solo una decisión académica. Es también el comienzo de una etapa nueva, lejos de casa, llena de ilusión y de preguntas. Por eso no quisimos darte una lista genérica. Antes de buscar, nos tomamos el tiempo de escucharte a ti y a tu familia para entender qué es lo que de verdad importa para ustedes.</p>
+    <h3>Lo que nos contaron</h3>
+    <p>Nos compartieron que buscan <strong>universidades privadas en España</strong>, con grados en <strong>administración, finanzas, economía o matemáticas</strong>. También que es muy importante para ustedes un <strong>proceso de admisión sencillo</strong>, sin complicaciones innecesarias, y un <strong>presupuesto máximo de 13.000 € al año</strong>. Estas prioridades fueron nuestra guía en todo momento.</p>
+    <h3>Opciones que dejamos fuera</h3>
+    <p>En el camino revisamos universidades muy conocidas que, al mirarlas con calma, no encajaban del todo contigo:</p>
+    <ul class="out">
+      <li><strong>Universidad Pompeu Fabra (Barcelona):</strong> exige una prueba de acceso específica y su proceso para estudiantes internacionales es largo y burocrático. No queríamos que tu llegada a España empezara con trámites y preocupaciones.</li>
+      <li><strong>EU Business School (Barcelona):</strong> sus grados se imparten solo en inglés y cuestan unos 7.500 € por semestre, por encima del presupuesto que tu familia nos indicó.</li>
+    </ul>
+    <p>Son buenas universidades, pero no son las más adecuadas para ti. Y eso es lo que nos importa.</p>
+    <h3>Lo que buscamos para ti</h3>
+    <ul class="in">
+      <li><strong>Prestigio y reputación:</strong> universidades privadas reconocidas, con grados que conectan con lo que te apasiona.</li>
+      <li><strong>Un acceso claro y tranquilo:</strong> procesos sencillos, para que puedas centrarte en prepararte y disfrutar este momento.</li>
+      <li><strong>Ciudades donde crecer:</strong> lugares con buena calidad de vida, ambiente universitario y oportunidades reales de prácticas y empleo.</li>
+      <li><strong>Un entorno que te acompañe:</strong> apoyo al estudiante internacional, una comunidad diversa y experiencias que te ayuden a crecer también como persona.</li>
+      <li><strong>Tranquilidad para tu familia:</strong> todas las opciones se ajustan al presupuesto de 13.000 € anuales.</li>
+    </ul>
+    <h3>Y ahora, ¡te toca a ti!</h3>
+    <p>Las universidades que encontrarás en este informe se eligieron pensando en ti, en tus metas y en lo que tu familia desea para tu futuro. Tómate tu tiempo para conocerlas, compararlas e imaginarte en cada una de ellas.</p>
+    <p>No estás sola en este proceso. Estaremos a tu lado en cada paso, desde la elección final hasta el día en que llegues a España para empezar esta nueva aventura.</p>
+  </div>
+</section>
+
+<section class="panel" id="tab-madrid">
+  <div class="city-intro">
+    <div class="city-head"><span class="flag es lg"><span></span><span></span><span></span></span><div><h2>Madrid</h2><div class="city-sub">España</div></div></div>
+    <div class="city-meta">
+      <div><span class="ml">Coste de matrícula</span><span class="mv">12.385 € – 12.900 € / año</span></div>
+      <div><span class="ml">Coste de alojamiento</span><span class="mv pend">Pendiente</span></div>
+      <div><span class="ml">Opciones en esta ciudad</span><span class="mv">5</span></div>
+    </div>
+    <div class="city-text"><p>Madrid es una de las principales ciudades universitarias de Europa, con más de 388.000 estudiantes matriculados en sus universidades durante el curso 2025-2026. Su ambiente es joven, dinámico y cosmopolita, con una importante comunidad internacional, especialmente procedente de Latinoamérica. Para una estudiante mexicana, la adaptación cultural y lingüística suele resultar especialmente sencilla. El transporte público (metro, autobuses y trenes de cercanías) es excelente. También se utiliza la bicicleta, aunque las distancias hacen que el transporte público sea más habitual. No es necesario disponer de coche. Su oferta cultural es extraordinaria: museos como el Prado y el Reina Sofía, teatros, conciertos, gastronomía, parques y una animada vida social.</p></div>
+    <div class="note"><strong>Dato útil:</strong> las universidades ofrecen numerosas opciones de alojamiento en residencias y pisos compartidos. Para menores de 26 años existe un abono de transporte joven con tarifa reducida. Conviene planificar el alojamiento con antelación, ya que la demanda es elevada.</div>
+  </div>
+  <div class="sep"><span>Universidades privadas</span></div>
+  
+<article class="card" id="card-ceu-sp-ade">
+  <header class="card-h">
+    <div class="card-ht">
+      <h3 class="card-title"><a href="https://www.uspceu.com/oferta/grado/administracion-direccion-empresas" target="_blank" rel="noopener">ADE – Administración y Dirección de Empresas <span class="ico">🖱️</span></a></h3>
+      <div class="card-uni">CEU Universidad San Pablo · Madrid</div>
+      <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rank-b">No aparece en el ranking de Shanghái</span></div>
+    </div>
+    <span class="diff green">Dificultad de acceso: Media – Baja</span>
+  </header>
+  <div class="meta"><div class="m"><span class="ml">📍 Ciudad</span><span class="mv">Madrid · 3.486.621 hab.<br><button class="mapbtn" onclick="scrollToMap('madrid','map-madrid')">🗺️ Ver mapa</button></span></div><div class="m"><span class="ml">⏳ Duración</span><span class="mv">4 años (240 ECTS)</span></div><div class="m"><span class="ml">💶 Coste</span><span class="mv">12.900,00 € / año (Curso 27/28)</span></div><div class="m"><span class="ml">🗣️ Idioma</span><span class="mv">Español</span></div><div class="m"><span class="ml">📅 Inicio</span><span class="mv">Primera semana de septiembre 2027</span></div><div class="m"><span class="ml">📨 Apertura de solicitudes</span><span class="mv">1 de noviembre</span></div><div class="m"><span class="ml">⏰ Fecha límite para solicitar plaza</span><span class="mv">Se mantiene abierta hasta que se agoten las plazas.</span></div><div class="m"><span class="ml">🎟️ Número de plazas</span><span class="mv">380</span></div></div>
+  <div class="desc"><p><strong>Administración y Dirección de Empresas</strong> se ha posicionado en los últimos años como una de las carreras más demandadas debido a su <strong>alta empleabilidad</strong>. Con el grado en ADE de la Universidad CEU San Pablo de Madrid recibirás una formación alineada con la realidad empresarial para que puedas entender y dominar las áreas funcionales del mundo corporativo: compras, producción financiera, contable, comercial, marketing o recursos humanos, entre otros. Nuestro objetivo es prepararte con la mejor <strong>formación en las áreas fundamentales del negocio</strong>, y que adquieras también las competencias personales y profesionales que se requieren para gestionar un proyecto propio. El plan de estudios te permite elegir varios itinerarios y entre seis opciones de especialización: <strong>Inteligencia de Negocios, Jurídico Empresarial, Economía, Marketing, Finanzas y Contabilidad o Dirección de Empresas.</strong> Consigue que tu perfil destaque sobre el resto con las <strong>ventajas</strong> que te ofrece estudiar en la Universidad CEU San Pablo: profesores profesionales, actividades y seminarios de especialización, preparación para certificaciones, prácticas y muchas más cosas.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="req">
+      <h4>Requisitos académicos</h4>
+      <ul><li>Haber finalizado satisfactoriamente el Bachillerato mexicano.<ul><li>El proceso se puede iniciar durante el último año de bachillerato mexicano</li></ul></li><li>Solicitar la homologación de sus estudios al título español de Bachillerato ante el Ministerio de Educación español.</li></ul>
+      <h4>Requisitos de idioma</h4>
+      <p>No aplican debido a que el grado se imparte en español</p>
+      <h4>Proceso de selección</h4>
+      <p>Sí hay. Consiste en un proceso interno incluyendo dos fases principales: solicitud de plaza y entrevista. Los criterios de admisión son los siguientes:</p>
+<ul><li>El 60% la nota obtenida en Bachillerato.</li><li>El 40% la entrevista personal realizada por la Dirección del Grado o un profesor del mismo. Dentro de este 40% se valorará:
+<ul><li>El 50% la motivación y orientación del candidato hacia la adquisición de los resultados de aprendizaje de la titulación.</li><li>El 50% la capacidad de razonamiento.</li></ul></li></ul>
+      <h4>Fechas</h4>
+      <ul><li><strong>Fecha de inicio:</strong> Primera semana de septiembre 2027</li><li><strong>Apertura del proceso de aplicación:</strong> 1 de noviembre</li></ul>
+      <p><strong>Fecha de resolución:</strong></p><ul><li>Rolling admissions (1-2 semanas después de completar la aplicación)</li></ul>
+      <div class="deadline">⏰ <strong>Fecha límite para solicitar plaza:</strong> Se mantiene abierta hasta que se agoten las plazas.</div>
+      <p class="xlink">🔗 <a href="https://www.uspceu.com/oferta/grado/administracion-direccion-empresas/admision" target="_blank" rel="noopener">Más información sobre la admisión</a></p>
+    </div>
+  </details>
+  <p class="weblink">🌐 <a href="https://www.uspceu.com/oferta/grado/administracion-direccion-empresas" target="_blank" rel="noopener">Enlace a la web de la universidad</a></p>
+</article>
+<article class="card" id="card-esic-ade">
+  <header class="card-h">
+    <div class="card-ht">
+      <h3 class="card-title"><a href="https://www.esic.edu/grados/grado-ade-madrid" target="_blank" rel="noopener">ADE – Administración y Dirección de Empresas <span class="ico">🖱️</span></a></h3>
+      <div class="card-uni">ESIC University · Madrid</div>
+      <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rank-b">No aparece en el ranking de Shanghái</span></div>
+    </div>
+    <span class="diff green">Dificultad de acceso: Media – Baja</span>
+  </header>
+  <div class="meta"><div class="m"><span class="ml">📍 Ciudad</span><span class="mv">Madrid · 3.486.621 hab.<br><button class="mapbtn" onclick="scrollToMap('madrid','map-madrid')">🗺️ Ver mapa</button></span></div><div class="m"><span class="ml">⏳ Duración</span><span class="mv">4 años (240 ECTS)</span></div><div class="m"><span class="ml">💶 Coste</span><span class="mv">12.385 € / año (Curso 27/28)</span></div><div class="m"><span class="ml">🗣️ Idioma</span><span class="mv">Español</span></div><div class="m"><span class="ml">📅 Inicio</span><span class="mv">Primera semana de septiembre 2027</span></div><div class="m"><span class="ml">📨 Apertura de solicitudes</span><span class="mv">1 de noviembre</span></div><div class="m"><span class="ml">⏰ Fecha límite para presentar la matrícula</span><span class="mv">Asignada basada en fecha de admisión</span></div></div>
+  <div class="desc"><p>Con el Grado en Administración y Dirección de Empresas (ADE) adquirirás los conocimientos y habilidades necesarios para liderar y tomar decisiones estratégicas en áreas clave como finanzas, marketing, operaciones y recursos humanos.</p>
+<p>Comprenderás el entorno empresarial, analizarás datos financieros y económicos, gestionarás eficientemente los recursos de una organización y diseñarás estrategias que impulsen su crecimiento. Al finalizar el Grado en ADE, estarás listo para incorporarte a departamentos financieros, de marketing, consultoría o dirección general, o para emprender tu propio proyecto empresarial.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="req">
+      <h4>Requisitos académicos</h4>
+      <ul><li>Haber finalizado satisfactoriamente el Bachillerato mexicano.<ul><li>El proceso se puede iniciar durante el último año de bachillerato mexicano</li></ul></li><li>Solicitar la homologación de sus estudios al título español de Bachillerato ante el Ministerio de Educación español.</li></ul>
+      <h4>Requisitos de idioma</h4>
+      <p>No aplican debido a que el grado se imparte en español</p>
+      <h4>Proceso de selección</h4>
+      <p>Sí hay proceso de selección interno. Consiste en la realización de una prueba de admisión que se puede hacer de manera presencial o virtual (no se necesita preparación previa y se debe agendar una cita para presentar la prueba con antelación).</p>
+      <h4>Fechas</h4>
+      <ul><li><strong>Fecha de inicio:</strong> Primera semana de septiembre 2027</li><li><strong>Apertura del proceso de aplicación:</strong> 1 de noviembre</li></ul>
+      <p><strong>Fecha de resolución:</strong></p><ul><li>Rolling admissions (1-2 semanas después de completar la aplicación)</li><li>3 días laborables después de cumplir las fases de las pruebas de admisión</li></ul>
+      <div class="deadline">⏰ <strong>Fecha límite para presentar la matrícula:</strong> Asignada basada en fecha de admisión</div>
+      
+    </div>
+  </details>
+  <p class="weblink">🌐 <a href="https://www.esic.edu/grados/grado-ade-madrid" target="_blank" rel="noopener">Enlace a la web de la universidad</a></p>
+</article>
+<article class="card" id="card-esic-datos">
+  <header class="card-h">
+    <div class="card-ht">
+      <h3 class="card-title"><a href="https://www.esic.edu/grados/grado-datos-analitica-negocio-madrid" target="_blank" rel="noopener">Grado en Datos y Analítica de Negocio <span class="ico">🖱️</span></a></h3>
+      <div class="card-uni">ESIC University · Madrid</div>
+      <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rank-b">No aparece en el ranking de Shanghái</span></div>
+    </div>
+    <span class="diff green">Dificultad de acceso: Media – Baja</span>
+  </header>
+  <div class="meta"><div class="m"><span class="ml">📍 Ciudad</span><span class="mv">Madrid · 3.486.621 hab.<br><button class="mapbtn" onclick="scrollToMap('madrid','map-madrid')">🗺️ Ver mapa</button></span></div><div class="m"><span class="ml">⏳ Duración</span><span class="mv">4 años (240 ECTS)</span></div><div class="m"><span class="ml">💶 Coste</span><span class="mv">12.385 € / año (Curso 27/28)</span></div><div class="m"><span class="ml">🗣️ Idioma</span><span class="mv">Español</span></div><div class="m"><span class="ml">📅 Inicio</span><span class="mv">Primera semana de septiembre 2027</span></div><div class="m"><span class="ml">📨 Apertura de solicitudes</span><span class="mv">1 de noviembre</span></div><div class="m"><span class="ml">⏰ Fecha límite para presentar la matrícula</span><span class="mv">Asignada basada en fecha de admisión</span></div></div>
+  <div class="desc"><p>En nuestro Grado en Datos y Analítica de Negocio aprenderás a proponer y crear soluciones a los retos empresariales del presente y del futuro. Descubrirás cómo transformar datos en información para impulsar decisiones estratégicas y contribuir al desarrollo de empresas y de la sociedad, utilizando la tecnología como herramienta principal. Te formarás en Big Data, Machine Learning, visualización de datos e Inteligencia Artificial aplicada al negocio, las competencias que hoy más demandan sectores como el retail, la banca o el marketing digital.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="req">
+      <h4>Requisitos académicos</h4>
+      <ul><li>Haber finalizado satisfactoriamente el Bachillerato mexicano.<ul><li>El proceso se puede iniciar durante el último año de bachillerato mexicano</li></ul></li><li>Solicitar la homologación de sus estudios al título español de Bachillerato ante el Ministerio de Educación español.</li></ul>
+      <h4>Requisitos de idioma</h4>
+      <p>No aplican debido a que el grado se imparte en español</p>
+      <h4>Proceso de selección</h4>
+      <p>Sí hay proceso de selección interno. Consiste en la realización de una prueba de admisión (no se necesita preparación previa y se debe agendar una cita para presentar la prueba con antelación).</p>
+      <h4>Fechas</h4>
+      <ul><li><strong>Fecha de inicio:</strong> Primera semana de septiembre 2027</li><li><strong>Apertura del proceso de aplicación:</strong> 1 de noviembre</li></ul>
+      <p><strong>Fecha de resolución:</strong></p><ul><li>3 días laborables después de cumplir las fases de las pruebas de admisión</li></ul>
+      <div class="deadline">⏰ <strong>Fecha límite para presentar la matrícula:</strong> Asignada basada en fecha de admisión</div>
+      
+    </div>
+  </details>
+  <p class="weblink">🌐 <a href="https://www.esic.edu/grados/grado-datos-analitica-negocio-madrid" target="_blank" rel="noopener">Enlace a la web de la universidad</a></p>
+</article>
+<article class="card" id="card-uax-ade">
+  <header class="card-h">
+    <div class="card-ht">
+      <h3 class="card-title"><a href="https://www.uax.com/titulaciones/grado-en-administracion-y-direccion-de-empresas" target="_blank" rel="noopener">Administración y Dirección de Empresas <span class="ico">🖱️</span></a></h3>
+      <div class="card-uni">Universidad Alfonso X el Sabio · Madrid</div>
+      <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rank-b">No aparece en el ranking de Shanghái</span></div>
+    </div>
+    <span class="diff green">Dificultad de acceso: Media – Baja</span>
+  </header>
+  <div class="meta"><div class="m"><span class="ml">📍 Ciudad</span><span class="mv">Madrid · 3.486.621 hab.<br><button class="mapbtn" onclick="scrollToMap('madrid','map-madrid')">🗺️ Ver mapa</button></span></div><div class="m"><span class="ml">⏳ Duración</span><span class="mv">4 años (270 ECTS)</span></div><div class="m"><span class="ml">💶 Coste</span><span class="mv">12.630 € / año (Curso 26/27)</span></div><div class="m"><span class="ml">🗣️ Idioma</span><span class="mv">Español (opción bilingüe o 100% en inglés)</span></div><div class="m"><span class="ml">📅 Inicio</span><span class="mv">Primera semana de septiembre 2027</span></div><div class="m"><span class="ml">📨 Apertura de solicitudes</span><span class="mv">Constantemente abierto (Rolling admissions)</span></div><div class="m"><span class="ml">⏰ Fecha límite para presentar la matrícula</span><span class="mv">Primera semana de julio</span></div></div>
+  <div class="desc"><p>La transformación digital no es el futuro: es el presente. Y las empresas buscan profesionales capaces de entenderla y liderarla. Con el Grado en ADE de UAX, no solo aprendes negocio. Aprendes a tomar decisiones con datos, dominar tecnologías como IA y Big Data, y desarrollar un perfil que las empresas realmente demandan.</p>
+<ul><li>Elige tu camino: bilingüe o 100% en inglés.</li><li>Sólida formación en negocio y dirección estratégica + tecnología desde el primer día</li><li>Certificación de IBM en analítica avanzada</li><li>700 horas de formación en tecnologías emergentes</li><li>UAX MAKERS: Proyectos reales de innovación con empresas</li><li>Formación en Soft Skills</li><li>Experiencia internacional y programas en inglés, prácticas y estancias en mercados globales.</li><li>El Grado incluye el Data Professional Analyst Certificate by IBM</li><li>UAX es miembro de AACSB, la mayor alianza global de educación en negocios. Esta vinculación con instituciones líderes en más de 100 países garantiza titulaciones de excelencia, reconocidas internacionalmente y con una alta empleabilidad.</li></ul></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="req">
+      <h4>Requisitos académicos</h4>
+      <ul><li>Haber finalizado satisfactoriamente el Bachillerato mexicano.<ul><li>El proceso se puede iniciar durante el último año de bachillerato mexicano</li></ul></li><li>Solicitar la homologación de sus estudios al título español de Bachillerato ante el Ministerio de Educación español.</li></ul>
+      <h4>Requisitos de idioma</h4>
+      <p>No aplican debido a que el grado se imparte en español</p>
+      <h4>Proceso de selección</h4>
+      <p>Sí hay proceso de selección interno. Consiste en la realización de una prueba de admisión (no se necesita preparación previa y se debe agendar una cita para presentar la prueba con antelación).</p>
+      <h4>Fechas</h4>
+      <ul><li><strong>Fecha de inicio:</strong> Primera semana de septiembre 2027</li><li><strong>Apertura del proceso de aplicación:</strong> Constantemente abierto (Rolling admissions)</li></ul>
+      <p><strong>Fecha de resolución:</strong></p><ul><li>3 días laborables después de cumplir las fases de las pruebas de admisión</li></ul>
+      <div class="deadline">⏰ <strong>Fecha límite para presentar la matrícula:</strong> Primera semana de julio</div>
+      
+    </div>
+  </details>
+  <p class="weblink">🌐 <a href="https://www.uax.com/titulaciones/grado-en-administracion-y-direccion-de-empresas" target="_blank" rel="noopener">Enlace a la web de la universidad</a></p>
+</article>
+<article class="card" id="card-uax-ba">
+  <header class="card-h">
+    <div class="card-ht">
+      <h3 class="card-title"><a href="https://www.uax.com/titulaciones/grado-en-business-analytics" target="_blank" rel="noopener">Analítica de Negocios (Business Analytics) <span class="ico">🖱️</span></a></h3>
+      <div class="card-uni">Universidad Alfonso X el Sabio · Madrid</div>
+      <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rank-b">No aparece en el ranking de Shanghái</span></div>
+    </div>
+    <span class="diff green">Dificultad de acceso: Media – Baja</span>
+  </header>
+  <div class="meta"><div class="m"><span class="ml">📍 Ciudad</span><span class="mv">Madrid · 3.486.621 hab.<br><button class="mapbtn" onclick="scrollToMap('madrid','map-madrid')">🗺️ Ver mapa</button></span></div><div class="m"><span class="ml">⏳ Duración</span><span class="mv">4 años (240 ECTS)</span></div><div class="m"><span class="ml">💶 Coste</span><span class="mv">12.630 € / año (Curso 26/27)</span></div><div class="m"><span class="ml">🗣️ Idioma</span><span class="mv">Español</span></div><div class="m"><span class="ml">📅 Inicio</span><span class="mv">Primera semana de septiembre 2027</span></div><div class="m"><span class="ml">📨 Apertura de solicitudes</span><span class="mv">Constantemente abierto (Rolling admissions)</span></div><div class="m"><span class="ml">⏰ Fecha límite para presentar la matrícula</span><span class="mv">Primera semana de julio</span></div></div>
+  <div class="desc"><p>El <strong>Grado en Business Analytics de UAX</strong> te prepara para responder a las necesidades de empresas referentes como EY, PWC, Deloitte o KPMG. Estas empresas necesitan profesionales especializados en la visualización y la ingeniería de datos para tomar decisiones estratégicas y cumplir sus objetivos de negocio. El plan de estudios se distingue por combinar conocimientos fundamentales del área de los negocios como la dirección estratégica, el marketing, operaciones, talento... con dos aspectos críticos hoy, el uso del dato para la toma de decisiones y la formación en tecnologías emergentes como IA, Big Data o industria 4.0... para llevar a un siguiente nivel tu perfil profesional.</p>
+<ul><li>Sólida formación en negocio y dirección estratégica</li><li>700 horas de formación en tecnologías emergentes y su impacto en los negocios</li><li>Proyectos reales de innovación con empresas</li><li>Formación en pensamiento disruptivo, comunicación y liderazgo</li><li>Prácticas y estancias en mercados estratégicos globales</li><li><strong>El grado incluye la certificación Data Analytics (R) de</strong> Google</li><li><strong>UAX es miembro de AACSB</strong>, <strong>la mayor alianza global de educación en negocios</strong>. Esta vinculación con instituciones líderes en más de 100 países garantiza titulaciones de excelencia, reconocidas internacionalmente y con una alta empleabilidad.</li></ul></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="req">
+      <h4>Requisitos académicos</h4>
+      <ul><li>Haber finalizado satisfactoriamente el Bachillerato mexicano.<ul><li>El proceso se puede iniciar durante el último año de bachillerato mexicano</li></ul></li><li>Solicitar la homologación de sus estudios al título español de Bachillerato ante el Ministerio de Educación español.</li></ul>
+      <h4>Requisitos de idioma</h4>
+      <p>No aplican debido a que el grado se imparte en español</p>
+      <h4>Proceso de selección</h4>
+      <p>Sí hay proceso de selección interno. Consiste en la realización de una prueba de admisión (no se necesita preparación previa y se debe agendar una cita para presentar la prueba con antelación).</p>
+      <h4>Fechas</h4>
+      <ul><li><strong>Fecha de inicio:</strong> Primera semana de septiembre 2027</li><li><strong>Apertura del proceso de aplicación:</strong> Constantemente abierto (Rolling admissions)</li></ul>
+      <p><strong>Fecha de resolución:</strong></p><ul><li>3 días laborables después de cumplir las fases de las pruebas de admisión</li></ul>
+      <div class="deadline">⏰ <strong>Fecha límite para presentar la matrícula:</strong> Primera semana de julio</div>
+      
+    </div>
+  </details>
+  <p class="weblink">🌐 <a href="https://www.uax.com/titulaciones/grado-en-business-analytics" target="_blank" rel="noopener">Enlace a la web de la universidad</a></p>
+</article>
+  <div class="map-wrap"><h3>🗺️ Mapa de Madrid</h3><div class="map" id="map-madrid"></div></div>
+</section>
+<section class="panel" id="tab-valencia">
+  <div class="city-intro">
+    <div class="city-head"><span class="flag es lg"><span></span><span></span><span></span></span><div><h2>Valencia</h2><div class="city-sub">España</div></div></div>
+    <div class="city-meta">
+      <div><span class="ml">Coste de matrícula</span><span class="mv">6.480 € – 9.459 € / año</span></div>
+      <div><span class="ml">Coste de alojamiento</span><span class="mv pend">Pendiente</span></div>
+      <div><span class="ml">Opciones en esta ciudad</span><span class="mv">4</span></div>
+    </div>
+    <div class="city-text"><p>Valencia es una ciudad mediterránea de aproximadamente 840.000 habitantes, con un ambiente universitario joven y dinámico que atrae a numerosos estudiantes internacionales. Su tamaño permite disfrutar de una gran ciudad sin el ritmo tan intenso de Madrid, y la adaptación cultural para una estudiante mexicana suele ser sencilla. El transporte es muy accesible: metro, tranvía y autobuses conectan los principales barrios y campus. La bicicleta también es muy popular gracias a los carriles bici y al servicio público Valenbisi. No es necesario disponer de coche. La oferta cultural y de ocio es amplia: museos, festivales, gastronomía, música, playas y espacios verdes como el Jardín del Turia.</p></div>
+    <div class="note"><strong>Dato curioso:</strong> Valencia fue Capital Verde Europea en 2024. Su clima mediterráneo, sus más de 300 días de sol al año y su proximidad a la playa permiten disfrutar de actividades al aire libre durante gran parte del curso.</div><div class="note"><strong>A tener en cuenta:</strong> es recomendable organizar el alojamiento con antelación. Las universidades ofrecen orientación para estudiantes internacionales, pero no siempre garantizan plaza en residencias.</div>
+  </div>
+  <div class="sep"><span>Universidades privadas</span></div>
+  
+<article class="card" id="card-uch-ceu">
+  <header class="card-h">
+    <div class="card-ht">
+      <h3 class="card-title"><a href="https://www.uchceu.es/grado-direccion-empresas" target="_blank" rel="noopener">Dirección de Empresas <span class="ico">🖱️</span></a></h3>
+      <div class="card-uni">CEU Universidad Cardenal Herrera · Valencia</div>
+      <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rank-b">No aparece en el ranking de Shanghái</span></div>
+    </div>
+    <span class="diff green">Dificultad de acceso: Media – Baja</span>
+  </header>
+  <div class="meta"><div class="m"><span class="ml">📍 Ciudad</span><span class="mv">Valencia · 850.520 hab.<br><button class="mapbtn" onclick="scrollToMap('valencia','map-valencia')">🗺️ Ver mapa</button></span></div><div class="m"><span class="ml">⏳ Duración</span><span class="mv">4 años (240 ECTS)</span></div><div class="m"><span class="ml">💶 Coste</span><span class="mv">9.320 € / año</span></div><div class="m"><span class="ml">🗣️ Idioma</span><span class="mv">Español</span></div><div class="m"><span class="ml">📅 Inicio</span><span class="mv">Primera semana de septiembre 2027</span></div><div class="m"><span class="ml">📨 Apertura de solicitudes</span><span class="mv">Constantemente abierto hasta que se agotan las plazas (Rolling admissions)</span></div><div class="m"><span class="ml">⏰ Fecha límite para presentar la matrícula</span><span class="mv">Asignada a cada estudiante admitido</span></div></div>
+  <div class="desc"><ul><li><strong>Dirigido a</strong> interesados en la administración y dirección de empresas, <strong>con integridad y principios ético-morales</strong> para actuar con responsabilidad y coherencia en el mundo empresarial.</li><li><strong>Con un enfoque</strong> hacia el mundo real, con una formación basada en la práctica y la experiencia con una <strong>visión 360º</strong>.</li><li><strong>Para que te conviertas</strong> en un profesional con una carrera en dirección de empresas prometedora, con habilidades de análisis, toma de decisiones, liderazgo y comunicación dentro de una organización.</li></ul></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="req">
+      <h4>Requisitos académicos</h4>
+      <ul><li>Haber finalizado satisfactoriamente el Bachillerato mexicano.<ul><li>El proceso se puede iniciar durante el último año de bachillerato mexicano</li></ul></li><li>Solicitar la homologación de sus estudios al título español de Bachillerato ante el Ministerio de Educación español.</li></ul>
+      <h4>Requisitos de idioma</h4>
+      <p>No aplican debido a que el grado se imparte en español</p>
+      <h4>Proceso de selección</h4>
+      <p>Sí hay proceso de selección interno. Consiste en la realización de una solicitud de admisión, evaluación de tus documentos y en una entrevista personal (formato virtual) evaluada por un miembro de la comisión de admisiones internacionales.</p>
+      <h4>Fechas</h4>
+      <ul><li><strong>Fecha de inicio:</strong> Primera semana de septiembre 2027</li><li><strong>Apertura del proceso de aplicación:</strong> Constantemente abierto hasta que se agotan las plazas (Rolling admissions)</li></ul>
+      <p><strong>Fecha de resolución:</strong></p><ul><li>3 días laborables después de cumplir las fases de las pruebas de admisión</li></ul>
+      <div class="deadline">⏰ <strong>Fecha límite para presentar la matrícula:</strong> Asignada a cada estudiante admitido</div>
+      
+    </div>
+  </details>
+  <p class="weblink">🌐 <a href="https://www.uchceu.es/grado-direccion-empresas" target="_blank" rel="noopener">Enlace a la web de la universidad</a></p>
+</article>
+<article class="card" id="card-ue-ni">
+  <header class="card-h">
+    <div class="card-ht">
+      <h3 class="card-title"><a href="https://universidadeuropea.com/grado-negocios-internacionales-valencia/" target="_blank" rel="noopener">Negocios Internacionales <span class="ico">🖱️</span></a></h3>
+      <div class="card-uni">Universidad Europea de Valencia · Valencia</div>
+      <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rank-b">No aparece en el ranking de Shanghái</span></div>
+    </div>
+    <span class="diff green">Dificultad de acceso: Media – Baja</span>
+  </header>
+  <div class="meta"><div class="m"><span class="ml">📍 Ciudad</span><span class="mv">Valencia · 850.520 hab.<br><button class="mapbtn" onclick="scrollToMap('valencia','map-valencia')">🗺️ Ver mapa</button></span></div><div class="m"><span class="ml">⏳ Duración</span><span class="mv">4 años (240 ECTS)</span></div><div class="m"><span class="ml">💶 Coste</span><span class="mv">9.459 € / año (2025-2026)</span></div><div class="m"><span class="ml">🗣️ Idioma</span><span class="mv">Español</span></div><div class="m"><span class="ml">📅 Inicio</span><span class="mv">13 de septiembre 2027</span></div><div class="m"><span class="ml">📨 Apertura de solicitudes</span><span class="mv">Constantemente abierto hasta que se agoten las plazas (Rolling admissions)</span></div><div class="m"><span class="ml">⏰ Fecha límite para presentar la matrícula</span><span class="mv">Asignada a cada estudiante admitido: 7 días después de ser admitido</span></div></div>
+  <div class="desc"><p>El <strong>Grado en Negocios Internacionales</strong> es una carrera universitaria oficial de 4 años y 240 créditos ECTS que te prepara para <strong>gestionar y desarrollar negocios</strong> en mercados internacionales. Combina formación en <strong>economía, empresa, comercio exterior, logística, marketing</strong>, con una visión estratégica orientada a la toma de decisiones y a la actividad empresarial en un contexto global.</p>
+<p>Con esta formación podrás desarrollar tu carrera profesional en el <strong>ámbito de los negocios internacionales</strong>, un perfil cada vez más demandado por empresas que operan en mercados globales. Las organizaciones buscan profesionales capaces de analizar mercados, gestionar operaciones internacionales y tomar <strong>decisiones estratégicas</strong> en contextos económicos y regulatorios diversos.</p>
+<p>A lo largo del Grado en Negocios Internacionales adquirirás competencias en economía, empresa y gestión internacional. Aprenderás a diseñar <strong>estrategias de internacionalización</strong> y a desarrollar negocio en mercados internacionales con una visión global y de forma práctica.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="req">
+      <h4>Requisitos académicos</h4>
+      <ul><li>Haber finalizado satisfactoriamente el Bachillerato mexicano.<ul><li>El proceso se puede iniciar durante el último año de bachillerato mexicano</li></ul></li><li>Solicitar la homologación de sus estudios al título español de Bachillerato ante el Ministerio de Educación español.</li></ul>
+      <h4>Requisitos de idioma</h4>
+      <p>No aplican debido a que el grado se imparte en español</p>
+      <h4>Proceso de selección</h4>
+      <p>Sí hay proceso de selección interno. Consiste en la realización de una solicitud de admisión, evaluación de tus documentos, prueba de competencia y habilidades y en una entrevista personal / carta motivacional.</p>
+      <h4>Fechas</h4>
+      <ul><li><strong>Fecha de inicio:</strong> 13 de septiembre 2027</li><li><strong>Apertura del proceso de aplicación:</strong> Constantemente abierto hasta que se agoten las plazas (Rolling admissions)</li></ul>
+      <p><strong>Fecha de resolución:</strong></p><ul><li>3 días laborables después de cumplir las fases de las pruebas de admisión</li></ul>
+      <div class="deadline">⏰ <strong>Fecha límite para presentar la matrícula:</strong> Asignada a cada estudiante admitido: 7 días después de ser admitido</div>
+      
+    </div>
+  </details>
+  <p class="weblink">🌐 <a href="https://universidadeuropea.com/grado-negocios-internacionales-valencia/" target="_blank" rel="noopener">Enlace a la web de la universidad</a></p>
+</article>
+<article class="card" id="card-ue-ade">
+  <header class="card-h">
+    <div class="card-ht">
+      <h3 class="card-title"><a href="https://universidadeuropea.com/grado-administracion-direccion-empresas-ade/valencia/" target="_blank" rel="noopener">Administración y Dirección de Empresas <span class="ico">🖱️</span></a></h3>
+      <div class="card-uni">Universidad Europea de Valencia · Valencia</div>
+      <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rank-b">No aparece en el ranking de Shanghái</span></div>
+    </div>
+    <span class="diff green">Dificultad de acceso: Media – Baja</span>
+  </header>
+  <div class="meta"><div class="m"><span class="ml">📍 Ciudad</span><span class="mv">Valencia · 850.520 hab.<br><button class="mapbtn" onclick="scrollToMap('valencia','map-valencia')">🗺️ Ver mapa</button></span></div><div class="m"><span class="ml">⏳ Duración</span><span class="mv">4 años (240 ECTS)</span></div><div class="m"><span class="ml">💶 Coste</span><span class="mv">9.459 € / año (2025-2026)</span></div><div class="m"><span class="ml">🗣️ Idioma</span><span class="mv">Español</span></div><div class="m"><span class="ml">📅 Inicio</span><span class="mv">13 de septiembre 2027</span></div><div class="m"><span class="ml">📨 Apertura de solicitudes</span><span class="mv">Constantemente abierto hasta que se agoten las plazas (Rolling admissions)</span></div><div class="m"><span class="ml">⏰ Fecha límite para presentar la matrícula</span><span class="mv">Asignada a cada estudiante admitido: 7 días después de ser admitido</span></div></div>
+  <div class="desc"><p>El <strong>Grado en Administración y Dirección de Empresas (ADE)</strong> es una titulación universitaria oficial de 4 años y 240 créditos ECTS, impartida en la Universidad Europea de Valencia, que te prepara para comprender, gestionar y dirigir las diferentes áreas de una empresa en un entorno profesional cada vez más competitivo y global.</p>
+<p>Al <strong>estudiar ADE en Valencia</strong>, combinarás la formación académica con un plan de <strong>inmersión profesional en entornos empresariales reales</strong>. Adquirirás conocimientos en áreas clave como <strong>finanzas, marketing, recursos humanos, estrategia y gestión empresarial</strong>, y desarrollarás competencias en análisis, toma de decisiones y liderazgo. Además, podrás especializar tu perfil con la <strong>mención en Business Analytics</strong>, incorporando el análisis de datos a la toma de decisiones empresariales.</p>
+<p>A lo largo del <strong>Grado en ADE en Valencia</strong> desarrollarás una visión estratégica y global del funcionamiento de las organizaciones. Al finalizar, estarás preparado para asumir <strong>funciones de gestión, dirección y planificación estratégica</strong> en empresas y organizaciones del sector privado y público, analizar resultados financieros, diseñar e implementar estrategias empresariales y liderar equipos y proyectos.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="req">
+      <h4>Requisitos académicos</h4>
+      <ul><li>Haber finalizado satisfactoriamente el Bachillerato mexicano.<ul><li>El proceso se puede iniciar durante el último año de bachillerato mexicano</li></ul></li><li>Solicitar la homologación de sus estudios al título español de Bachillerato ante el Ministerio de Educación español.</li></ul>
+      <h4>Requisitos de idioma</h4>
+      <p>No aplican debido a que el grado se imparte en español</p>
+      <h4>Proceso de selección</h4>
+      <p>Sí hay proceso de selección interno. Consiste en la realización de una solicitud de admisión, evaluación de tus documentos, prueba de competencia y habilidades y en una entrevista personal / carta motivacional.</p>
+      <h4>Fechas</h4>
+      <ul><li><strong>Fecha de inicio:</strong> 13 de septiembre 2027</li><li><strong>Apertura del proceso de aplicación:</strong> Constantemente abierto hasta que se agoten las plazas (Rolling admissions)</li></ul>
+      <p><strong>Fecha de resolución:</strong></p><ul><li>3 días laborables después de cumplir las fases de las pruebas de admisión</li></ul>
+      <div class="deadline">⏰ <strong>Fecha límite para presentar la matrícula:</strong> Asignada a cada estudiante admitido: 7 días después de ser admitido</div>
+      
+    </div>
+  </details>
+  <p class="weblink">🌐 <a href="https://universidadeuropea.com/grado-administracion-direccion-empresas-ade/valencia/" target="_blank" rel="noopener">Enlace a la web de la universidad</a></p>
+</article>
+<article class="card" id="card-ucv-ade">
+  <header class="card-h">
+    <div class="card-ht">
+      <h3 class="card-title"><a href="https://www.ucv.es/oferta-academica/facultades/facultad-de-ciencias-juridicas-economicas-y-sociales/grado-en-administracion-y-direccion-de-empresas#admision" target="_blank" rel="noopener">Administración y Dirección de Empresas <span class="ico">🖱️</span></a></h3>
+      <div class="card-uni">Universidad Católica de Valencia · Valencia</div>
+      <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rank-b">No aparece en el ranking de Shanghái</span></div>
+    </div>
+    <span class="diff green">Dificultad de acceso: Baja</span>
+  </header>
+  <div class="meta"><div class="m"><span class="ml">📍 Ciudad</span><span class="mv">Valencia · 850.520 hab.<br><button class="mapbtn" onclick="scrollToMap('valencia','map-valencia')">🗺️ Ver mapa</button></span></div><div class="m"><span class="ml">⏳ Duración</span><span class="mv">4 años (240 ECTS)</span></div><div class="m"><span class="ml">💶 Coste</span><span class="mv">6.480 € / año</span></div><div class="m"><span class="ml">🗣️ Idioma</span><span class="mv">Español</span></div><div class="m"><span class="ml">📅 Inicio</span><span class="mv">7 de septiembre 2027</span></div><div class="m"><span class="ml">📨 Apertura de solicitudes</span><span class="mv">1 de marzo</span></div><div class="m"><span class="ml">⏰ Fecha límite para presentar la matrícula</span><span class="mv">Inicia en el mes de junio</span></div></div>
+  <div class="desc"><p>Prepárate para un mundo empresarial cada vez más complejo con una <strong>formación teórico-práctica a tu medida</strong>, en una profesión de alta demanda y empleabilidad con proyección internacional.</p>
+<p>Obtén las herramientas y experiencia adecuadas para desenvolverte en el ámbito empresarial, o emprender por tu cuenta, desarrollando competencias directivas y sociales desde las diferentes perspectivas que ofrece la empresa: estratégica, comercial, financiera, productiva o humana.</p>
+<p>Disfruta de la oportunidad de conectarte con el mundo laboral a través de la amplia oferta de prácticas en empresas, dando el primer paso en el terreno laboral.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="req">
+      <h4>Requisitos académicos</h4>
+      <ul><li>Haber finalizado satisfactoriamente el Bachillerato mexicano.<ul><li>El proceso se puede iniciar durante el último año de bachillerato mexicano</li></ul></li><li>Solicitar la homologación de sus estudios al título español de Bachillerato ante el Ministerio de Educación español.</li></ul>
+      <h4>Requisitos de idioma</h4>
+      <p>No aplican debido a que el grado se imparte en español</p>
+      <h4>Proceso de selección</h4>
+      <p>No hay proceso de selección.</p>
+      <h4>Fechas</h4>
+      <ul><li><strong>Fecha de inicio:</strong> 7 de septiembre 2027</li><li><strong>Apertura del proceso de aplicación:</strong> 1 de marzo</li></ul>
+      <p><strong>Fecha de resolución:</strong></p><ul><li>3 días laborables después de cumplir las fases de las pruebas de admisión</li></ul>
+      <div class="deadline">⏰ <strong>Fecha límite para presentar la matrícula:</strong> Inicia en el mes de junio</div>
+      
+    </div>
+  </details>
+  <p class="weblink">🌐 <a href="https://www.ucv.es/oferta-academica/facultades/facultad-de-ciencias-juridicas-economicas-y-sociales/grado-en-administracion-y-direccion-de-empresas#admision" target="_blank" rel="noopener">Enlace a la web de la universidad</a></p>
+</article>
+  <div class="map-wrap"><h3>🗺️ Mapa de Valencia</h3><div class="map" id="map-valencia"></div></div>
+</section>
+<section class="panel" id="tab-barcelona">
+  <div class="city-intro">
+    <div class="city-head"><span class="flag es lg"><span></span><span></span><span></span></span><div><h2>Barcelona</h2><div class="city-sub">España</div></div></div>
+    <div class="city-meta">
+      <div><span class="ml">Coste de matrícula</span><span class="mv">11.655 € / año</span></div>
+      <div><span class="ml">Coste de alojamiento</span><span class="mv pend">Pendiente</span></div>
+      <div><span class="ml">Opciones en esta ciudad</span><span class="mv">1</span></div>
+    </div>
+    <div class="city-text"><p>Barcelona es una de las principales ciudades universitarias de España, con una amplia oferta de universidades públicas y privadas. Goza de un ambiente joven, cosmopolita y multicultural: el 26,6 % de sus residentes tiene nacionalidad extranjera, con presencia de 181 nacionalidades.</p>
+<p>El transporte público (metro, autobús, tranvía y tren) está muy desarrollado. También son habituales la bicicleta y los desplazamientos a pie; no es necesario disponer de coche.</p>
+<p>Su oferta cultural es extraordinaria: museos, arquitectura modernista, conciertos, festivales, gastronomía y playas.</p></div>
+    <div class="note"><strong>Dato curioso:</strong> Barcelona cuenta con una importante comunidad latinoamericana, incluida la mexicana, lo que puede facilitar la adaptación. Además, el catalán y el castellano conviven en la vida cotidiana; conviene comprobar la lengua de docencia de cada grado.</div><div class="note"><strong>A tener en cuenta:</strong> el alojamiento puede representar un gasto importante, por lo que es recomendable organizarlo con varios meses de antelación.</div>
+  </div>
+  <div class="sep"><span>Universidades privadas</span></div>
+  
+<article class="card" id="card-uao-ceu">
+  <header class="card-h">
+    <div class="card-ht">
+      <h3 class="card-title"><a href="https://www.uaoceu.es/grado-en-direcci%C3%B3n-de-empresas" target="_blank" rel="noopener">Dirección de Empresas (Bilingüe) <span class="ico">🖱️</span></a></h3>
+      <div class="card-uni">CEU Universitat Abat Oliba · Barcelona</div>
+      <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rank-b">No aparece en el ranking de Shanghái</span></div>
+    </div>
+    <span class="diff green">Dificultad de acceso: Media – Baja</span>
+  </header>
+  <div class="meta"><div class="m"><span class="ml">📍 Ciudad</span><span class="mv">Barcelona · 1.729.553 hab.<br><button class="mapbtn" onclick="scrollToMap('barcelona','map-barcelona')">🗺️ Ver mapa</button></span></div><div class="m"><span class="ml">⏳ Duración</span><span class="mv">4 años (240 ECTS)</span></div><div class="m"><span class="ml">💶 Coste</span><span class="mv">11.655 € / año</span></div><div class="m"><span class="ml">🗣️ Idioma</span><span class="mv">Bilingüe</span></div><div class="m"><span class="ml">📅 Inicio</span><span class="mv">Primera semana de septiembre 2027</span></div><div class="m"><span class="ml">📨 Apertura de solicitudes</span><span class="mv">Noviembre, y se mantiene abierto hasta que se agoten las plazas</span></div><div class="m"><span class="ml">⏰ Fecha límite para presentar la matrícula</span><span class="mv">Abre en julio y cierra en septiembre</span></div></div>
+  <div class="desc"><p>La Universitat CEU Abat Oliba lleva más de tres décadas impartiendo estudios de Administración y Dirección de Empresas. El grado en Dirección de Empresas ofrece a los estudiantes unas perspectivas profesionales excelentes, ya que les permite conocer cómo se desarrollan las diversas actividades que se realizan en el ámbito de los negocios y las empresas. En el mundo globalizado actual se precisan personas con iniciativa, conocimientos, capacidad de trabajo en equipo, hábiles en el trato con los demás y conocedoras de los diferentes entornos sociales, económicos y políticos en los que realizarán sus actividades empresariales. La CEU UAO forma a los alumnos para que sean capaces de asumir con éxito las tareas directivas en el mundo empresarial.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="req">
+      <h4>Requisitos académicos</h4>
+      <ul><li>Haber finalizado satisfactoriamente el Bachillerato mexicano.<ul><li>El proceso se puede iniciar durante el último año de bachillerato mexicano</li></ul></li><li>Solicitar la homologación de sus estudios al título español de Bachillerato ante el Ministerio de Educación español.</li><li>Acreditación UNEDasiss (sin necesidad obligatoria de exámenes PCE)</li></ul>
+      <h4>Requisitos de idioma</h4>
+      <p>No aplican debido a que el grado se imparte en español</p>
+      <h4>Proceso de selección</h4>
+      <p>Sí hay proceso de selección interno. Consiste en la solicitud de admisión y documentación inicial, prueba de admisión (online) y una prueba de idioma dada la naturaleza bilingüe del programa.</p>
+      <h4>Fechas</h4>
+      <ul><li><strong>Fecha de inicio:</strong> Primera semana de septiembre 2027</li><li><strong>Apertura del proceso de aplicación:</strong> Noviembre, y se mantiene abierto hasta que se agoten las plazas</li></ul>
+      <p><strong>Fecha de resolución:</strong></p><ul><li>7 días laborables después de cumplir las fases de las pruebas de admisión.</li></ul>
+      <div class="deadline">⏰ <strong>Fecha límite para presentar la matrícula:</strong> Abre en julio y cierra en septiembre</div>
+      
+    </div>
+  </details>
+  <p class="weblink">🌐 <a href="https://www.uaoceu.es/grado-en-direcci%C3%B3n-de-empresas" target="_blank" rel="noopener">Enlace a la web de la universidad</a></p>
+</article>
+  <div class="map-wrap"><h3>🗺️ Mapa de Barcelona</h3><div class="map" id="map-barcelona"></div></div>
+</section>
+<section class="panel" id="tab-santander">
+  <div class="city-intro">
+    <div class="city-head"><span class="flag es lg"><span></span><span></span><span></span></span><div><h2>Santander</h2><div class="city-sub">España</div></div></div>
+    <div class="city-meta">
+      <div><span class="ml">Coste de matrícula</span><span class="mv">7.920 € / año</span></div>
+      <div><span class="ml">Coste de alojamiento</span><span class="mv pend">Pendiente</span></div>
+      <div><span class="ml">Opciones en esta ciudad</span><span class="mv">1</span></div>
+    </div>
+    <div class="city-text"><p>Santander es una ciudad costera de aproximadamente 175.000 habitantes, con un ambiente universitario tranquilo y cercano. Su comunidad estudiantil incluye alumnos internacionales, aunque su carácter es más local y menos cosmopolita que el de Madrid o Barcelona.</p>
+<p>La ciudad permite desplazarse fácilmente a pie y en autobús urbano. También dispone de un servicio público de bicicletas, aunque su orografía con algunas pendientes puede hacer que el coche resulte práctico para determinados desplazamientos.</p>
+<p>Su oferta cultural incluye museos, conciertos, festivales, gastronomía, playas y actividades deportivas al aire libre.</p></div>
+    <div class="note"><strong>Dato curioso:</strong> Santander combina playa y montaña: permite practicar surf y deportes náuticos y acceder a los Picos de Europa en menos de dos horas. Además, suele tener un coste de vida más moderado que Madrid o Barcelona.</div><div class="note"><strong>A tener en cuenta:</strong> el clima es oceánico, con lluvias frecuentes y veranos suaves; conviene incluir ropa impermeable en el equipaje.</div>
+  </div>
+  <div class="sep"><span>Universidades privadas</span></div>
+  
+<article class="card" id="card-cesine">
+  <header class="card-h">
+    <div class="card-ht">
+      <h3 class="card-title"><a href="https://cesine.com/grado/administracion-y-direccion-de-negocios-internacionales/" target="_blank" rel="noopener">Administración y Dirección de Negocios Internacionales <span class="ico">🖱️</span></a></h3>
+      <div class="card-uni">CESINE · Santander</div>
+      <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rank-b">No aparece en el ranking de Shanghái</span></div>
+    </div>
+    <span class="diff green">Dificultad de acceso: Media – Baja</span>
+  </header>
+  <div class="meta"><div class="m"><span class="ml">📍 Ciudad</span><span class="mv">Santander · 176.509 hab.<br><button class="mapbtn" onclick="scrollToMap('santander','map-santander')">🗺️ Ver mapa</button></span></div><div class="m"><span class="ml">⏳ Duración</span><span class="mv">4 años (240 ECTS)</span></div><div class="m"><span class="ml">💶 Coste</span><span class="mv">7.920 € / año</span></div><div class="m"><span class="ml">🗣️ Idioma</span><span class="mv">Español</span></div><div class="m"><span class="ml">📅 Inicio</span><span class="mv">Primera semana de septiembre 2027</span></div><div class="m"><span class="ml">📨 Apertura de solicitudes</span><span class="mv">Abierto continuamente (Rolling admissions)</span></div><div class="m"><span class="ml">⏰ Fecha límite para presentar la matrícula</span><span class="mv">Se asigna una vez que se cumple con el proceso de admisión y suele ocurrir entre los meses de julio – septiembre</span></div></div>
+  <div class="desc"><p>El Grado en Administración y Dirección de Negocios Internacionales en CESINE no es teoría con casos del siglo pasado. Es una carrera de ADE donde, desde el primer curso, analizas la situación real de una organización de tu entorno, desarrollas su plan de mejora y lo defiendes en el Work Café Banco Santander. Cuatro años para entender cómo funciona una empresa por dentro: finanzas, marketing, recursos humanos, comercio internacional, consultoría y emprendimiento. Y lo haces en grupos reducidos, con profesores que el viernes te revisan el plan de negocio y el lunes lo están ejecutando en su empresa.</p></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="req">
+      <h4>Requisitos académicos</h4>
+      <ul><li>Haber finalizado satisfactoriamente el Bachillerato mexicano.<ul><li>El proceso se puede iniciar durante el último año de bachillerato mexicano</li></ul></li><li>Solicitar la homologación de sus estudios al título español de Bachillerato ante el Ministerio de Educación español.</li></ul>
+      <h4>Requisitos de idioma</h4>
+      <p>No aplican debido a que el grado se imparte en español</p>
+      <h4>Proceso de selección</h4>
+      <p>Sí hay proceso de selección. Consiste en los siguientes pasos:</p>
+<ul><li><strong>Información personal y académica:</strong> Deberás facilitarnos tus datos personales y los documentos que acrediten todos los estudios que has realizado hasta el momento.</li>
+<li><strong>Carta motivacional:</strong> ¿Por qué quieres estudiar en Cesine? ¿Qué te impulsa a tomar esta decisión? ¿Qué puede aportar tu perfil a nuestro centro? Explícanos de forma detallada por qué tu perfil es apropiado para la admisión. Por último, debes describir cómo eres personalmente y qué te distingue a ti de cualquier otro estudiante. La redacción debe de contener 200 palabras aproximadamente.</li>
+<li><strong>Entrevista con la Dirección Académica:</strong> La entrevista sirve para que nos conozcamos. Resolveremos tus dudas y nos aseguraremos de que tus metas coincidan con los objetivos del programa académico que has elegido.</li></ul>
+      <h4>Fechas</h4>
+      <ul><li><strong>Fecha de inicio:</strong> Primera semana de septiembre 2027</li><li><strong>Apertura del proceso de aplicación:</strong> Abierto continuamente (Rolling admissions)</li></ul>
+      <p><strong>Fecha de resolución:</strong></p><ul><li>La plaza se asigna aproximadamente 7 días después de culminar la entrevista con la dirección académica.</li></ul>
+      <div class="deadline">⏰ <strong>Fecha límite para presentar la matrícula:</strong> Se asigna una vez que se cumple con el proceso de admisión y suele ocurrir entre los meses de julio – septiembre</div>
+      
+    </div>
+  </details>
+  <p class="weblink">🌐 <a href="https://cesine.com/grado/administracion-y-direccion-de-negocios-internacionales/" target="_blank" rel="noopener">Enlace a la web de la universidad</a></p>
+</article>
+  <div class="map-wrap"><h3>🗺️ Mapa de Santander</h3><div class="map" id="map-santander"></div></div>
+</section>
+<section class="panel" id="tab-murcia">
+  <div class="city-intro">
+    <div class="city-head"><span class="flag es lg"><span></span><span></span><span></span></span><div><h2>Murcia</h2><div class="city-sub">España</div></div></div>
+    <div class="city-meta">
+      <div><span class="ml">Coste de matrícula</span><span class="mv">6.750 € / año</span></div>
+      <div><span class="ml">Coste de alojamiento</span><span class="mv pend">Pendiente</span></div>
+      <div><span class="ml">Opciones en esta ciudad</span><span class="mv">1</span></div>
+    </div>
+    <div class="city-text"><p>Murcia es una ciudad universitaria de aproximadamente 480.000 habitantes en su municipio, con un ambiente joven, cercano y animado. Destacan la <strong>Universidad de Murcia</strong> y la <strong>UCAM</strong>. Su comunidad académica tiene una creciente presencia internacional: alrededor del 12 % del alumnado universitario regional es extranjero. La ciudad permite desplazarse a pie, en bicicleta y mediante autobuses y tranvía. Su oferta cultural incluye museos, teatros, gastronomía, festivales y una animada vida estudiantil.</p></div>
+    <div class="note"><strong>Dato curioso:</strong> Murcia disfruta de más de 300 días de sol al año y está a unos 45 minutos de las playas del Mediterráneo. Además, suele ofrecer un coste de alojamiento y vida cotidiana más asequible que Madrid o Barcelona.</div><div class="note"><strong>A tener en cuenta:</strong> es importante elegir alojamiento teniendo en cuenta el campus concreto y sus conexiones de transporte.</div>
+  </div>
+  <div class="sep"><span>Universidades privadas</span></div>
+  
+<article class="card" id="card-ucam-ade">
+  <header class="card-h">
+    <div class="card-ht">
+      <h3 class="card-title"><a href="https://www.ucam.edu/estudios/grados/ade-presencial" target="_blank" rel="noopener">Administración y Dirección de Empresas <span class="ico">🖱️</span></a></h3>
+      <div class="card-uni">UCAM Universidad Católica de Murcia · Murcia</div>
+      <div class="rank"><span class="rank-l">Ranking de la universidad:</span> <span class="badge rank-b">No aparece en el ranking de Shanghái</span></div>
+    </div>
+    <span class="diff green">Dificultad de acceso: Baja</span>
+  </header>
+  <div class="meta"><div class="m"><span class="ml">📍 Ciudad</span><span class="mv">Murcia · 486.453 hab.<br><button class="mapbtn" onclick="scrollToMap('murcia','map-murcia')">🗺️ Ver mapa</button></span></div><div class="m"><span class="ml">⏳ Duración</span><span class="mv">4 años (240 ECTS)</span></div><div class="m"><span class="ml">💶 Coste</span><span class="mv">6.750 € / año</span></div><div class="m"><span class="ml">🗣️ Idioma</span><span class="mv">Español</span></div><div class="m"><span class="ml">📅 Inicio</span><span class="mv">Primera semana de septiembre 2027</span></div><div class="m"><span class="ml">📨 Apertura de solicitudes</span><span class="mv">Última semana de febrero / Primera semana de marzo</span></div><div class="m"><span class="ml">⏰ Fecha límite para presentar la matrícula</span><span class="mv">Se asigna una vez que se cumple con el proceso de admisión y suele ocurrir entre los meses de marzo – junio</span></div></div>
+  <div class="desc"><ul><li><strong>Gestiona:</strong> Potencia tus habilidades de gestión, asesoramiento y evaluación para tomar decisiones estratégicas y resolver problemas de forma eficiente.</li>
+<li><strong>Lidera:</strong> Aprende a identificar y anticipar oportunidades, a asignar recursos y a motivar a tu equipo para alcanzar los objetivos de crecimiento.</li>
+<li><strong>Controla:</strong> Adquiere conocimientos instrumentales en contabilidad, finanzas, economía y estadística para hacer que los números jueguen a tu favor.</li>
+<li><strong>Crece:</strong> Desarrolla una visión integral del entorno empresarial, comprende las dinámicas del mercado y las tendencias globales y diseña estrategias competitivas y sostenibles.</li></ul></div>
+  <details>
+    <summary>Ver requisitos de admisión y fechas</summary>
+    <div class="req">
+      <h4>Requisitos académicos</h4>
+      <ul><li>Haber finalizado satisfactoriamente el Bachillerato mexicano.<ul><li>El proceso se puede iniciar durante el último año de bachillerato mexicano</li></ul></li><li>Solicitar la homologación de sus estudios al título español de Bachillerato ante el Ministerio de Educación español.</li></ul>
+      <h4>Requisitos de idioma</h4>
+      <p>No aplican debido a que el grado se imparte en español</p>
+      <h4>Proceso de selección</h4>
+      <p>Sí hay proceso de selección interno. Consiste en la solicitud de admisión y documentación inicial, prueba de admisión (en caso de que sea sugerido por el equipo de admisiones).</p>
+      <h4>Fechas</h4>
+      <ul><li><strong>Fecha de inicio:</strong> Primera semana de septiembre 2027</li><li><strong>Apertura del proceso de aplicación:</strong> Última semana de febrero / Primera semana de marzo</li></ul>
+      <p><strong>Fecha de resolución:</strong></p><ul><li>La plaza se asigna aproximadamente de 7 – 10 días después de culminar el proceso de solicitud</li></ul>
+      <div class="deadline">⏰ <strong>Fecha límite para presentar la matrícula:</strong> Se asigna una vez que se cumple con el proceso de admisión y suele ocurrir entre los meses de marzo – junio</div>
+      
+    </div>
+  </details>
+  <p class="weblink">🌐 <a href="https://www.ucam.edu/estudios/grados/ade-presencial" target="_blank" rel="noopener">Enlace a la web de la universidad</a></p>
+</article>
+  <div class="map-wrap"><h3>🗺️ Mapa de Murcia</h3><div class="map" id="map-murcia"></div></div>
+</section>
+</main>
+<footer class="foot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 583.9 153.1" class="logo logo-color" aria-label="educoWay">
+<g>
+	<g>
+		<path d="M46.5,75.5c-2,1.7-4.3,2.5-7,2.5c-2.3,0-4.3-0.6-6-1.6l29.6-16.5c-0.9-4.2-2.7-8-5.2-11.5
+			c-2.6-3.5-5.8-6.4-9.7-8.5c-3.9-2.2-8.2-3.2-13-3.2c-5.2,0-9.9,1.3-13.9,3.9c-4,2.6-7.2,6.1-9.5,10.5c-2.3,4.4-3.4,9.2-3.4,14.4
+			c0,5.7,1.2,10.9,3.7,15.7c2.5,4.8,6.1,8.5,10.8,11.3c4.7,2.8,10.2,4.2,16.4,4.2c3.4,0,6.6-0.6,9.6-1.7c3-1.2,5.7-2.7,8.1-4.7
+			c2.4-2,4.4-4.4,6-7.1L50.8,69.5C49.9,71.8,48.5,73.8,46.5,75.5z M28.9,59.7c0.6-1.5,1.5-2.7,2.7-3.6c1.2-0.8,2.5-1.3,4-1.3
+			c2.2,0,4.1,0.9,5.6,2.6c0.4,0.4,0.6,1,0.9,1.5l-14,7.5c0-0.4-0.1-0.8-0.1-1.3C28,63.1,28.3,61.3,28.9,59.7z"/>
+		<path d="M108.6,8.8v31.7c-0.1,0-0.1-0.1-0.2-0.1c-3.7-2.6-8.1-3.9-13.3-3.9c-5.3,0-10.1,1.3-14.3,4
+			c-4.2,2.7-7.5,6.3-9.9,10.8c-2.3,4.6-3.5,9.6-3.5,15.2s1.2,10.6,3.5,15.2c2.3,4.6,5.6,8.2,9.9,10.8c4.2,2.7,9,4,14.3,4
+			c5.2,0,9.7-1.3,13.3-3.9c0.1,0,0.1-0.1,0.2-0.1v2.9h19.9V8.8H108.6z M107.1,74.1c-1,2-2.3,3.4-3.9,4.3c-1.6,0.9-3.3,1.3-5.2,1.3
+			c-2,0-3.8-0.4-5.5-1.3c-1.7-0.9-3-2.3-4-4.3c-1-2-1.6-4.6-1.6-7.7c0-2.8,0.5-5.2,1.6-7.2c1-2,2.4-3.6,4.1-4.6
+			c1.7-1,3.5-1.6,5.4-1.6c1.8,0,3.5,0.5,5.1,1.6c1.7,1,3,2.6,4,4.6c1,2,1.5,4.4,1.5,7.2C108.6,69.6,108.1,72.2,107.1,74.1z"/>
+		<path d="M154.5,37.6v26.3c0,4.2,0.5,7.5,1.5,9.7c1,2.2,3,3.3,6.1,3.3c3,0,5-1.1,6.1-3.4c1.1-2.3,1.6-5.5,1.6-9.6
+			V37.6h19.9v31.1c0,9.1-2.5,16-7.6,20.6c-5.1,4.6-11.8,6.9-20.1,7.1c-8.2,0.2-14.9-2.1-19.9-6.8c-5.1-4.7-7.6-11.6-7.6-20.9V37.6
+			H154.5z"/>
+		<path d="M198.6,50.7c2.7-4.5,6.4-8.1,11.3-10.5c4.9-2.5,10.5-3.7,17-3.7c3.6,0,6.7,0.3,9.3,0.8
+			c2.6,0.5,5,1.3,7.2,2.4v20.5c-1.5-1.8-3.5-3.1-6-4c-2.5-0.9-5.2-1.4-8.2-1.4c-2.7,0-5.1,0.5-7.2,1.6c-2.1,1.1-3.8,2.5-5,4.3
+			c-1.2,1.8-1.8,3.7-1.8,5.8c0,2.1,0.6,4,1.8,5.8c1.2,1.8,2.8,3.2,5,4.3c2.1,1.1,4.5,1.6,7.2,1.6c3,0,5.7-0.5,8.2-1.4
+			c2.5-0.9,4.5-2.3,6-4v20.5c-2.2,1.1-4.6,1.9-7.2,2.4c-2.6,0.5-5.7,0.8-9.3,0.8c-6.5,0-12.1-1.2-17-3.7c-4.9-2.5-8.6-6-11.3-10.5
+			c-2.7-4.5-4-9.8-4-15.7C194.6,60.5,195.9,55.3,198.6,50.7z"/>
+		<path d="M261,92.8c-4.6-2.5-8.2-6-10.7-10.5c-2.5-4.5-3.8-9.8-3.8-15.7c0-6.2,1.3-11.6,4-16.1
+			c2.7-4.5,6.3-8,11-10.3c4.6-2.3,9.8-3.5,15.4-3.5c5.7,0,10.8,1.2,15.4,3.5c4.6,2.3,8.3,5.8,11,10.3c2.7,4.5,4,9.9,4,16.1
+			c0,5.9-1.3,11.1-3.8,15.7c-2.5,4.5-6.1,8.1-10.7,10.5c-4.6,2.5-9.9,3.7-15.9,3.7C270.9,96.5,265.6,95.3,261,92.8z M267.8,72.5
+			c0.8,1.8,1.9,3.3,3.5,4.5s3.4,1.7,5.6,1.7c2.2,0,4.1-0.6,5.6-1.7c1.5-1.2,2.7-2.7,3.5-4.5c0.8-1.8,1.2-3.8,1.2-6
+			c0-2.2-0.4-4.2-1.2-6c-0.8-1.8-1.9-3.3-3.5-4.5c-1.5-1.2-3.4-1.7-5.6-1.7c-2.2,0-4.1,0.6-5.6,1.7c-1.5,1.2-2.7,2.7-3.5,4.5
+			c-0.8,1.8-1.2,3.8-1.2,6C266.6,68.7,267,70.7,267.8,72.5z"/>
+		<path d="M385.6,37.6v26.3c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9
+			c-1.2-2.6-1.8-6-1.8-10.3V37.6h-6.3h-7.3h-6.3v26.3c0,4.2-0.6,7.6-1.9,10.2c-1.3,2.7-3.4,4-6.4,4c-3.1,0-5.2-1.3-6.4-3.9
+			c-1.2-2.6-1.8-6-1.8-10.3V37.6h-19.9v28.8c0,9.5,2.2,16.9,6.7,22.3c4.5,5.3,10.7,7.9,18.5,7.7c5.2-0.1,9.7-1.3,13.4-3.6
+			c3.3-2.1,5.9-5,7.8-8.8c1.9,3.8,4.5,6.8,7.8,9c3.7,2.3,8.1,3.5,13.3,3.4c7.9-0.2,14.1-2.8,18.6-8c4.5-5.1,6.7-12.5,6.7-22V37.6
+			H385.6z"/>
+		<path d="M458.7,42.8c-5.3-4.2-13.5-6.3-24.6-6.3c-3.4,0-6.5,0.3-9.5,0.7c-2.9,0.5-5.5,1.2-7.6,2V57
+			c2.6-1,5.1-1.8,7.4-2.3c2.3-0.5,4.8-0.8,7.4-0.8c4.5,0,8.4,0.6,11.5,1.9c3.1,1.3,4.7,3.3,4.7,6.1v0.3c-1.1-0.9-2.4-1.7-3.8-2.4
+			c-3.4-1.7-7.3-2.5-11.9-2.5c-5.1,0-9.5,0.8-13,2.5c-3.5,1.7-6.2,4-7.9,6.9c-1.7,2.9-2.6,6.3-2.6,10.1c0,3.7,1,7,3,10
+			c2,3,4.8,5.3,8.4,7c3.6,1.7,7.6,2.5,12.2,2.5c4.5,0,8.5-0.9,11.9-2.6c1.4-0.7,2.7-1.6,3.8-2.5v3.9h18.8V61.9
+			C466.7,53.4,464,47,458.7,42.8z M446.8,78.9c-0.7,0.8-1.8,1.4-3.2,1.9c-1.4,0.5-3,0.7-4.8,0.7c-2.8,0-5.1-0.5-6.9-1.4
+			c-1.7-0.9-2.6-2-2.6-3.3c0-1.3,0.9-2.4,2.6-3.3c1.7-0.9,4-1.4,6.9-1.4c1.8,0,3.5,0.2,4.8,0.6c1.4,0.4,2.4,1,3.2,1.6
+			c0.7,0.7,1.1,1.3,1.1,2v0.1C447.9,77.3,447.5,78.1,446.8,78.9z"/>
+		<path d="M548.2,78.3l-8.9,9.9l9.1,9.2h-17.2v-1.8V57.1V37.6h-19.8v19.5v8.2c0,7.3-2.3,13.7-9.3,13.7
+			s-9.3-6.5-9.3-13.7V37.6h-19.9v31c0,15.2,5.4,27.4,20.6,27.4c6.3,0,12.5-1.3,18-6.2v8.1c-25.1,0.1-38.7,8.6-38.7,24.7
+			c0,9.5,6.2,21.7,27.5,21.7c13,0,31-7,31-31.3v-0.2l18.3,0.2l-8.4,9l9.8,8.9l24.5-27.5L548.2,78.3z M500.2,127.8
+			c-4.9,0-8.6-2.4-8.5-6.7c0-5.9,8.2-8.5,19.7-8.5C511.4,119.9,507.6,127.8,500.2,127.8z"/>
+	</g>
+</g>
+</svg><p>Informe elaborado por educoWay</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>const mapData = {
+ "madrid": {
+  "center": [
+   40.43,
+   -3.82
+  ],
+  "zoom": 10,
+  "unis": [
+   {
+    "id": "card-ceu-sp-ade",
+    "name": "ADE – Administración y Dirección de Empresas",
+    "school": "CEU Universidad San Pablo",
+    "lat": 40.4412,
+    "lng": -3.7163,
+    "webUrl": "https://www.uspceu.com/oferta/grado/administracion-direccion-empresas",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Universidad%20CEU%20San%20Pablo%20Campus%20Moncloa%20Madrid"
+   },
+   {
+    "id": "card-esic-ade",
+    "name": "ADE – Administración y Dirección de Empresas",
+    "school": "ESIC University",
+    "lat": 40.444,
+    "lng": -3.7975,
+    "webUrl": "https://www.esic.edu/grados/grado-ade-madrid",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ESIC%20University%20Campus%20Pozuelo%20Madrid"
+   },
+   {
+    "id": "card-esic-datos",
+    "name": "Grado en Datos y Analítica de Negocio",
+    "school": "ESIC University",
+    "lat": 40.4433,
+    "lng": -3.7958,
+    "webUrl": "https://www.esic.edu/grados/grado-datos-analitica-negocio-madrid",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ESIC%20University%20Campus%20Pozuelo%20Madrid"
+   },
+   {
+    "id": "card-uax-ade",
+    "name": "Administración y Dirección de Empresas",
+    "school": "Universidad Alfonso X el Sabio",
+    "lat": 40.4497,
+    "lng": -3.985,
+    "webUrl": "https://www.uax.com/titulaciones/grado-en-administracion-y-direccion-de-empresas",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Universidad%20Alfonso%20X%20el%20Sabio%20Villanueva%20de%20la%20Ca%C3%B1ada"
+   },
+   {
+    "id": "card-uax-ba",
+    "name": "Analítica de Negocios (Business Analytics)",
+    "school": "Universidad Alfonso X el Sabio",
+    "lat": 40.4488,
+    "lng": -3.983,
+    "webUrl": "https://www.uax.com/titulaciones/grado-en-business-analytics",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Universidad%20Alfonso%20X%20el%20Sabio%20Villanueva%20de%20la%20Ca%C3%B1ada"
+   }
+  ]
+ },
+ "valencia": {
+  "center": [
+   39.5,
+   -0.37
+  ],
+  "zoom": 11,
+  "unis": [
+   {
+    "id": "card-uch-ceu",
+    "name": "Dirección de Empresas",
+    "school": "CEU Universidad Cardenal Herrera",
+    "lat": 39.5435,
+    "lng": -0.3866,
+    "webUrl": "https://www.uchceu.es/grado-direccion-empresas",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Universidad%20CEU%20Cardenal%20Herrera%20Alfara%20del%20Patriarca"
+   },
+   {
+    "id": "card-ue-ni",
+    "name": "Negocios Internacionales",
+    "school": "Universidad Europea de Valencia",
+    "lat": 39.4708,
+    "lng": -0.3585,
+    "webUrl": "https://universidadeuropea.com/grado-negocios-internacionales-valencia/",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Universidad%20Europea%20de%20Valencia%20Paseo%20de%20la%20Alameda"
+   },
+   {
+    "id": "card-ue-ade",
+    "name": "Administración y Dirección de Empresas",
+    "school": "Universidad Europea de Valencia",
+    "lat": 39.47,
+    "lng": -0.357,
+    "webUrl": "https://universidadeuropea.com/grado-administracion-direccion-empresas-ade/valencia/",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Universidad%20Europea%20de%20Valencia%20Paseo%20de%20la%20Alameda"
+   },
+   {
+    "id": "card-ucv-ade",
+    "name": "Administración y Dirección de Empresas",
+    "school": "Universidad Católica de Valencia",
+    "lat": 39.479,
+    "lng": -0.3818,
+    "webUrl": "https://www.ucv.es/oferta-academica/facultades/facultad-de-ciencias-juridicas-economicas-y-sociales/grado-en-administracion-y-direccion-de-empresas#admision",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Universidad%20Cat%C3%B3lica%20de%20Valencia%20Calle%20Corona"
+   }
+  ]
+ },
+ "barcelona": {
+  "center": [
+   41.405,
+   2.15
+  ],
+  "zoom": 12,
+  "unis": [
+   {
+    "id": "card-uao-ceu",
+    "name": "Dirección de Empresas (Bilingüe)",
+    "school": "CEU Universitat Abat Oliba",
+    "lat": 41.4127,
+    "lng": 2.1352,
+    "webUrl": "https://www.uaoceu.es/grado-en-direcci%C3%B3n-de-empresas",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Universitat%20Abat%20Oliba%20CEU%20Bellesguard%20Barcelona"
+   }
+  ]
+ },
+ "santander": {
+  "center": [
+   43.462,
+   -3.81
+  ],
+  "zoom": 13,
+  "unis": [
+   {
+    "id": "card-cesine",
+    "name": "Administración y Dirección de Negocios Internacionales",
+    "school": "CESINE",
+    "lat": 43.4623,
+    "lng": -3.81,
+    "webUrl": "https://cesine.com/grado/administracion-y-direccion-de-negocios-internacionales/",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=CESINE%20Santander"
+   }
+  ]
+ },
+ "murcia": {
+  "center": [
+   38.0,
+   -1.15
+  ],
+  "zoom": 12,
+  "unis": [
+   {
+    "id": "card-ucam-ade",
+    "name": "Administración y Dirección de Empresas",
+    "school": "UCAM Universidad Católica de Murcia",
+    "lat": 38.0153,
+    "lng": -1.1712,
+    "webUrl": "https://www.ucam.edu/estudios/grados/ade-presencial",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=UCAM%20Campus%20de%20los%20Jer%C3%B3nimos%20Murcia"
+   }
+  ]
+ }
+};
+const maps = {};
+const mapsInitialized = {};
+
+function showTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  if (btn && btn.scrollIntoView) btn.scrollIntoView({block:'nearest', inline:'center'});
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+  if (mapData[id]) setTimeout(() => initMap(id), 60);
+}
+function currentTab(){
+  const p = document.querySelector('.panel.active');
+  return p ? p.id.replace('tab-','') : null;
+}
+function scrollToEl(el){
+  if (!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function goTo(tab, anchor){
+  showTab(tab, document.querySelector('.tab[data-tab="' + tab + '"]'));
+  setTimeout(() => {
+    const el = document.getElementById(anchor);
+    scrollToEl(el);
+    if (el && el.classList.contains('card')){ el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  }, 80);
+}
+function scrollToCard(id){
+  const el = document.getElementById(id);
+  if (!el) return;
+  const tab = el.closest('.panel').id.replace('tab-','');
+  if (tab !== currentTab()) { goTo(tab, id); return; }
+  scrollToEl(el);
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+function scrollToMap(tab, anchor){
+  const target = () => scrollToEl(document.getElementById(anchor).parentElement);
+  if (tab === currentTab()) { initMap(tab); target(); }
+  else { showTab(tab, document.querySelector('.tab[data-tab="' + tab + '"]')); setTimeout(target, 120); }
+}
+function initMap(countryId){
+  if (mapsInitialized[countryId] || typeof L === 'undefined') {
+    if (maps[countryId]) maps[countryId].invalidateSize();
+    return;
+  }
+  const d = mapData[countryId];
+  const el = document.getElementById('map-' + countryId);
+  if (!d || !el) return;
+  const map = L.map(el, {scrollWheelZoom:false}).setView(d.center, d.zoom);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'
+  }).addTo(map);
+  const icon = L.divIcon({className:'', html:'<div class="gm-ico">🎓</div>', iconSize:[28,28], iconAnchor:[14,26], popupAnchor:[0,-24]});
+  const bounds = [];
+  d.unis.forEach(u => {
+    const html = '<div class="pop"><h4>' + u.name + '</h4><div class="s">' + u.school + '</div><div class="b">' +
+      '<a href="' + u.webUrl + '" target="_blank" rel="noopener">Ver grado</a>' +
+      '<button onclick="scrollToCard(\'' + u.id + '\')">Ver ficha</button>' +
+      '<a href="' + u.mapsUrl + '" target="_blank" rel="noopener">Google Maps</a></div></div>';
+    L.marker([u.lat, u.lng], {icon}).addTo(map).bindPopup(html);
+    bounds.push([u.lat, u.lng]);
+  });
+  if (bounds.length > 1) map.fitBounds(bounds, {padding:[50,50], maxZoom:14});
+  maps[countryId] = map;
+  mapsInitialized[countryId] = true;
+  setTimeout(() => map.invalidateSize(), 150);
+}
+</script>
+</body>
+</html>
